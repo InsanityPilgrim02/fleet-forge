@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Grimdark Future: Warfleets</title><meta name="theme-color" content="#14161a"><meta name="wf-build" content="2026-11-29.4">   <!-- bump on every release: the update check compares this against the server copy --><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Grimdark Future: Warfleets</title><meta name="theme-color" content="#14161a"><meta name="wf-build" content="2026-11-29.5">   <!-- bump on every release: the update check compares this against the server copy --><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>
 :root{--bg:#2a2f38;--fg:#e8eaee;--pn:#1e2229;--bd:#343a44;--ac:#4aa3ff;--en:#ff6b6b;--tb:#0e1420;--gd:#e0a800;--mu:#9aa3b0;--ink:#14161a;--amber:#f2a93b;--panel:#1e2229;--line:#343a44;--bench:#2a2f38;
 --cw:63mm;--ch:88mm;--icS:50mm;--fsName:2.8mm;--fsRules:2mm;--fsWpn:2.05mm;--fsFac:1.9mm;
 --cCardBg:#ffffff;--cCardBd:#000000;--cNameBg:#ffffff;--cNameFg:#111111;--cNameBd:#222222;--cFacBg:#000000;--cFacFg:#ffffff;
@@ -99,7 +99,10 @@ body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}#app{
 #bar button.cur{outline:2px solid #fff;outline-offset:-3px}
 #rinfo{margin:0 16px 0 var(--cvl,16px);width:var(--cvw,auto);padding:0 0 calc(6px + env(safe-area-inset-bottom,0px));font-size:12px;line-height:14px;color:var(--mu)}#rinfo b{color:var(--fg)}
 #board{position:relative;width:fit-content;max-width:100%}
-#hud{position:absolute;left:0;right:0;top:6.25%;transform:translateY(-12px);display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none;z-index:2}   /* the round pill is centred 3 of the AI zone's 12 inches down; the status hint sits directly under it */
+#cv{background:transparent;position:relative;z-index:1}   /* the table colour and the sonar sweep live on the canvas behind it */
+#fxb,#fxt{position:absolute;left:0;top:0;width:100%;height:100%;box-sizing:border-box;pointer-events:none;cursor:default;touch-action:none}
+#fxb{z-index:0;background:var(--tb);border:1px solid var(--bd);border-radius:6px}#fxt{z-index:2;border:0;background:none}
+#hud{position:absolute;left:0;right:0;top:6.25%;transform:translateY(-12px);display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none;z-index:3}   /* the round pill is centred 3 of the AI zone's 12 inches down; the status hint sits directly under it */
 #rnd,#ctl{max-width:94%;box-sizing:border-box;text-align:center;background:rgba(14,16,20,.66);border:1px solid rgba(255,255,255,.14);padding:3px 14px;font-size:12.5px;line-height:16px;color:var(--mu)}#rnd{border-radius:999px}#ctl{border-radius:14px;color:var(--fg)}#rnd b,#ctl b{color:var(--fg)}#rnd:empty,#ctl:empty{display:none}   /* top 6.25% of the board = 3 of the AI zone's 12 inches */
 @media(max-width:900px),(max-aspect-ratio:1/1){#foot{background:var(--bg);margin-top:auto;padding-bottom:calc(4px + env(safe-area-inset-bottom,0px))}#bar{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:0;padding:6px 10px 2px}#barMain{display:contents}
 #bar .ab{grid-row:1;grid-column:1/span 4;width:100%;height:46px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden}#bar .ab button{flex:1 0 auto;padding:0 10px}#bar .ab:empty{display:none}
@@ -113,7 +116,7 @@ body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}#app{
   <div class="expwrap" id="ngWrap"><button id="ngBtn">New game ▾</button><div id="ngMenu" hidden><button data-pts="300">300 point game</button><button data-pts="450">450 point game</button></div></div><button id="settingsBtn">⚙ Settings</button>
 </header>
 <div id="app">
-<div id="board"><canvas id="cv" width="936" height="624"></canvas><div id="hud"><div id="rnd"></div><div id="ctl"></div></div></div>
+<div id="board"><canvas id="fxb" width="936" height="624" aria-hidden="true"></canvas><canvas id="cv" width="936" height="624"></canvas><canvas id="fxt" width="936" height="624" aria-hidden="true"></canvas><div id="hud"><div id="rnd"></div><div id="ctl"></div></div></div>
 <div id="side"><div id="sideIn"><div class="pn" id="inf"><span class="s">Click any ship or terrain piece to inspect it.</span></div><div class="pn" id="log"></div></div></div>
 </div>
 <div id="foot"><div id="tray" hidden></div><div id="bar"><div id="barMain"><div class="st"><button id="fcBtn" class="g">Facings</button><button id="rgBtn">Ranges</button></div><div class="ab" id="abBar"></div><div class="ac"><button id="aHold" disabled title="Pivot 180° on the spot; enemies hit this ship on 2+">Hold</button><button id="aMove" disabled>Move</button><button id="aCruise" disabled>Cruise</button><button id="aRam" disabled title="Ships only">Ram</button></div><button id="cfBtn" class="cf" disabled>Confirm</button></div></div></div>
@@ -131,7 +134,7 @@ body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}#app{
 <li><b>Deploying:</b> pick a unit from the list under the board (it scrolls sideways if needed), then hold and drag (or click) inside the blue zone to place it. After placing, rotate it (hold and drag, or move the mouse), then confirm. The ghost is <b>orange</b> over difficult or dangerous terrain and <b>red</b> where it cannot go. A Vanguard then shows a line in front of it: drag or click along the line to choose how far it advances.</li>
 <li><b>Taking damage:</b> when one of your ships is hit, a window asks which upgrade takes the damage (it then keeps taking damage until it is disabled). If you have a Tactical Master, you can deploy it at the start of any round after the first, or press <b>Keep in reserve</b> to wait.</li>
 <li><b>Rounds:</b> a game lasts 4 rounds. Each round has four phases in order: <b>Squadrons</b>, <b>Light ships</b>, <b>Medium ships</b>, <b>Heavy ships</b>. In a phase, you and the AI alternate activating one unit of that class at a time.</li>
-<li><b>Activating:</b> click one of your units with a <b>white ring</b>, use any optional abilities (each has its own button in the middle of the bottom bar), then choose <b>Hold</b>, <b>Move</b> + shoot, <b>Cruise</b> or <b>Ram</b> (ships only) from the buttons along the bottom. Buttons that don’t apply right now are greyed out. Abilities with a reach (mines, Avenger, carrier launch, Repair Bay, Tractor Beam) show a ring under the ship; a click outside it places the effect at the closest point inside. Ships move straight and pivot once, at any point from halfway to the end of the move: aim where you want the ship to end up (move the mouse and left-click; on a touch screen hold and drag anywhere, then press Confirm). The faint outline shows everywhere the move can end, and the white dot is where it will pivot. <b>Right-click</b> (mouse) or <b>long-press</b> (touch) steps back or cancels whatever you are doing.</li>
+<li><b>Activating:</b> click one of your units marked with a <b>!</b> (the ones still to activate this phase), use any optional abilities (each has its own button in the middle of the bottom bar), then choose <b>Hold</b>, <b>Move</b> + shoot, <b>Cruise</b> or <b>Ram</b> (ships only) from the buttons along the bottom. Buttons that don’t apply right now are greyed out. Abilities with a reach (mines, Avenger, carrier launch, Repair Bay, Tractor Beam) show a ring under the ship; a click outside it places the effect at the closest point inside. Ships move straight and pivot once, at any point from halfway to the end of the move: aim where you want the ship to end up (move the mouse and left-click; on a touch screen hold and drag anywhere, then press Confirm). The faint outline shows everywhere the move can end, and the white dot is where it will pivot. <b>Right-click</b> (mouse) or <b>long-press</b> (touch) steps back or cancels whatever you are doing.</li>
 <li><b>Shooting:</b> after moving, click an enemy to open its weapon list, then press <b>Fire</b> for each weapon that can reach it. A red ring marks enemies in reach, and hovering one lists the weapons that can fire at it. Dashed rings under your ship show each weapon’s range. Your activation ends by itself once no weapon has a target left.</li>
 <li><b>Game rules</b> (Game rules tab): Core rules by default. <b>Advanced rules</b> adds the Beginner’s Guide terrain pieces (planets, asteroid fields, nebulae, stations, stars and so on) from the next game. <b>Sensors</b> is an optional crutch for you: AI units are only visible while one of your units has them inside its turret range, or after they fire on you (they then stay visible for the rest of the game). The Black Box (bottom right) only lists what you can see.</li>
 <li><b>Objectives:</b> markers can be picked up and carried; the score line at the top shows markers carried by each side.</li>
@@ -168,6 +171,9 @@ body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}#app{
         <h3>Unit image size</h3>
         <div class="row"><label>Size <input type="range" id="isz" min="50" max="250" step="5" style="width:220px"> <b id="iszv"></b></label><button class="g" id="iszR">Reset</button></div>
         <p class="hint">Only changes how big the ship pictures are drawn. Bases, click targets, ranges and rules are unchanged.</p>
+        <h3>Board effects</h3>
+        <div class="row"><label><input type="checkbox" id="sonarOpt"> Sonar sweep behind the board</label></div>
+        <p class="hint">A slow radar-style sweep that turns clockwise from the centre of the table. It starts switched off if your device asks for reduced motion; you can still turn it on here. (The red reticle on the selected unit always shows.)</p>
         <h3>Full screen</h3>
         <div class="row"><label><input type="checkbox" id="fsOpt"> Open in full screen (on the first click or tap)</label><button class="g" id="fsNow">Enter / exit full screen</button></div>
         <p class="hint">Press Esc to leave full screen. On tablets and phones it switches itself back on at the next tap if you swipe out of it (unless you used the exit button). iPhones don’t allow web pages to go full screen; add the app to the Home Screen instead. For the installed app to hide the system bars on its own, set <code>"display": "fullscreen"</code> in manifest.webmanifest and reinstall.</p>
@@ -277,8 +283,8 @@ const sx=(e)=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/r.
 function pickUnit(hit){G.sel=hit;boardStart(hit);const go=()=>{if(hit.dead){finish(hit);return}specInit(hit)};if(dqGate(go))return;go()}
 cv.onclick=e=>{const p=sx(e);const hit=live().filter(u=>vis(u)&&dist(u,p)<=hr(u)).sort((a,b)=>dist(a,p)-dist(b,p))[0];
  if(hit)showPop(hit,e);else{hidePop();if(G.mode!='specpick'&&G.mode!='sqmove'){const tp=terrAt(p);if(tp)inspect(tp)}}if(G.over||G.turn!=0)return;const s=G.sel;
- if(G.mode=='select'){if(hit&&hit.side==0&&!hit.act&&hit.T.ph==G.phase){pickUnit(hit)}else if(hit&&hit.side==0){$('ctl').innerHTML='<b>Not now:</b> '+(hit.act?'that one already activated.':'it is the <b>'+PH[G.phase]+'</b> phase. Only units with a white ring can activate.')}}
- else if(G.mode=='act'&&hit&&hit!==s&&hit.side==0){if(Object.keys(G.used||{}).length)log('You already used an ability this activation, so you cannot switch units.');else if(!hit.act&&hit.T.ph==G.phase){G.sel=null;G.mode='select';pickUnit(hit)}else $('ctl').innerHTML='<b>Not now:</b> '+(hit.act?'that one already activated.':'it is the <b>'+PH[G.phase]+'</b> phase. Only units with a white ring can activate.')}
+ if(G.mode=='select'){if(hit&&hit.side==0&&!hit.act&&hit.T.ph==G.phase){pickUnit(hit)}else if(hit&&hit.side==0){$('ctl').innerHTML='<b>Not now:</b> '+(hit.act?'that one already activated.':'it is the <b>'+PH[G.phase]+'</b> phase. Only units marked with a ! can activate.')}}
+ else if(G.mode=='act'&&hit&&hit!==s&&hit.side==0){if(Object.keys(G.used||{}).length)log('You already used an ability this activation, so you cannot switch units.');else if(!hit.act&&hit.T.ph==G.phase){G.sel=null;G.mode='select';pickUnit(hit)}else $('ctl').innerHTML='<b>Not now:</b> '+(hit.act?'that one already activated.':'it is the <b>'+PH[G.phase]+'</b> phase. Only units marked with a ! can activate.')}
  else if(G.mode=='specpick'){specClick(p,hit)}else if(G.mode=='ram'){if(hit&&canRam(s,hit)){ram(s,hit);finish(s)}}
  else if(G.mode=='sqmove'){sqClick(p)}
  else if(G.mode=='shoot'&&hit&&hit.side==1){draw()}};
@@ -295,7 +301,7 @@ function confirmPlan(){const s=G.sel,a=G.act;if(a=='hold'){s.h+=G.pv;s.held=1;to
 function ui(){const c=$('ctl'),s=G.sel;let h='';
  if(G.mode=='size')h=sizeBtns();else if(G.over)h='<b>'+G.msg+'</b> Use <b>New game</b> (top right) to play again.';
  else if(G.mode=='vang')h=vangUI();else if(G.mode=='specpick')h=G.spmsg+'<br><span class="s">Right-click / long-press to go back.</span>';else if(G.mode=='objs')h='<b>Place objectives</b>: click inside the gold strip (over 9″ from table edges, deployment zones and other markers). '+O.length+' of '+G.nobj+' placed.';else if(G.mode=='deploy')h=G.dres?tmUI():depUI()+depPend();else if(G.mode=='wait')h='AI thinking…';
- else if(G.mode=='select')h='Click one of your blue units with a <b>white ring</b> to activate it.';
+ else if(G.mode=='select')h='Click one of your units marked with a <b>!</b> to activate it.';
  else if(G.mode=='act'){h='<b>'+s.T.n+'</b>: '+((G.abl||[]).length?'use an ability if you want to, then ':'')+(s.T.sq&&engd(s).length?'it is engaged and can\u2019t move, so choose Hold (it can only shoot the squadrons it is engaged with).':'choose Hold (pivot 180°, enemies hit on 2+), Move + shoot, Cruise'+(s.T.sq?'':' or Ram')+'.')+' <span class="s">Click another unit to switch to it, or right-click / long-press to cancel.</span>'}
  else if(G.mode=='plan')h=G.act=='hold'?'<b>Hold</b>: pivot <span id="pvv">'+G.pv+'</span>° on the spot. Mouse: move to aim, <b>left-click</b> to confirm. Touch: <b>hold and drag</b> to aim, then press <b>Confirm</b> (bottom right). <span class="s">Right-click / long-press to go back.</span>':'<b>'+(G.act=='move'?'Move':'Cruise')+'</b>: aim where it should end up. It pivots <span id="pvv">'+G.pv+'</span>° after <span id="pfv">'+pfTxt()+'</span>. Mouse: <b>left-click</b> to confirm. Touch: <b>hold and drag</b> anywhere, then press <b>Confirm</b>. <span class="s">Right-click / long-press to go back.</span>';
  else if(G.mode=='ram')h='Click a highlighted enemy ship to ram (must be within 45° ahead and cruise reach).<br><span class="s">Right-click / long-press to go back.</span>';
@@ -343,8 +349,8 @@ function draw(){const c=cv.getContext('2d'),k=cv.width/72,st=getComputedStyle(do
  live().filter(vis).forEach(u=>{const col=u.side?en:ac,hd=u==s&&G.mode=='plan'&&G.act=='hold'?u.h+G.pv:u.h;c.globalAlpha=u.act?.45:1;drawUnit(c,u,u.x,u.y,hd,col,bo(u));c.globalAlpha=1;
   if(!u.T.sq){c.fillStyle='#fff';c.font='11px sans-serif';c.textAlign='center';c.fillText(u.ups.filter(x=>x.d<x.m).length+'/'+u.ups.length+(u.carry?' ★'+u.carry:''),u.x*k,(u.y-Math.max(ICO[u.t]*ISC*.5,u.r+.6))*k)}
   const ring=(cc,w)=>{c.strokeStyle=cc;c.lineWidth=w;c.beginPath();c.arc(u.x*k,u.y*k,(u.r+.5)*k,0,7);c.stroke();c.lineWidth=1};
-  if(G.turn==0&&G.mode=='select'&&!u.side&&!u.act&&u.T.ph==G.phase)ring('#fff',3);
-  if(u==s)ring('#fff',2);
+  if(G.round&&!G.over&&!u.act&&u.T.ph==G.phase&&!['size','objs','deploy','vang'].includes(G.mode)){   /* still to activate in this phase */
+   const bx=u.x*k+Math.max(u.r*k*.72,7),by=u.y*k+Math.max(u.r*k*.72,7)+4;c.save();c.font='bold 14px sans-serif';c.textAlign='center';c.textBaseline='alphabetic';c.lineWidth=3.5;c.lineJoin='round';c.strokeStyle='rgba(8,10,14,.9)';c.strokeText('!',bx,by);c.fillStyle='#ffd23f';c.fillText('!',bx,by);c.restore()}
   if(G.mode=='ram'&&u.side&&canRam(s,u))ring(en,3);
   if(G.mode=='shoot'&&u.side&&s.wl.some(w=>canShoot(s,w,u)))ring(en,3)})}
 function tri(c,x,y,h,r,col){c.save();c.translate(x,y);c.rotate(rd(h));c.fillStyle=col;c.beginPath();c.moveTo(0,-r*1.3);c.lineTo(r*.9,r);c.lineTo(-r*.9,r);c.closePath();c.fill();c.restore()}
@@ -624,6 +630,23 @@ rsSync();
 function vwSync(){$('fcBtn').textContent='Facings';$('rgBtn').textContent='Ranges';$('fcBtn').setAttribute('aria-pressed',VW.f?'true':'false');$('rgBtn').setAttribute('aria-pressed',VW.r?'true':'false');$('fcBtn').classList.toggle('g',!VW.f);$('rgBtn').classList.toggle('g',!VW.r)}
 function vwSave(){try{localStorage.setItem('wf-view',JSON.stringify(VW))}catch(e){}vwSync();draw()}
 $('fcBtn').onclick=()=>{VW.f=VW.f?0:1;vwSave()};$('rgBtn').onclick=()=>{VW.r=VW.r?0:1;vwSave()};vwSync();
+/* ---------- board effects: a sonar sweep behind the units, and a spinning red reticle on the selected unit ---------- */
+function sonarOn(){return VW.sonar===undefined?!matchMedia('(prefers-reduced-motion: reduce)').matches:!!VW.sonar}
+{const so=$('sonarOpt');so.checked=sonarOn();so.onchange=e=>{VW.sonar=e.target.checked?1:0;vwSave()}}
+const FXB=$('fxb').getContext('2d'),FXT=$('fxt').getContext('2d');let fxLast=0,fxBdirty=0,fxTdirty=0;
+function fxFrame(now){requestAnimationFrame(fxFrame);if(document.hidden||now-fxLast<33)return;fxLast=now;const W=936,H=624;
+ if(sonarOn()){const cx=W/2,cy=H/2,R=Math.hypot(cx,cy)+6,th=(now%8000)/8000*Math.PI*2,span=Math.PI*.5;fxBdirty=1;FXB.clearRect(0,0,W,H);
+  FXB.strokeStyle='rgba(80,220,160,.07)';FXB.lineWidth=1;for(let i=1;i<=4;i++){FXB.beginPath();FXB.arc(cx,cy,R*.92*i/4,0,7);FXB.stroke()}
+  if(FXB.createConicGradient){const g=FXB.createConicGradient(th-span,cx,cy),f=span/(Math.PI*2);g.addColorStop(0,'rgba(61,220,151,0)');g.addColorStop(f*.6,'rgba(61,220,151,.05)');g.addColorStop(f,'rgba(61,220,151,.24)');g.addColorStop(Math.min(f+.0005,.999),'rgba(61,220,151,0)');g.addColorStop(1,'rgba(61,220,151,0)');FXB.fillStyle=g;FXB.fillRect(0,0,W,H)}
+  else{const N=40;for(let i=0;i<N;i++){const a1=th-i*span/N;FXB.fillStyle='rgba(61,220,151,'+(.24*Math.pow(1-i/N,2)).toFixed(3)+')';FXB.beginPath();FXB.moveTo(cx,cy);FXB.arc(cx,cy,R,a1-span/N*1.4,a1);FXB.closePath();FXB.fill()}}
+  FXB.strokeStyle='rgba(140,255,205,.65)';FXB.lineWidth=2;FXB.beginPath();FXB.moveTo(cx,cy);FXB.lineTo(cx+Math.cos(th)*R,cy+Math.sin(th)*R);FXB.stroke();
+  FXB.fillStyle='rgba(140,255,205,.8)';FXB.beginPath();FXB.arc(cx,cy,3,0,7);FXB.fill()}
+ else if(fxBdirty){FXB.clearRect(0,0,W,H);fxBdirty=0}
+ const u=typeof G!=='undefined'&&G&&G.sel;
+ if(u&&!u.dead&&!u.off&&!G.over){const k=cv.width/72,hs=Math.max(u.r*k*1.35,18),arm=hs*.5;fxTdirty=1;FXT.clearRect(0,0,W,H);FXT.save();FXT.translate(u.x*k,u.y*k);FXT.rotate(now/3500*Math.PI*2);FXT.strokeStyle='#ff3b30';FXT.lineWidth=3;FXT.lineCap='round';FXT.lineJoin='round';FXT.shadowColor='rgba(255,59,48,.85)';FXT.shadowBlur=6;
+  for(let i=0;i<4;i++){FXT.rotate(Math.PI/2);FXT.beginPath();FXT.moveTo(-hs,-hs+arm);FXT.lineTo(-hs,-hs);FXT.lineTo(-hs+arm,-hs);FXT.stroke()}FXT.restore()}
+ else if(fxTdirty){FXT.clearRect(0,0,W,H);fxTdirty=0}}
+requestAnimationFrame(fxFrame);
 /* weapon ring: with Facings on, each ring is clipped to the arcs its weapons can actually fire into */
 function ringDraw(c,s,g,Rr){const k=cv.width/72,X=s.x*k,Y=s.y*k,fs=new Set(g.ws.map(w=>w.face));
  if(!VW.f||fs.has('all')){c.beginPath();c.arc(X,Y,Rr,0,7);c.stroke();return}
