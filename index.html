@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Grimdark Future: Warfleets</title><meta name="theme-color" content="#14161a"><meta name="wf-build" content="2026-11-28.3">   <!-- bump on every release: the update check compares this against the server copy --><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Grimdark Future: Warfleets</title><meta name="theme-color" content="#14161a"><meta name="wf-build" content="2026-11-29.3">   <!-- bump on every release: the update check compares this against the server copy --><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>
 :root{--bg:#2a2f38;--fg:#e8eaee;--pn:#1e2229;--bd:#343a44;--ac:#4aa3ff;--en:#ff6b6b;--tb:#0e1420;--gd:#e0a800;--mu:#9aa3b0;--ink:#14161a;--amber:#f2a93b;--panel:#1e2229;--line:#343a44;--bench:#2a2f38;
 --cw:63mm;--ch:88mm;--icS:50mm;--fsName:2.8mm;--fsRules:2mm;--fsWpn:2.05mm;--fsFac:1.9mm;
 --cCardBg:#ffffff;--cCardBd:#000000;--cNameBg:#ffffff;--cNameFg:#111111;--cNameBd:#222222;--cFacBg:#000000;--cFacFg:#ffffff;
@@ -27,7 +27,7 @@ canvas{cursor:pointer;display:block;width:min(calc(100vw - 350px),calc((100vh - 
 #lg{grid-column:1;margin:0}
 #inf .card{margin:0 auto;border-width:.7mm}#inf .card.dead{filter:grayscale(1) brightness(.6)}
 #inf .cap{margin-top:6px;text-align:left}
-@media(max-width:900px),(max-aspect-ratio:1/1){#app{grid-template-columns:1fr}canvas{width:100%}#side{align-self:auto}#sideIn{position:static}#inf{flex:0 0 auto}#log{flex:0 0 150px}}
+@media(max-width:900px),(max-aspect-ratio:1/1){#app{grid-template-columns:1fr}#board{width:100%}canvas{width:100%}#side{align-self:auto}#sideIn{position:static}#inf{flex:0 0 auto}#log{flex:0 0 150px}}
 .card{width:var(--cw);height:var(--ch);border:.35mm solid var(--cCardBd);border-radius:3mm;overflow:hidden;position:relative;background:var(--cCardBg);background-clip:padding-box;isolation:isolate;color:#111;display:flex;flex-direction:column;flex:none;break-inside:avoid;box-shadow:0 3px 10px rgba(0,0,0,.35)}
 .namebox{display:flex;justify-content:space-between;align-items:center;gap:1.5mm;background:var(--cNameBg);border:.25mm solid var(--cNameBd);border-radius:3mm;padding:.9mm 2.2mm;font-weight:700;font-size:var(--fsName);color:var(--cNameFg);line-height:1.2}
 .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -58,6 +58,7 @@ canvas{cursor:pointer;display:block;width:min(calc(100vw - 350px),calc((100vh - 
 .card [data-rule]{cursor:help}.wpn .dead,.chip.dead{text-decoration:line-through;opacity:.55}
 #settings,#fleetWin,#dlg{position:fixed;inset:0;z-index:110;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:12px}
 .dbox{width:min(460px,100%)}.dlgb{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.dlgb button{flex:1 1 auto;margin:0;padding:10px 14px}
+.sbox.fwbox{width:min(1180px,100%)}.fwrow{display:flex;gap:10px;overflow-x:auto;padding:6px 2px 14px;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;overscroll-behavior-x:contain}.fwrow .card{scroll-snap-align:start}
 .sbox{width:min(720px,100%);max-height:min(88vh,100%);display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 40px rgba(0,0,0,.6)}
 .shead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:2px solid var(--amber)}
 .shead h2{margin:0;font:800 16px/1 "Arial Narrow","Franklin Gothic Medium",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
@@ -77,7 +78,7 @@ canvas{cursor:pointer;display:block;width:min(calc(100vw - 350px),calc((100vh - 
 #expMenu button{display:block;width:100%;text-align:left;padding:10px 12px;border:0;border-radius:0;background:transparent;color:#e8eaee;font-weight:600;white-space:nowrap}
 .sbody .row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:6px 0}.sbody input[type=color]{width:46px;height:30px;padding:0;border:1px solid var(--bd);background:transparent;cursor:pointer}
 canvas{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
-.card.sq{--icS:80mm}
+.card.sq{--icS:40mm}
 .cic{position:absolute;left:50%;top:50%;width:var(--icS);height:var(--icS);transform:translate(-50%,-50%);z-index:0;pointer-events:none}.cic img{display:block;width:100%;height:100%;object-fit:contain}
 .ov>*:not(.cic){position:relative;z-index:1}   /* the icon is a background picture, dead centre of the card; every text box sits on top of it */
 /* bottom: [toggles | abilities | actions | Confirm] centred on the board, deploy tray above it, round line + hint last */
@@ -97,11 +98,13 @@ body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}#app{
 #bar button:disabled{background:#272c34;color:#657080;opacity:1}
 #bar button.cur{outline:2px solid #fff;outline-offset:-3px}
 #rinfo{margin:0 16px 0 var(--cvl,16px);width:var(--cvw,auto);padding:0 0 calc(6px + env(safe-area-inset-bottom,0px));font-size:12px;line-height:14px;color:var(--mu)}#rinfo b{color:var(--fg)}
-#rnd,#ctl{min-height:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#ctl{color:var(--fg)}
-@media(max-width:900px),(max-aspect-ratio:1/1){#foot{background:var(--bg);margin-top:auto}#bar{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:0;padding:6px 10px 2px}#barMain{display:contents}
+#board{position:relative;width:fit-content;max-width:100%}
+#hud{position:absolute;left:0;right:0;top:6.25%;transform:translateY(-12px);display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none;z-index:2}   /* the round pill is centred 3 of the AI zone's 12 inches down; the status hint sits directly under it */
+#rnd,#ctl{max-width:94%;box-sizing:border-box;text-align:center;background:rgba(14,16,20,.66);border:1px solid rgba(255,255,255,.14);padding:3px 14px;font-size:12.5px;line-height:16px;color:var(--mu)}#rnd{border-radius:999px}#ctl{border-radius:14px;color:var(--fg)}#rnd b,#ctl b{color:var(--fg)}#rnd:empty,#ctl:empty{display:none}   /* top 6.25% of the board = 3 of the AI zone's 12 inches */
+@media(max-width:900px),(max-aspect-ratio:1/1){#foot{background:var(--bg);margin-top:auto;padding-bottom:calc(4px + env(safe-area-inset-bottom,0px))}#bar{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:0;padding:6px 10px 2px}#barMain{display:contents}
 #bar .ab{grid-row:1;grid-column:1/span 4;width:100%;height:46px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden}#bar .ab button{flex:1 0 auto;padding:0 10px}#bar .ab:empty{display:none}
 #bar button.cf{grid-row:1;grid-column:5/span 2;width:100%;height:46px;font-size:18px}#bar .ab:empty ~ .cf{grid-column:1/span 6}
-#tray{margin:0;width:auto;padding:4px 10px 0}#rinfo{width:auto}#rnd,#ctl{white-space:normal}
+#tray{margin:0;width:auto;padding:4px 10px 0}#rinfo{width:auto}#hud{transform:translateY(-11px)}#rnd,#ctl{font-size:11px;line-height:14px;padding:3px 10px}#rnd,#ctl{border-radius:12px}
 #bar .st{grid-row:2;grid-column:1/span 2;grid-template-columns:1fr;grid-template-rows:34px 34px}#bar .ac{grid-row:2;grid-column:3/span 4;grid-template-columns:1fr 1fr;grid-template-rows:34px 34px}
 #bar .st button,#bar .ac button{width:100%;height:34px;font-size:13px}#rinfo{margin:0;padding:0 10px calc(4px + env(safe-area-inset-bottom,0px))}}
 </style><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"></head><body>
@@ -110,10 +113,10 @@ body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}#app{
   <div class="expwrap" id="ngWrap"><button id="ngBtn">New game ▾</button><div id="ngMenu" hidden><button data-pts="300">300 point game</button><button data-pts="450">450 point game</button></div></div><button id="settingsBtn">⚙ Settings</button>
 </header>
 <div id="app">
-<canvas id="cv" width="936" height="624"></canvas>
+<div id="board"><canvas id="cv" width="936" height="624"></canvas><div id="hud"><div id="rnd"></div><div id="ctl"></div></div></div>
 <div id="side"><div id="sideIn"><div class="pn" id="inf"><span class="s">Click any ship or terrain piece to inspect it.</span></div><div class="pn" id="log"></div></div></div>
 </div>
-<div id="foot"><div id="tray" hidden></div><div id="bar"><div id="barMain"><div class="st"><button id="fcBtn" class="g">Facings</button><button id="rgBtn">Ranges</button></div><div class="ab" id="abBar"></div><div class="ac"><button id="aHold" disabled title="Pivot 180° on the spot; enemies hit this ship on 2+">Hold</button><button id="aMove" disabled>Move</button><button id="aCruise" disabled>Cruise</button><button id="aRam" disabled title="Ships only">Ram</button></div><button id="cfBtn" class="cf" disabled>Confirm</button></div></div><div id="rinfo"><div id="rnd"></div><div id="ctl"></div></div></div>
+<div id="foot"><div id="tray" hidden></div><div id="bar"><div id="barMain"><div class="st"><button id="fcBtn" class="g">Facings</button><button id="rgBtn">Ranges</button></div><div class="ab" id="abBar"></div><div class="ac"><button id="aHold" disabled title="Pivot 180° on the spot; enemies hit this ship on 2+">Hold</button><button id="aMove" disabled>Move</button><button id="aCruise" disabled>Cruise</button><button id="aRam" disabled title="Ships only">Ram</button></div><button id="cfBtn" class="cf" disabled>Confirm</button></div></div></div>
 <div id="dlg" hidden><div class="sbox dbox" role="dialog" aria-modal="true" aria-labelledby="dlgT"><div class="shead"><h2 id="dlgT"></h2></div><div class="sbody"><div id="dlgM"></div><div id="dlgB" class="dlgb"></div></div></div></div>
 <div id="settings" hidden>
   <div class="sbox" role="dialog" aria-modal="true" aria-label="Settings">
@@ -158,6 +161,8 @@ body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}#app{
         <p class="hint">You can only see an AI unit while one of your ships or squadrons has it within its turret range, or after it fires on you (it then stays visible for the rest of the game). Out of range it disappears again. This only limits what you see; the AI is unchanged. Sensor Readings only record what you can see.</p>
         <div class="row"><label><input type="checkbox" id="rsChal"> Challenge Mode</label></div>
         <p class="hint">At the beginning of each round, if the AI is holding as many objectives as you, all its models get +1 to hit rolls until the end of the round; if it is holding fewer, its models also get +1 to toughness rolls. (Round 1 starts level, so the AI gets +1 to hit.) Turning it on or off mid-game takes effect from the next round.</p>
+        <div class="row"><label><input type="checkbox" id="rsHints"> Show hints</label></div>
+        <p class="hint">A short tip under the round info on the board that says what to do next (and how to confirm or go back). Turn it off once you know the controls.</p>
       </div>
       <div class="spane" data-pane="display" hidden>
         <h3>Unit image size</h3>
@@ -170,7 +175,7 @@ body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}#app{
     </div>
   </div>
 </div>
-<div id="fleetWin" hidden><div class="sbox" role="dialog" aria-modal="true"><div class="shead"><h2>Your fleet</h2></div><div class="sbody" id="fwBody"></div><div style="padding:10px 14px"><button id="fwGo">Continue: place objectives</button></div></div></div>
+<div id="fleetWin" hidden><div class="sbox fwbox" role="dialog" aria-modal="true"><div class="shead"><h2>Your fleet</h2></div><div class="sbody" id="fwBody"></div><div style="padding:10px 14px"><button id="fwGo">Continue: place objectives</button></div></div></div>
 <script>
 const $=id=>document.getElementById(id),R=n=>Math.floor(Math.random()*n)+1,rd=d=>d*Math.PI/180,dir=h=>[Math.sin(rd(h)),-Math.cos(rd(h))],dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),norm=a=>((a%360+540)%360)-180,brg=(a,b)=>Math.atan2(b.x-a.x,-(b.y-a.y))*180/Math.PI,cl=(v,a,b)=>Math.max(a,Math.min(b,v));
 const W={EC:{n:'Energy Cannon',r:12,a:3,s:1,sp:'antiship'},GC:{n:'Giga Cannon',r:6,a:1,s:4,sp:'deadly'},LR:{n:'Linked Railgun',r:24,a:3,s:1,sp:'overheat'},MC:{n:'Missile Cluster',r:18,a:1,s:1,sp:'blast'},PC:{n:'Plasma Cannon',r:18,a:2,s:3,sp:'overheat'},PR:{n:'Precision Cannon',r:24,a:1,s:2,sp:'sniper'},RC:{n:'Rapid Cannon',r:12,a:3,s:0,sp:'twin'},WB:{n:'Weapon Batteries',r:6,a:2,s:2,sp:'broadside'},PL:{n:'Pod Launcher',r:6,a:2,s:0,sp:'boarding'}};
@@ -292,11 +297,11 @@ function ui(){const c=$('ctl'),s=G.sel;let h='';
  else if(G.mode=='vang')h=vangUI();else if(G.mode=='specpick')h=G.spmsg+'<br><span class="s">Right-click / long-press to go back.</span>';else if(G.mode=='objs')h='<b>Place objectives</b>: click inside the gold strip (over 9″ from table edges, deployment zones and other markers). '+O.length+' of '+G.nobj+' placed.';else if(G.mode=='deploy')h=G.dres?tmUI():depUI()+depPend();else if(G.mode=='wait')h='AI thinking…';
  else if(G.mode=='select')h='Click one of your blue units with a <b>white ring</b> to activate it.';
  else if(G.mode=='act'){h='<b>'+s.T.n+'</b>: '+((G.abl||[]).length?'use an ability if you want to, then ':'')+(s.T.sq&&engd(s).length?'it is engaged and can\u2019t move, so choose Hold (it can only shoot the squadrons it is engaged with).':'choose Hold (pivot 180°, enemies hit on 2+), Move + shoot, Cruise'+(s.T.sq?'':' or Ram')+'.')+' <span class="s">Click another unit to switch to it, or right-click / long-press to cancel.</span>'}
- else if(G.mode=='plan')h=G.act=='hold'?'<b>Hold</b>: pivot <span id="pvv">'+G.pv+'</span>° on the spot. Mouse: move to aim, <b>left-click</b> to confirm. Touch: <b>hold and drag</b> to aim, then press <b>Confirm</b> (bottom right). <span class="s">Right-click / long-press to go back.</span>':'<b>'+(G.act=='move'?'Move':'Cruise')+'</b>: aim where it should end up. It pivots <span id="pvv">'+G.pv+'</span>° after <span id="pfv">'+pfTxt()+'</span> (any point after half). Mouse: <b>left-click</b> to confirm. Touch: <b>hold and drag</b> anywhere, then press <b>Confirm</b>. <span class="s">Right-click / long-press to go back.</span>';
+ else if(G.mode=='plan')h=G.act=='hold'?'<b>Hold</b>: pivot <span id="pvv">'+G.pv+'</span>° on the spot. Mouse: move to aim, <b>left-click</b> to confirm. Touch: <b>hold and drag</b> to aim, then press <b>Confirm</b> (bottom right). <span class="s">Right-click / long-press to go back.</span>':'<b>'+(G.act=='move'?'Move':'Cruise')+'</b>: aim where it should end up. It pivots <span id="pvv">'+G.pv+'</span>° after <span id="pfv">'+pfTxt()+'</span>. Mouse: <b>left-click</b> to confirm. Touch: <b>hold and drag</b> anywhere, then press <b>Confirm</b>. <span class="s">Right-click / long-press to go back.</span>';
  else if(G.mode=='ram')h='Click a highlighted enemy ship to ram (must be within 45° ahead and cruise reach).<br><span class="s">Right-click / long-press to go back.</span>';
  else if(G.mode=='sqmove')h=sqUI();else if(0)h='Click the table to move the squadron (range '+(G.act=='move'?s.T.mv:s.T.cr)+'″). <button class="g" onclick="G.mode=\'act\';ui();draw()">Back</button>';
  else if(G.mode=='shoot'){h='<b>Shooting</b> — click an enemy in a red ring to open its weapon list, then press Fire. <span class="s">The activation ends by itself once no weapon has a target left.</span>'}
- c.innerHTML=h.replace(/<br>/g,' ')}
+ c.innerHTML=RS.hints===0||RS.hints===false?'':devHint(h.replace(/<br>/g,' '))}
 function info(u){$('inf').innerHTML='<b>'+(u.side?'AI ':'Your ')+u.T.n+'</b> Eva '+u.T.ev+'+ / Tou '+u.T.to+'+'+(u.carry?' · carrying '+u.carry:'')+'<br>'+(u.T.sq?'Damage '+u.hp+'/2':u.ups.map(x=>'<span class="s" style="'+(x.d>=x.m?'text-decoration:line-through':'')+'">'+x.n+(x.face?' ('+x.face+')':'')+' '+x.d+'/'+x.m+'</span>').join('<br>'))}
 /* ---------- AI ---------- */
 function ai(){if(G.over)return;const c=live().filter(u=>u.side==1&&!u.act&&u.T.ph==G.phase);if(!c.length){next();return}
@@ -496,10 +501,12 @@ function cardFor(u){const T=u.T,sq=!!T.sq,ic=icon(u.t,getComputedStyle(document.
  return '<article class="card ship'+(sq?' sq':'')+(u.dead?' dead':'')+'" style="--cCardBd:'+(u.side?'var(--en)':'var(--ac)')+'"><div class="body"><div class="ov"><div class="namebox"><div class="nm">'+(u.side?'AI ':'Your ')+T.n+'</div><div>'+T.mm+'mm</div></div><div class="fac">'+(sq?'Squadron':'Ship')+'</div><div class="rules">'+rules+'</div>'+hs+ts+ss+(im?'<div class="cic">'+im.replace(' class="ci"','')+'</div>':'')+'<div class="weapons">'+wl+'</div><div class="stats">'+grp.map(g=>'<div class="sg">'+g.map(([l,v])=>'<div class="stat"><b>'+l+'</b><i>'+v+'</i></div>').join('')+'</div>').join('')+'</div></div></div></article>'}
 function reCard(){if(INSP)inspect(INSP)}
 /* rule text on hover (or tap) for anything on the card marked data-rule */
-const rt=document.createElement('div');rt.style.cssText='position:fixed;z-index:11;pointer-events:none;display:none;background:var(--pn);color:var(--fg);border:1px solid var(--bd);border-radius:6px;padding:6px 8px;max-width:260px;font-size:12px;line-height:1.35;box-shadow:0 2px 8px rgba(0,0,0,.35)';document.body.appendChild(rt);
+const rt=document.createElement('div');rt.style.cssText='position:fixed;z-index:300;pointer-events:none;display:none;background:var(--pn);color:var(--fg);border:1px solid var(--bd);border-radius:6px;padding:6px 8px;max-width:260px;font-size:12px;line-height:1.35;box-shadow:0 2px 8px rgba(0,0,0,.35)';document.body.appendChild(rt);
 function rtShow(el){rt.innerHTML=el.dataset.rule.split('|').map(n=>'<b>'+n+'</b> '+(RULES[n]||'')).join('<br>');rt.style.display='block';const r=el.getBoundingClientRect();rt.style.left=Math.max(4,Math.min(r.left,innerWidth-rt.offsetWidth-8))+'px';let y=r.top-rt.offsetHeight-6;if(y<4)y=r.bottom+6;rt.style.top=y+'px'}
 $('inf').addEventListener('mouseover',e=>{const el=e.target.closest('[data-rule]');if(el)rtShow(el);else rt.style.display='none'});
 $('inf').addEventListener('mouseleave',()=>rt.style.display='none');
+$('fwBody').addEventListener('mouseover',e=>{const el=e.target.closest('[data-rule]');if(el)rtShow(el);else rt.style.display='none'});$('fwBody').addEventListener('mouseleave',()=>rt.style.display='none');$('fwBody').addEventListener('click',e=>{const el=e.target.closest('[data-rule]');if(el)rtShow(el);else rt.style.display='none'});
+$('fwGo').addEventListener('click',()=>rt.style.display='none');
 $('inf').addEventListener('click',e=>{const el=e.target.closest('[data-rule]');if(el)rtShow(el);else rt.style.display='none'});
 function fitCard(){const w=$('inf'),c=w.querySelector('.card');if(!c)return;c.style.zoom=1;const cp=w.querySelector('.cap'),z=Math.min(1.25,(w.clientHeight-16-(cp?cp.offsetHeight+6:0))/c.offsetHeight,(w.clientWidth-16)/c.offsetWidth);c.style.zoom=Math.max(.55,z)}
 addEventListener('resize',fitCard);
@@ -595,14 +602,15 @@ $('isz').oninput=e=>{ISC=+e.target.value/100;try{localStorage.setItem('wf-isz',I
 $('iszR').onclick=()=>{ISC=1;try{localStorage.removeItem('wf-isz')}catch(x){}iszSync();draw()};
 iszSync();
 /* ---------- rules, sensors, view toggles ---------- */
-let RS={adv:0,sens:0,chal:0},VW={f:0,r:1};
+let RS={adv:0,sens:0,chal:0,hints:1},VW={f:0,r:1};
 try{Object.assign(RS,JSON.parse(localStorage.getItem('wf-rules')||'{}'))}catch(e){}
 try{Object.assign(VW,JSON.parse(localStorage.getItem('wf-view')||'{}'))}catch(e){}
 function vis(u){if(!RS.sens||u.side==0||u.shot)return true;return U.some(f=>f.side==0&&!f.dead&&!f.off&&dist(f,u)-f.r-u.r<=f.T.t[0])}
-function rsSync(){$('rsAdv').checked=!!RS.adv;$('rsSens').checked=!!RS.sens;$('rsChal').checked=!!RS.chal}
+function rsSync(){$('rsAdv').checked=!!RS.adv;$('rsSens').checked=!!RS.sens;$('rsChal').checked=!!RS.chal;$('rsHints').checked=RS.hints!==0&&RS.hints!==false}
 function rsSave(){try{localStorage.setItem('wf-rules',JSON.stringify(RS))}catch(e){}}
 $('rsAdv').onchange=e=>{RS.adv=e.target.checked?1:0;rsSave()};
 $('rsSens').onchange=e=>{RS.sens=e.target.checked?1:0;rsSave();ui();draw()};
+$('rsHints').onchange=e=>{RS.hints=e.target.checked?1:0;rsSave();ui()};
 $('rsChal').onchange=e=>{RS.chal=e.target.checked?1:0;rsSave();if(!RS.chal){G.cb=0}ui()};
 rsSync();
 function vwSync(){$('fcBtn').textContent='Facings';$('rgBtn').textContent='Ranges';$('fcBtn').setAttribute('aria-pressed',VW.f?'true':'false');$('rgBtn').setAttribute('aria-pressed',VW.r?'true':'false');$('fcBtn').classList.toggle('g',!VW.f);$('rgBtn').classList.toggle('g',!VW.r)}
@@ -634,6 +642,11 @@ const mm9=cv.onmousemove;cv.onmousemove=e=>{mm9(e);if(G.mode=='sqmove'&&G.sel&&G
 function tmUI(){return '<b>Tactical Master</b>: place it anywhere over 9″ from enemies, then rotate it freely (360°) and confirm, or keep it in reserve for a later round.'+depPend()}
 function depPend(){return G.dp?' <b>Placed: now rotate it.</b> Hold and drag to turn it (mouse: move to aim, click to confirm), then press <b>Confirm</b> (bottom right). <span class="s">Right-click / long-press picks it up again.'+(G.dres?' A Tactical Master can face any direction.':' Facing is limited to 90° either side of straight ahead.')+'</span>':' <span class="s">Hold and drag (or click) on the table to place it; you rotate it next. <span style="color:#ff9a2e">Orange</span> = difficult or dangerous terrain, <span style="color:#ff4040">red</span> = not allowed.</span>'}
 /* round / phase / markers line at the top of the control box */
+/* status hint: show only the instructions that fit the device (touch: no mouse text; mouse: no touch text) */
+function devHint(h){const t=matchMedia('(hover:none)').matches;
+ if(t)h=h.replace(/\s?\(mouse:[^)]*\)/gi,'').replace(/Mouse:.*?(?=Touch:)/s,'').replace(/Touch: <b>hold and drag<\/b>/,'<b>Hold and drag</b>').replace(/Touch: /,'').replace(/Right-click \/ long-press/g,'Long-press').replace(/right-click \/ long-press/g,'long-press').replace(/Click another unit/g,'Tap another unit').replace(/left-click/g,'tap');
+ else h=h.replace(/ ?Touch:.*?(?=<span class="s">|$)/s,' ').replace(/Right-click \/ long-press/g,'Right-click').replace(/right-click \/ long-press/g,'right-click');
+ return h.replace(/\s{2,}/g,' ')}
 const _ui9=ui;ui=function(){_ui9();const c=$('ctl');
  if(G.round&&G.mode!='size'&&!G.over){const setup=(G.mode=='objs'||G.mode=='deploy')&&!G.dres;$('rnd').innerHTML='<b>Round '+G.round+' of 4</b> · '+(setup?'setup':PH[G.phase]+' phase')+' · Markers: you '+score(0)+(RS.sens?'':' / AI '+score(1))+(RS.chal&&G.cb?' \u00b7 AI bonus: +1 to hit'+(G.cb==2?', +1 toughness':''):'')}else $('rnd').innerHTML=''
  if(INSP&&!INSP.terr&&INSP.side&&!vis(INSP)){INSP=null;$('inf').innerHTML='<span class="s">Click any ship or terrain piece to inspect it.</span>'}};
@@ -646,15 +659,9 @@ function genTerrainCore(){const base=['cover','cover','cover','cover','difficult
   if(TR.every(z=>O.every(o=>Math.hypot(o.x-z.x,o.y-z.y)>z.r+(z.k=='impassable'?2:.5))))return}
  TR=TR.filter(z=>O.every(o=>Math.hypot(o.x-z.x,o.y-z.y)>z.r+.5))}
 /* fleet window shown when a game starts */
-function fleetWin(){const pr={cruiser:80,destroyer:60,corvette:40},u=U.filter(x=>x.side==0),sh=u.filter(x=>!x.T.sq),sq=u.filter(x=>x.T.sq);let tot=sq.length*10;
- const rows=sh.map(x=>{const p=pr[x.t]+(x.hero?HT[x.hero].c:0)+(x.title?HT[x.title].c:0);tot+=p;const T=x.T;
-  const ws=x.ups.filter(q=>q.k=='w').map(q=>'<b>'+q.n+'</b> ('+(FACE[q.face]||q.face)+', '+q.w.r+'″ A'+q.w.a+' S'+q.w.s+(q.w.sp?', '+spn(q.w.sp):'')+')').join('<br>'),
-   sy=x.ups.filter(q=>q.k=='s').map(q=>'<b>'+q.n+'</b>: '+(RULES[q.n]||'')).join('<br>');
-  return '<div style="border:1px solid var(--line);border-radius:6px;padding:6px 10px;margin:8px 0"><b>'+T.n+'</b> <span class="s">· '+p+' pts · Move '+T.mv+'″ / Cruise '+T.cr+'″ · Turret '+T.t[0]+'″ A'+T.t[1]+' S'+T.t[2]+' · Eva '+T.ev+'+ / Tou '+T.to+'+</span>'+
-   (x.hero?'<br><b>Hero – '+HT[x.hero].n+':</b> <span class="s">'+HT[x.hero].d+'</span>':'')+(x.title?'<br><b>Title – '+HT[x.title].n+':</b> <span class="s">'+HT[x.title].d+'</span>':'')+
-   '<div class="s" style="margin-top:4px">'+ws+(ws&&sy?'<br>':'')+sy+'</div></div>'}).join('');
- const cnt={};sq.forEach(x=>cnt[x.t]=(cnt[x.t]||0)+1);const res=sq.filter(x=>x.res==2).length;
- $('fwBody').innerHTML='<p><b>'+tot+' pts</b> · '+sh.length+' ships, '+sq.length+' squadrons. Heroes and Titles were assigned at random.</p>'+rows+'<div style="border:1px solid var(--line);border-radius:6px;padding:6px 10px;margin:8px 0"><b>Squadrons</b> <span class="s">· 10 pts each</span><br>'+Object.keys(cnt).map(t=>cnt[t]+'× '+TY[t].n+' <span class="s">(Move '+TY[t].mv+'″, Cruise '+TY[t].cr+'″, Eva '+TY[t].ev+'+, Tou '+TY[t].to+'+'+(TY[t].sp?', '+spn(TY[t].sp):'')+')</span>').join('<br>')+(res?'<br><span class="s">'+res+' of them start in reserve (Ace Carrier).</span>':'')+'</div>'+(sh.some(x=>x.res==1)?'<p class="s">Your Tactical Master starts in reserve and deploys at the start of round 2.</p>':'');
+function fleetWin(){const u=U.filter(x=>x.side==0),sh=u.filter(x=>!x.T.sq),sq=u.filter(x=>x.T.sq),pr={cruiser:80,destroyer:60,corvette:40};
+ const tot=sq.length*10+sh.reduce((p,x)=>p+pr[x.t]+(x.hero?HT[x.hero].c:0)+(x.title?HT[x.title].c:0),0),res=sq.filter(x=>x.res==2).length;
+ $('fwBody').innerHTML='<p><b>'+tot+' pts</b> \u00b7 '+sh.length+' ships, '+sq.length+' squadrons. Heroes and Titles were assigned at random. Scroll sideways to see every card; hover or tap a rule on a card to read it.</p><div class="fwrow">'+[...sh,...sq].map(x=>cardFor(x)).join('')+'</div>'+(res?'<p class="s">'+res+' of your squadrons start in reserve (Ace Carrier).</p>':'')+(sh.some(x=>x.res==1)?'<p class="s">Your Tactical Master starts in reserve and may deploy at the start of any round after the first.</p>':'');
  $('fleetWin').hidden=false}
 $('fwGo').onclick=()=>{$('fleetWin').hidden=true};
 askSize();
