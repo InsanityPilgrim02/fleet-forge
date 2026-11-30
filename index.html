@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Grimdark Future: Warfleets</title><meta name="theme-color" content="#14161a"><meta name="wf-build" content="2026-11-30.1">   <!-- bump on every release: the update check compares this against the server copy --><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Grimdark Future: Warfleets</title><meta name="theme-color" content="#14161a"><meta name="wf-build" content="2026-11-30.14">   <!-- bump on every release: the update check compares this against the server copy --><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>
 :root{--bg:#2a2f38;--fg:#e8eaee;--pn:#1e2229;--bd:#343a44;--ac:#4aa3ff;--en:#ff6b6b;--tb:#0e1420;--gd:#e0a800;--mu:#9aa3b0;--ink:#14161a;--amber:#f2a93b;--panel:#1e2229;--line:#343a44;--bench:#2a2f38;
 --cw:63mm;--ch:88mm;--icS:50mm;--fsName:2.8mm;--fsRules:2mm;--fsWpn:2.05mm;--fsFac:1.9mm;
 --cCardBg:#ffffff;--cCardBd:#000000;--cNameBg:#ffffff;--cNameFg:#111111;--cNameBd:#222222;--cFacBg:#000000;--cFacFg:#ffffff;
@@ -102,11 +102,11 @@ body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}#app{
 .htg{display:flex;gap:8px}header .htg button{padding:7px 14px}
 #bar{display:none !important}   /* the old buttons stay in the page as hidden controllers: the circles around the unit press them */
 #rad{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:4;overflow:visible}
-.rb{position:absolute;transform:translate(-50%,-50%);border-radius:50%;border:2px solid rgba(255,255,255,.92);background:var(--amber);color:#14161a;padding:0;margin:0;min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font:800 10.5px/1.1 Arial,sans-serif;letter-spacing:0;text-transform:none;box-shadow:0 2px 10px rgba(0,0,0,.6);cursor:pointer;pointer-events:auto;touch-action:manipulation;animation:rbin .14s ease-out}
+.rb{position:absolute;transform:translate(-50%,-50%);border-radius:50%;--g:var(--amber);border:2px solid var(--g);background:var(--amber);color:#14161a;padding:0;margin:0;min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font:800 10.5px/1.1 Arial,sans-serif;letter-spacing:0;text-transform:none;box-shadow:0 0 6px var(--g),0 0 14px var(--g),inset 0 0 6px rgba(255,255,255,.35);cursor:pointer;pointer-events:auto;touch-action:manipulation;animation:rbin .14s ease-out}
 .rb span{display:block;max-width:100%;white-space:nowrap}.rb .t3{font-weight:600;font-size:9px;opacity:.85}.rb .big{font-size:19px;line-height:1}
-.rb.ab{background:var(--ac)}.rb.ok{background:#3ddc97}.rb.bk{background:#3a414d;color:#e8eaee;border-color:rgba(255,255,255,.5)}
-.rb:disabled{background:#272c34;color:#7c8696;border-color:rgba(255,255,255,.18);cursor:default;box-shadow:none}
-.rb:not(:disabled):hover{filter:brightness(1.12);transform:translate(-50%,-50%) scale(1.07)}
+.rb.ab{background:var(--ac);--g:var(--ac)}.rb.ok{background:#3ddc97;--g:#3ddc97}.rb.bk{background:#3a414d;color:#e8eaee;--g:#9aa5b8}
+.rb:disabled{background:#272c34;color:#7c8696;--g:rgba(255,255,255,.18);cursor:default;box-shadow:none}
+.rb:not(:disabled):hover{filter:brightness(1.12);transform:translate(-50%,-50%) scale(1.07);box-shadow:0 0 8px var(--g),0 0 22px var(--g),inset 0 0 6px rgba(255,255,255,.45)}
 @keyframes rbin{from{opacity:0;transform:translate(-50%,-50%) scale(.35)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 @media(max-width:640px){.rb{font-size:9.5px}.rb .t3{font-size:8px}}
 #cv{background:transparent;position:relative;z-index:1}   /* the table colour and the sonar sweep live on the canvas behind it */
@@ -120,6 +120,53 @@ body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}#app{
 #tray{margin:0;width:auto;padding:4px 10px 0}#rinfo{width:auto}#hud{transform:translateY(-11px)}#rnd,#ctl{font-size:11px;line-height:14px;padding:3px 10px}#rnd,#ctl{border-radius:12px}
 #bar .st{grid-row:2;grid-column:1/span 2;grid-template-columns:1fr;grid-template-rows:34px 34px}#bar .ac{grid-row:2;grid-column:3/span 4;grid-template-columns:1fr 1fr;grid-template-rows:34px 34px}
 #bar .st button,#bar .ac button{width:100%;height:34px;font-size:13px}#rinfo{margin:0;padding:0 10px calc(4px + env(safe-area-inset-bottom,0px))}}
+
+/* ---------- dice tray ---------- */
+#dt{flex:0 0 25%;height:25%;min-height:0;overflow:hidden;display:flex;flex-direction:column;position:relative;width:auto;box-sizing:border-box;background:rgba(14,16,20,.88);border:1.5px solid #ffd23f;border-radius:10px;padding:4px 8px 6px;color:var(--fg);box-shadow:0 0 6px #ffd23f,0 0 16px rgba(255,210,63,.45),inset 0 0 10px rgba(255,210,63,.12);font:12px/1.3 Arial,sans-serif}
+#dt .dh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font:800 10px/1.4 Arial,sans-serif;letter-spacing:.14em;color:#ffd23f;text-shadow:0 0 6px #ffd23f}
+#dtm{font-weight:600;letter-spacing:0;color:var(--mu);text-shadow:none;text-align:right}
+#dt.idle{opacity:.72}
+#dtn{min-height:15px;flex:0 0 auto;margin-top:1px;font:800 12px/1.25 Arial,sans-serif;color:#fff;text-shadow:0 0 8px #ffd23f,0 0 16px #ffd23f}#dtn small{font:600 10px Arial,sans-serif;color:var(--mu);text-shadow:none}
+#dtb{flex:1 1 0;min-height:0;overflow:auto;margin-top:2px}
+#dt .dl{font-size:9.5px;color:var(--mu);margin:3px 0 0}
+#dt .dr{display:flex;flex-wrap:wrap;gap:0 6px}
+.die{position:relative;width:34px;height:34px;margin:8px 5px 14px;perspective:260px;cursor:default;outline:0}
+.die.landed:not(.done){cursor:pointer}
+.die .dt{width:100%;height:100%;transform-style:preserve-3d;transform:rotateX(-24deg) rotateY(-28deg)}
+.die .dc{position:relative;width:100%;height:100%;transform-style:preserve-3d}
+.die .f{position:absolute;inset:0;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:5px;box-sizing:border-box;border-radius:7px;background:linear-gradient(145deg,#fff08a,#ffd23f 55%,#f2a93b);border:1.5px solid #fff6b8;box-shadow:inset 0 0 8px rgba(255,255,255,.55),0 0 10px rgba(255,210,63,.8);backface-visibility:hidden}
+.die .f b{align-self:center;justify-self:center;width:6px;height:6px;border-radius:50%;background:#2a1d00;box-shadow:inset 0 0 2px #000}
+.die .f1{transform:translateZ(17px)}.die .f6{transform:rotateY(180deg) translateZ(17px)}.die .f3{transform:rotateY(90deg) translateZ(17px)}.die .f4{transform:rotateY(-90deg) translateZ(17px)}.die .f2{transform:rotateX(90deg) translateZ(17px)}.die .f5{transform:rotateX(-90deg) translateZ(17px)}
+.die.wait .f{filter:saturate(.6) brightness(.78)}
+.die.toss{animation:dtoss 1.2s ease-out both}
+@keyframes dtoss{0%{transform:translate(-30px,8px) scale(.8)}35%{transform:translate(-8px,-42px) scale(1.25)}62%{transform:translate(0,0) scale(1)}78%{transform:translate(0,-12px)}100%{transform:none}}
+.die.landed:not(.done)::before{content:'';position:absolute;inset:-5px;border:1.5px dashed #ffd23f;border-radius:10px;animation:dprompt 1s ease-in-out infinite;pointer-events:none}
+@keyframes dprompt{50%{opacity:.25}}
+.die.done{opacity:.6}.die.done.six,.die.done.one{opacity:.85}
+.die.done::before{content:'\2713';position:absolute;right:-8px;top:-10px;font:900 13px/1 Arial,sans-serif;color:#3ddc97;text-shadow:0 0 6px #3ddc97}
+.die.landed::after{content:'';position:absolute;inset:-3px;border:2px solid #fff;border-radius:10px;box-shadow:0 0 12px #ffd23f;pointer-events:none;opacity:0;animation:dburst .8s ease-out}
+@keyframes dburst{0%{opacity:.9;transform:scale(.7)}100%{opacity:0;transform:scale(2)}}
+.die.six .f{background:linear-gradient(145deg,#fff,#fff08a 60%,#ffd23f);box-shadow:0 0 14px #fff,0 0 28px #ffd23f}
+.die.six.landed:not(.done){animation:dpulse .9s ease-in-out infinite}
+@keyframes dpulse{50%{transform:scale(1.16)}}
+.die.one .f{background:linear-gradient(145deg,#ffb3b3,#ff5a5a 60%,#e02b2b);border-color:#ffd0d0;box-shadow:inset 0 0 8px rgba(255,255,255,.45),0 0 14px #ff3b3b,0 0 26px rgba(255,59,59,.7)}
+.die.one.landed::after{border-color:#ff6b6b;box-shadow:0 0 12px #ff3b3b}
+.die.one.landed:not(.done){animation:dshake .45s ease-in-out 2}
+@keyframes dshake{25%{transform:translateX(-4px) rotate(-6deg)}75%{transform:translateX(4px) rotate(6deg)}}
+.die .cap{position:absolute;left:50%;transform:translateX(-50%);bottom:-15px;font:800 8.5px/1 Arial,sans-serif;letter-spacing:.04em;white-space:nowrap;color:var(--mu)}
+.die.six .cap{color:#fff;text-shadow:0 0 6px #ffd23f}.die.one .cap{color:#ff7b7b;text-shadow:0 0 6px #ff3b3b}
+#dts{flex:0 0 auto;max-height:26px;overflow:auto;margin-top:2px;font-size:9.5px;font-weight:700;display:flex;flex-wrap:wrap;gap:0 10px}#dts .s6{color:#fff;text-shadow:0 0 6px #ffd23f}#dts .s1{color:#ff7b7b;text-shadow:0 0 6px #ff3b3b}#dts div{margin:0}
+#dt .da{flex:0 0 auto;display:flex;gap:6px;margin-top:3px}
+#dt .da button{flex:1;margin:0;padding:4px 8px;font-weight:800;border-radius:6px;border:1.5px solid #ffd23f;background:transparent;color:#ffd23f;text-shadow:0 0 6px #ffd23f;box-shadow:0 0 6px #ffd23f}
+#dtr:not(:disabled){animation:dprompt 1s ease-in-out infinite}
+#dtc:not(:disabled){background:#3ddc97;color:#14161a;border-color:#3ddc97;text-shadow:none;box-shadow:0 0 10px #3ddc97}
+#dt .da button:disabled{opacity:.3;box-shadow:none;cursor:default}
+#dt.ai{border-color:#ff6b6b;box-shadow:0 0 6px #ff6b6b,0 0 16px rgba(255,107,107,.45),inset 0 0 10px rgba(255,107,107,.12)}#dt.ai .dh{color:#ff8a8a;text-shadow:0 0 6px #ff6b6b}
+body.dthold #cv,body.dthold .rb{pointer-events:none}   /* the game waits until every roll is counted and confirmed */
+@media(max-width:900px),(max-aspect-ratio:1/1){#dt{flex:0 0 auto;height:auto;aspect-ratio:6/1}}   /* stacked layout: as tall as the deployment zone is (a sixth of the board's width) */
+/* the same yellow neon border and heading as the dice tray, on Sensor Readings and the Black Box */
+#inf,#log{border:1.5px solid #ffd23f;box-shadow:0 0 6px #ffd23f,0 0 16px rgba(255,210,63,.45),inset 0 0 10px rgba(255,210,63,.12)}
+#inf::before,#log::before{color:#ffd23f;text-shadow:0 0 6px #ffd23f}
 </style><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"></head><body>
 <header>
   <h1>Warfleets</h1>
@@ -149,6 +196,7 @@ body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}#app{
 <li><b>Shooting:</b> after moving, click an enemy to open a ring of weapon circles around it, then tap each weapon that can reach it to fire. A spinning red reticle marks enemies in reach, a pulsing line joins your ship to the enemy you have selected, and hovering one lists the weapons that can fire at it. Dashed rings under your ship show each weapon’s range. Your activation ends by itself once no weapon has a target left.</li>
 <li><b>Game rules</b> (Game rules tab): Core rules by default. <b>Advanced rules</b> adds the Beginner’s Guide terrain pieces (planets, asteroid fields, nebulae, stations, stars and so on) from the next game. <b>Sensors</b> is an optional crutch for you: AI units are only visible while one of your units has them inside its turret range, or after they fire on you (they then stay visible for the rest of the game). The Black Box (bottom right) only lists what you can see.</li>
 <li><b>Objectives:</b> markers can be picked up and carried; the score line at the top shows markers carried by each side.</li>
+<li><b>Dice tray:</b> attack rolls and the damage (toughness) rolls that follow are separate trays: the first tells you how many hits landed, then the damage dice come up. Every roll the rules make (hit rolls, toughness rolls, overheat, pushes and so on) appears in the tray at the bottom right. Press <b>Roll dice</b>, wait for them to land, click each die to count it, then press <b>Confirm</b> (the enemy’s dice appear in their own red tray one after another and roll, count and confirm themselves). Natural <b>6</b>s and <b>1</b>s glow, and a 1 on an overheating weapon is flagged as <b>OVERHEAT</b>. The game waits for you before it moves on, and the Black Box lines for those rolls are written after you confirm.</li>
 <li><b>Terrain:</b> cover, difficult, impassable and dangerous terrain are all in play. Hover a terrain piece for its rule names, or click it to see the full rules on the card; a unit standing inside terrain is noted under its card.</li>
 </ul>
 <h3>Inspecting units</h3>
@@ -194,7 +242,7 @@ body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}#app{
 </div>
 <div id="fleetWin" hidden><div class="sbox fwbox" role="dialog" aria-modal="true"><div class="shead"><h2>Your fleet</h2></div><div class="sbody" id="fwBody"></div><div style="padding:10px 14px"><button id="fwGo">Continue: place objectives</button></div></div></div>
 <script>
-const $=id=>document.getElementById(id),R=n=>Math.floor(Math.random()*n)+1,rd=d=>d*Math.PI/180,dir=h=>[Math.sin(rd(h)),-Math.cos(rd(h))],dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),norm=a=>((a%360+540)%360)-180,brg=(a,b)=>Math.atan2(b.x-a.x,-(b.y-a.y))*180/Math.PI,cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+const $=id=>document.getElementById(id),R=n=>{const v=Math.floor(Math.random()*n)+1;if(n==6&&window.DT)DT.rec(v);return v},rd=d=>d*Math.PI/180,dir=h=>[Math.sin(rd(h)),-Math.cos(rd(h))],dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),norm=a=>((a%360+540)%360)-180,brg=(a,b)=>Math.atan2(b.x-a.x,-(b.y-a.y))*180/Math.PI,cl=(v,a,b)=>Math.max(a,Math.min(b,v));
 const W={EC:{n:'Energy Cannon',r:12,a:3,s:1,sp:'antiship'},GC:{n:'Giga Cannon',r:6,a:1,s:4,sp:'deadly'},LR:{n:'Linked Railgun',r:24,a:3,s:1,sp:'overheat'},MC:{n:'Missile Cluster',r:18,a:1,s:1,sp:'blast'},PC:{n:'Plasma Cannon',r:18,a:2,s:3,sp:'overheat'},PR:{n:'Precision Cannon',r:24,a:1,s:2,sp:'sniper'},RC:{n:'Rapid Cannon',r:12,a:3,s:0,sp:'twin'},WB:{n:'Weapon Batteries',r:6,a:2,s:2,sp:'broadside'},PL:{n:'Pod Launcher',r:6,a:2,s:0,sp:'boarding'}};
 const TY={cruiser:{n:'Cruiser',mv:4,cr:6,t:[24,2,2],ev:2,to:2,r:1.18,mm:60,ph:3,sz:3},destroyer:{n:'Destroyer',mv:6,cr:9,t:[18,2,1],ev:3,to:3,r:1.18,mm:60,ph:2,sz:2},corvette:{n:'Corvette',mv:8,cr:12,t:[12,2,0],ev:4,to:4,r:.63,mm:32,ph:1,sz:1},gunship:{n:'Gunship',mv:10,cr:15,t:[2,2,0],ev:5,to:5,sq:1,r:.63,mm:32,ph:0,sz:0,sp:''},fighter:{n:'Fighter',mv:10,cr:15,t:[2,3,0],ev:5,to:6,sq:1,r:.63,mm:32,ph:0,sz:0,sp:'antisq'},bomber:{n:'Bomber',mv:8,cr:12,t:[2,1,2],ev:4,to:5,sq:1,r:.63,mm:32,ph:0,sz:0,sp:'antiship deadly'}};
 const SQ=['fighter','fighter','bomber','gunship'];
@@ -207,7 +255,7 @@ const PH=['Squadrons','Light ships','Medium ships','Heavy ships'],cv=$('cv');
 let U=[],O=[],G={},BO=()=>0;
 function mk(side,t,ups,x,y){const o={side,t,T:TY[t],r:TY[t].r,x,y,h:side?180:0,act:0,held:0,carry:0,dead:0,hp:0,ups:[],start:1};
  (ups||[]).forEach(u=>{const p=u.split(':');o.ups.push(p.length>1?{k:'w',n:W[p[0]].n,w:W[p[0]],face:p[1],d:0,m:2}:{k:'s',n:u,d:0,m:u=='Armored Plating'?4:2})});return o}
-const has=(s,n)=>s.ups.some(u=>u.n==n&&u.d<u.m),log=(t,...u)=>{if(RS.sens&&u.some(x=>x&&x.side==1&&!vis(x)))return;const l=$('log');l.innerHTML+=t+'<br>';l.scrollTop=1e9};
+const has=(s,n)=>s.ups.some(u=>u.n==n&&u.d<u.m),log=(t,...u)=>{if(window.DT&&DT.bufLog(t,u))return;if(RS.sens&&u.some(x=>x&&x.side==1&&!vis(x)))return;const l=$('log');l.innerHTML+=t+'<br>';l.scrollTop=1e9};
 const sizeBtns=()=>'<span class="s">Use the <b>New game</b> button (top right) to pick a 300 or 450 point game.</span>';
 function askSize(){INSP=null;$('inf').innerHTML='<span class="s">Click any ship or terrain piece to inspect it.</span>';U=[];O=[];MN=[];TR=[];DQ=[];$('log').innerHTML='';G={mode:'size',over:0,round:1,phase:0,turn:0};ui();draw()}
 function newGame(pts){const big=pts==450;INSP=null;$('inf').innerHTML='<span class="s">Click any ship or terrain piece to inspect it.</span>';U=[];O=[];$('log').innerHTML='';
@@ -237,7 +285,7 @@ function dqRun(){const e=DQ.shift();if(!e){G.dqo=0;const f=G.after;G.after=null;
  if(m.dead||!lv.length){dqRun();return}
  if(lv.length<2){dmg(m,n,lv[0],1);dqRun();return}
  dlg('Assign damage','Your <b>'+m.T.n+'</b> takes <b>'+n+'</b> damage. Choose the upgrade that takes it; it keeps taking damage until it is disabled.',lv.map(x=>({t:x.n+(x.face?' ('+x.face+')':'')+' \u00b7 '+x.d+'/'+x.m,f:()=>{dmg(m,n,x,1);dqRun()}})),0)}
-function dqGate(fn){if(DQ.length||G.dqo){G.after=fn;return 1}return 0}
+function dqGate(fn){if(DQ.length||G.dqo||(window.DT&&DT.hold)){G.after=fn;return 1}return 0}
 function blockRoll(m,hits,w,rear){let f=0;for(let i=0;i<hits;i++){const d=R(6);if(!(d==6||(d!=1&&d-w.s-(rear?1:0)>=m.T.to-coverBonus(m)-(m.side==1&&G.cb==2?1:0))))f++}return f*(w.sp.includes('deadly')?2:1)}
 function fire(s,w,t){w.tg.push(t);if(w.n=='Turret'){if(has(s,'Nuclear Ammo'))reveal(s,'Nuclear Ammo');if(w.trk)reveal(s,'Tracking Servo')}else reveal(s,w.n);if(s.side==1&&t.side==0)s.shot=1;G.far=dist(s,t)-s.r-t.r>12;G.att=s;const rear=!t.T.sq&&Math.abs(norm(brg(t,s)-t.h))>=135;let need=t.T.ev;
  if(rear)need--;if(s.T.sq&&t.T.sq)need--;if(w.trk&&w.face=='all')need--;if(s.side==1&&G.cb)need--;
@@ -302,7 +350,7 @@ cv.onclick=e=>{const p=sx(e);const hit=live().filter(u=>vis(u)&&dist(u,p)<=hr(u)
 function start(s){if(s.T.sq)return;heroStart(s);if(s.dead)return;
  if(s.bm){let rem=0,d=0;for(let i=0;i<s.bm;i++)R(6)>=4?rem++:d++;log((s.side?'AI ':'Your ')+s.T.n+' boarding: '+rem+' marker(s) cleared, '+d+' damage.',s);s.bm-=rem;dmg(s,d);if(s.dead)return}
  if(has(s,'Repair Bay')){const a=live().filter(u=>u!=s&&u.side==s.side&&!u.T.sq&&dist(u,s)-u.r-s.r<=4&&u.ups.some(x=>x.d>0)).sort((x,y)=>y.ups.reduce((q,z)=>q+z.d,0)-x.ups.reduce((q,z)=>q+z.d,0))[0];if(a){const u=a.ups.filter(x=>x.d>0).sort((x,y)=>y.d-x.d)[0];u.d--;reveal(s,'Repair Bay');log('Repair Bay fixes 1 damage on '+a.T.n+'.',a)}}
- if(has(s,'Tractor Beam')){const t=live().filter(u=>u.side!=s.side&&!u.T.sq&&dist(u,s)-u.r-s.r<=8).sort((x,y)=>dist(s,x)-dist(s,y))[0];if(t){const d=dist(s,t),mv=Math.min(R(6)+1,Math.max(0,d-s.r-t.r));t.x+=(s.x-t.x)/d*mv;t.y+=(s.y-t.y)/d*mv;reveal(s,'Tractor Beam');log('Tractor Beam drags '+t.T.n+' '+mv.toFixed(1)+'″ closer.')}}}
+ if(has(s,'Tractor Beam')){const t=live().filter(u=>u.side!=s.side&&!u.T.sq&&dist(u,s)-u.r-s.r<=8).sort((x,y)=>dist(s,x)-dist(s,y))[0];if(t){const d=dist(s,t),mv=Math.min(R(6)+1,Math.max(0,d-s.r-t.r));const pm=tractorPull(s,t,mv);reveal(s,'Tractor Beam');log('Tractor Beam drags '+t.T.n+' '+pm.toFixed(1)+'″ closer'+(pm<mv-.01?' (stopped by impassable terrain)':'')+'.')}}}
 function canFire(s){return !s.dead&&s.wl.some(w=>live().some(e=>e.side!=s.side&&vis(e)&&canShoot(s,w,e)))}
 /* an activation ends by itself as soon as no weapon has anything left to shoot at */
 function toShoot(){if(dqGate(toShoot))return;const s=G.sel;if(s.dead){finish(s);return}s.wl=wl(s);G.mode='shoot';if(!canFire(s)){log(s.T.n+' has nothing to shoot at.',s);finish(s);return}ui();draw()}
@@ -321,6 +369,8 @@ function ui(){const c=$('ctl'),s=G.sel;let h='';
  c.innerHTML=RS.hints===0||RS.hints===false?'':devHint(h.replace(/<br>/g,' '))}
 function info(u){$('inf').innerHTML='<b>'+(u.side?'AI ':'Your ')+u.T.n+'</b> Eva '+u.T.ev+'+ / Tou '+u.T.to+'+'+(u.carry?' · carrying '+u.carry:'')+'<br>'+(u.T.sq?'Damage '+u.hp+'/2':u.ups.map(x=>'<span class="s" style="'+(x.d>=x.m?'text-decoration:line-through':'')+'">'+x.n+(x.face?' ('+x.face+')':'')+' '+x.d+'/'+x.m+'</span>').join('<br>'))}
 /* ---------- AI ---------- */
+/* Tractor Beam pull: slides the target toward the beam ship in small steps and stops at the first impassable terrain; returns the distance actually moved */
+function tractorPull(s,t,mv){const d=dist(s,t);if(!d||mv<=0)return 0;const ux=(s.x-t.x)/d,uy=(s.y-t.y)/d;let m=0;while(m<mv-1e-9){const st=Math.min(.25,mv-m),nx=t.x+ux*st,ny=t.y+uy*st;if(TR.some(z=>z.k=='impassable'&&Math.hypot(z.x-nx,z.y-ny)<z.r+t.r))break;t.x=nx;t.y=ny;m+=st}return m}
 function ai(){if(G.over)return;const c=live().filter(u=>u.side==1&&!u.act&&u.T.ph==G.phase);if(!c.length){next();return}
  const s=c[R(c.length)-1],en=live().filter(u=>u.side==0),T=s.T;if(!en.length){finish(s);return}start(s);if(s.dead){finish(s);return}
  const rs=s.ups.filter(u=>['Reinforced Ram','Pulse Engine'].includes(u.n)).length,ws=s.ups.filter(u=>u.k=='w'&&u.d<u.m).length,ty=T.sq?'sh':rs&&ws?'hy':rs?'me':'sh';
@@ -340,9 +390,40 @@ function shoot(s,en){s.wl.forEach(w=>{for(let i=0;i<2;i++){if(s.dead)return;cons
 /* shared with the animated layer: the fleet colours and the enemies currently in reach (shoot / ram) */
 var FX={tg:[],ac:'#4aa3ff',en:'#ff6b6b'};
 /* ---------- draw ---------- */
+/* neon glow: every stroke on the board (except the faint grid) glows in its own colour, the same look as the reticle */
+(function(){const g=cv.getContext('2d'),st=g.stroke;g.stroke=function(){if(!this.__gl||this.shadowBlur)return st.apply(this,arguments);const sc=this.shadowColor;this.shadowColor=this.strokeStyle;this.shadowBlur=6;try{return st.apply(this,arguments)}finally{this.shadowBlur=0;this.shadowColor=sc}}})();
+/* ---------- movement animation: units glide from where they were last drawn to where the rules put them ---------- */
+const ANIM={act:0,q:0,spd:.0213,min:300,max:1200};   /* spd: inches per ms (about a third slower than before) */
+const aDiff=(a,b)=>((b-a+540)%360)-180,aLerp=(a,b,q)=>a+aDiff(a,b)*q;
+function animOff(){return (typeof matchMedia=='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches)||['size','objs','deploy'].includes(G.mode)}
+/* ships move straight, pivot once, then straight again: remember that path so the glide follows it */
+{const ex=exec;exec=function(s,p){try{s.hint={a:[s.x,s.y],b:p.pts[1].slice(),h0:s.h}}catch(e){}return ex.apply(this,arguments)}}
+function aStart(u,h){const f=[u.vx,u.vy],t=[u.x,u.y],H=u.hint,D=(p,q)=>Math.hypot(q[0]-p[0],q[1]-p[1]);u.hint=null;let pts=[f,t],cs=0,ce=0,fb=1;
+ if(H&&!u.T.sq&&D(H.a,f)<.6){const b=H.b,L1=D(f,b),L2=D(b,t);
+  if(L1>.01&&L2>.01&&Math.abs(aDiff(H.h0,h))>2){   /* round the pivot corner off with a smooth curve (looks only: the real path and rules are untouched) */
+   const r=Math.min(L1,L2)*.5,P1=[b[0]-(b[0]-f[0])/L1*r,b[1]-(b[1]-f[1])/L1*r],P2=[b[0]+(t[0]-b[0])/L2*r,b[1]+(t[1]-b[1])/L2*r],N=16;pts=[f,P1];
+   for(let i=1;i<=N;i++){const q=i/N,m=1-q;pts.push([m*m*P1[0]+2*m*q*b[0]+q*q*P2[0],m*m*P1[1]+2*m*q*b[1]+q*q*P2[1]])}
+   pts.push(t);fb=0}
+  else pts=[f,b,t]}
+ const cum=[0];for(let i=1;i<pts.length;i++)cum.push(cum[i-1]+D(pts[i-1],pts[i]));
+ if(!fb){cs=cum[1];ce=cum[pts.length-2]}
+ const L=cum[cum.length-1];
+ return{t0:performance.now(),pts,cum,L,cs,ce,fb,h0:u.vh,h1:h,dur:Math.min(ANIM.max,Math.max(ANIM.min,L/ANIM.spd)),tx:u.x,ty:u.y,th:h}}
+function vAnim(u,h){const now=performance.now();
+ if(u.vx===undefined||animOff()){u.vx=u.x;u.vy=u.y;u.vh=h;u.an=null;u.hint=null;return{x:u.x,y:u.y,h}}
+ let a=u.an;
+ if(a&&(a.tx!=u.x||a.ty!=u.y||a.th!=h))a=u.an=null;                  /* the target changed mid-glide: start again from where it is drawn */
+ if(!a&&(Math.abs(u.x-u.vx)>.01||Math.abs(u.y-u.vy)>.01||Math.abs(aDiff(u.vh,h))>.5))a=u.an=aStart(u,h);
+ if(!a){u.vx=u.x;u.vy=u.y;u.vh=h;u.hint=null;return{x:u.x,y:u.y,h}}
+ const p=(now-a.t0)/a.dur;if(p>=1){u.an=null;u.vx=u.x;u.vy=u.y;u.vh=h;return{x:u.x,y:u.y,h}}
+ const e=p*p*(3-2*p),s=e*a.L;let i=1;while(i<a.pts.length-1&&a.cum[i]<s)i++;
+ const q=a.cum[i]>a.cum[i-1]?Math.min(1,Math.max(0,(s-a.cum[i-1])/(a.cum[i]-a.cum[i-1]))):1,A=a.pts[i-1],B=a.pts[i];
+ const hh=a.fb?aLerp(a.h0,a.h1,Math.min(1,e*2.5)):s<=a.cs?a.h0:s>=a.ce?a.h1:aLerp(a.h0,a.h1,(()=>{const z=(s-a.cs)/(a.ce-a.cs);return z*z*(3-2*z)})());
+ const r={x:A[0]+(B[0]-A[0])*q,y:A[1]+(B[1]-A[1])*q,h:hh};
+ u.vx=r.x;u.vy=r.y;u.vh=r.h;ANIM.act=1;return r}
 function draw(){const c=cv.getContext('2d'),k=cv.width/72,st=getComputedStyle(document.documentElement),ac=st.getPropertyValue('--ac'),en=st.getPropertyValue('--en'),gd=st.getPropertyValue('--gd');FX.tg=[];FX.ac=ac.trim()||FX.ac;FX.en=en.trim()||FX.en;
- c.clearRect(0,0,936,624);c.strokeStyle='rgba(120,140,180,.18)';c.lineWidth=1;for(let i=0;i<=72;i+=6){c.beginPath();c.moveTo(i*k,0);c.lineTo(i*k,624);c.stroke()}for(let i=0;i<=48;i+=6){c.beginPath();c.moveTo(0,i*k);c.lineTo(936,i*k);c.stroke()}
- c.fillStyle='rgba(255,90,90,.07)';c.fillRect(0,0,936,12*k);c.fillStyle='rgba(74,163,255,.07)';c.fillRect(0,36*k,936,12*k);
+ c.__gl=0;c.clearRect(0,0,936,624);c.strokeStyle='rgba(120,140,180,.18)';c.lineWidth=1;for(let i=0;i<=72;i+=6){c.beginPath();c.moveTo(i*k,0);c.lineTo(i*k,624);c.stroke()}for(let i=0;i<=48;i+=6){c.beginPath();c.moveTo(0,i*k);c.lineTo(936,i*k);c.stroke()}
+ c.__gl=1;c.fillStyle='rgba(255,90,90,.07)';c.fillRect(0,0,936,12*k);c.fillStyle='rgba(74,163,255,.07)';c.fillRect(0,36*k,936,12*k);
  try{terrLayer(c,k)}catch(e){}
  O.forEach(o=>{c.fillStyle=gd;c.beginPath();c.arc(o.x*k,o.y*k,.8*k,0,7);c.fill();c.strokeStyle=gd;c.beginPath();c.arc(o.x*k,o.y*k,1.4*k,0,7);c.stroke()});
  const s=G.sel,rg=spRing();
@@ -359,12 +440,14 @@ function draw(){const c=cv.getContext('2d'),k=cv.width/72,st=getComputedStyle(do
   const e=p.pts[2];pe=e;c.globalAlpha=.5;drawUnit(c,s,e[0],e[1],p.h,ac,ovl(s,e[0],e[1]));c.globalAlpha=1}
  const bo=u=>{if(!s||s.dead||u==s)return 0;const m=G.mode;if(m=='ram')return u.side!=s.side&&canRam(s,u)?1:0;if(m=='shoot')return u.side!=s.side&&s.wl&&s.wl.some(w=>canShoot(s,w,u))?1:0;if(m=='specpick')return spOk(s,G.sp,u)?1:0;if(m=='plan')return pe&&!s.T.sq&&!u.T.sq&&Math.hypot(u.x-pe[0],u.y-pe[1])<u.r+s.r?1:0;return 0};BO=bo;
  if(s&&G.mode=='sqmove'){sqBand(c);c.strokeStyle='#fff';c.setLineDash([5,4]);c.beginPath();c.arc(s.x*k,s.y*k,(G.act=='move'?s.T.mv:s.T.cr)*k,0,7);c.stroke();c.setLineDash([])}
- live().filter(vis).forEach(u=>{const col=u.side?en:ac,hd=u==s&&G.mode=='plan'&&G.act=='hold'?u.h+G.pv:u.h;c.globalAlpha=u.act?.45:1;drawUnit(c,u,u.x,u.y,hd,col,bo(u));c.globalAlpha=1;
-  if(!u.T.sq){c.fillStyle='#fff';c.font='11px sans-serif';c.textAlign='center';c.fillText(u.ups.filter(x=>x.d<x.m).length+'/'+u.ups.length+(u.carry?' ★'+u.carry:''),u.x*k,(u.y-Math.max(ICO[u.t]*ISC*.5,u.r+.6))*k)}
+ ANIM.act=0;U.forEach(u=>{if(u.dead||u.off||!vis(u)){u.vx=undefined;u.an=null}});
+ live().filter(vis).forEach(u=>{const col=u.side?en:ac,V=vAnim(u,u==s&&G.mode=='plan'&&G.act=='hold'?u.h+G.pv:u.h);c.globalAlpha=1;drawUnit(c,u,V.x,V.y,V.h,col,bo(u));c.globalAlpha=1;
+  if(!u.T.sq){c.fillStyle='#fff';c.font='11px sans-serif';c.textAlign='center';c.fillText(u.ups.filter(x=>x.d<x.m).length+'/'+u.ups.length+(u.carry?' ★'+u.carry:''),V.x*k,(V.y-Math.max(ICO[u.t]*ISC*.5,u.r+.6))*k)}
   if(G.round&&!G.over&&!u.act&&u.T.ph==G.phase&&!['size','objs','deploy','vang'].includes(G.mode)){   /* still to activate in this phase */
-   const bx=u.x*k+Math.max(u.r*k*.72,7),by=u.y*k+Math.max(u.r*k*.72,7)+4;c.save();c.font='bold 14px sans-serif';c.textAlign='center';c.textBaseline='alphabetic';c.lineWidth=3.5;c.lineJoin='round';c.strokeStyle='rgba(8,10,14,.9)';c.strokeText('!',bx,by);c.fillStyle='#ffd23f';c.fillText('!',bx,by);c.restore()}
+   const bx=V.x*k+Math.max(u.r*k*.72,7),by=V.y*k+Math.max(u.r*k*.72,7)+4;c.save();c.font='bold 14px sans-serif';c.textAlign='center';c.textBaseline='alphabetic';c.lineWidth=3.5;c.lineJoin='round';c.strokeStyle='rgba(8,10,14,.9)';c.strokeText('!',bx,by);c.fillStyle='#ffd23f';c.fillText('!',bx,by);c.restore()}
   if(G.mode=='ram'&&u.side&&canRam(s,u))FX.tg.push(u);
-  if(G.mode=='shoot'&&u.side&&s.wl.some(w=>canShoot(s,w,u)))FX.tg.push(u)})}
+  if(G.mode=='shoot'&&u.side&&s.wl.some(w=>canShoot(s,w,u)))FX.tg.push(u)});
+ if(ANIM.act&&!ANIM.q){ANIM.q=1;requestAnimationFrame(()=>{ANIM.q=0;draw()})}}
 function tri(c,x,y,h,r,col){c.save();c.translate(x,y);c.rotate(rd(h));c.fillStyle=col;c.beginPath();c.moveTo(0,-r*1.3);c.lineTo(r*.9,r);c.lineTo(-r*.9,r);c.closePath();c.fill();c.restore()}
 function info(u){inspect(u)}
 const tip=document.createElement('div');tip.style.cssText='position:fixed;z-index:9;pointer-events:none;display:none;background:var(--pn);color:var(--fg);border:1px solid var(--bd);border-radius:6px;padding:6px 8px;max-width:280px;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.35)';document.body.appendChild(tip);
@@ -376,9 +459,6 @@ cv.onmousemove=e=>{const s=G.sel,p=sx(e);
  if(G.mode!='plan'&&!live().some(q=>vis(q)&&dist(q,p)<=hr(q))){const tp=terrAt(p);if(tp){showTip(e,'<b>'+tp.nm+'</b><br>'+tp.list.map(z=>TT[z.k].n.replace(' Terrain','')).join(', '));return}}
  tip.style.display='none'};
 cv.onmouseleave=()=>tip.style.display='none';
-const _draw=draw;draw=function(){_draw();const c=cv.getContext('2d'),k=cv.width/72,s=G.sel;
- live().filter(u=>BO(u)&&vis(u)).forEach(u=>{c.fillStyle='rgba(255,255,255,.85)';c.beginPath();c.arc(u.x*k,u.y*k,Math.max(u.r*.4,.25)*k,0,7);c.fill()});
- if(G.mode=='shoot'&&s){c.font='11px sans-serif';c.textAlign='center';live().filter(u=>u.side!=s.side&&vis(u)).forEach(u=>{const f=s.wl.filter(w=>canShoot(s,w,u));if(f.length){c.fillStyle='#fff';c.fillText(f.map(w=>w.n).join(' + '),u.x*k,(u.y+u.r+1.8)*k)}})}};
 /* ---------- terrain ---------- */
 let TR=[];
 const TT={cover:{n:'Cover Terrain',c:'#3fa34d',i:'C',d:'Models mostly inside it, or behind it (it blocks sight), get +1 to their toughness rolls when shot.'},difficult:{n:'Difficult Terrain',c:'#d9a431',i:'D',d:'Ships and squadrons moving through it halve their speed for that move.'},impassable:{n:'Impassable Terrain',c:'#8a91a3',i:'✕',d:'Nothing can move through it (paths stop at its edge). Models pushed into it take 1 damage. Also blocks sight, so it gives cover to models behind it.'},dangerous:{n:'Dangerous Terrain',c:'#e0452f',i:'!',d:'Models that move through it, or are pushed into it, immediately take D3 damage.'}};
@@ -565,7 +645,7 @@ function specClick(p,hit){const s=G.sel,k=G.sp;
  else if(k=='avg'){avgTap(p)}
  else if(k=='ac'){const q=G.acq[0];const a=snapIn(s,p,s.r+q.r+2,(x,y)=>okSpot(q,x,y));if(a){q.x=a[0];q.y=a[1];q.res=0;q.off=0;q.act=0;q.T=Object.assign({},TY[q.t],{ph:G.phase});G.acq.shift();log('Carrier launches a '+q.T.n+'.');if(!G.acq.length){G.ac=G.ac||{};G.ac[0]=1;G.used.ac=1;specDone()}else{G.spmsg='Place the next squadron ('+G.acq.length+' left).';ui();draw()}}else log('No free spot within 2″ of the carrier.')}
  else if(k=='rep'){if(hit&&hit!=s&&hit.side==0&&!hit.T.sq&&dist(hit,s)-hit.r-s.r<=4&&hit.ups.some(x=>x.d>0)){const u=hit.ups.filter(x=>x.d>0).sort((a,b)=>b.d-a.d)[0];u.d--;G.used.rep=1;log('Repair Bay fixes 1 damage on '+hit.T.n+'.');specDone()}else log('Pick a damaged friendly ship within 4″.')}
- else if(k=='tr'){if(hit&&hit.side==1&&!hit.T.sq&&dist(hit,s)-hit.r-s.r<=8){const d=dist(s,hit),mv=Math.min(R(6)+1,Math.max(0,d-s.r-hit.r));hit.x+=(s.x-hit.x)/d*mv;hit.y+=(s.y-hit.y)/d*mv;G.used.tr=1;log('Tractor Beam drags '+hit.T.n+' '+mv.toFixed(1)+'″ closer.');specDone()}else log('Pick an enemy ship within 8″.')}}
+ else if(k=='tr'){if(hit&&hit.side==1&&!hit.T.sq&&dist(hit,s)-hit.r-s.r<=8){const d=dist(s,hit),mv=Math.min(R(6)+1,Math.max(0,d-s.r-hit.r));const pm=tractorPull(s,hit,mv);G.used.tr=1;log('Tractor Beam drags '+hit.T.n+' '+pm.toFixed(1)+'″ closer'+(pm<mv-.01?' (stopped by impassable terrain)':'')+'.');specDone()}else log('Pick an enemy ship within 8″.')}}
 function vangUI(){return '<b>Vanguard</b>: advance straight ahead. Hold and drag along the white line (or click it). Past the end of the line = full '+G.vu.T.mv+'″; click on or behind the ship to stay put. It moves when you let go.'}
 function vangDo(){const u=G.vu,d=dir(u.h),m=G.vd==null?0:vangPos(G.vd);if(m>0){u.x+=d[0]*m;u.y+=d[1]*m;log('Vanguard advances '+m.toFixed(1)+'″.')}else log('Vanguard holds position.');G.vu=null;G.vd=null;G.mode='deploy';G.dturn=1;depAdvance()}
 /* ---------- bases, icons, faction colours, deploy hover ---------- */
@@ -607,8 +687,8 @@ try{const sv=JSON.parse(localStorage.getItem('wf-icons')||'null');if(sv)IT.forEa
 IT.forEach(icLoad);
 function drawUnit(c,u,x,y,h,col,bs){col=col.trim();const k=cv.width/72,r=u.r*k,sz=ICO[u.t]*ISC*k,ga=c.globalAlpha;c.save();c.translate(x*k,y*k);
  /* the base circle (and its facing tick) is only drawn when bs is set, i.e. something would connect with it */
- if(bs){c.fillStyle=col;c.globalAlpha=ga*.22;c.beginPath();c.arc(0,0,r,0,7);c.fill();c.globalAlpha=ga;c.strokeStyle=col;c.lineWidth=2;c.stroke()}
- c.rotate(rd(h));if(bs){c.strokeStyle=col;c.lineWidth=3;c.beginPath();c.moveTo(0,-r);c.lineTo(0,-r*.72);c.stroke()}const ic=icon(u.t,col);if(ic)c.drawImage(ic,-sz/2,-sz/2,sz,sz);c.restore()}
+ if(bs&&!u.side){c.fillStyle=col;c.globalAlpha=ga*.22;c.beginPath();c.arc(0,0,r,0,7);c.fill();c.globalAlpha=ga;c.strokeStyle=col;c.lineWidth=2;c.stroke()}
+ c.rotate(rd(h));if(bs&&!u.side){c.strokeStyle=col;c.lineWidth=3;c.beginPath();c.moveTo(0,-r);c.lineTo(0,-r*.72);c.stroke()}const ic=icon(u.t,col);if(ic){c.shadowColor=col;c.shadowBlur=8;c.drawImage(ic,-sz/2,-sz/2,sz,sz)}c.restore()}
 const mm0=cv.onmousemove,ml0=cv.onmouseleave;
 cv.onmousemove=e=>{mm0(e);G.hv=null;if(G.mode=='deploy'&&!G.dturn&&G.pick)G.hv=sx(e);if(G.mode=='deploy')draw();if(G.mode=='plan'&&G.sel&&G.turn==0){aimPv(sx(e));pvTxt();draw()}};
 cv.onmouseleave=()=>{ml0();G.hv=null;if(G.mode=='deploy')draw()};
@@ -987,4 +1067,71 @@ $('updBtn').onclick=async()=>{
  if(updState==='found'){$('updBtn').disabled=true;updUi('Updating…');try{await downloadUpdate()}catch(err){updUi('Download failed. Check your connection and try again.');$('updBtn').disabled=false;return}return location.reload()}
  checkUpdate(false)};
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{})}
+</script><script>
+/* ---------- dice tray: 3D dice, roll, count each die, confirm ---------- */
+(function(){
+const FACE={1:[0,0],2:[-90,0],3:[0,-90],4:[0,90],5:[90,0],6:[0,180]},PIP={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+const box=document.createElement('div');box.id='dt';box.className='idle';
+box.innerHTML='<div class="dh"><span id="dth">◆ DICE TRAY</span><span id="dtm"></span></div><div id="dtn"></div><div id="dtb"></div><div id="dts"></div><div class="da"><button id="dtr" disabled>Roll dice</button><button id="dtc" disabled>Confirm</button></div>';
+$('sideIn').appendChild(box);   /* bottom right: under the Black Box */
+const DT=window.DT={q:[],hold:0,lq:[],flushing:0,lab:null,curLab:null,kind:null,oh:0,own:null,aid:null,an:0,xn:0,tm:0,tok:0,auto:null,ac:0,
+ rec(v){if(!(G&&G.round)||['size','objs','deploy','vang'].includes(G.mode))return;
+  DT.q.push({v,lab:DT.lab||'Dice roll',kind:DT.kind||'other',oh:DT.oh,own:DT.own!=null?DT.own:(G.turn==1?1:0),aid:DT.aid!=null?DT.aid:'x'+DT.xn,need:DT.kind=='save'&&DT.sneed!=null?DT.sneed:null,rolled:0,landed:0,counted:0,el:null});DT.hold=1;document.body.classList.add('dthold');clearTimeout(DT.tm);DT.tm=setTimeout(render,0)},
+ bufLog(t,u){const m=/need (\d)\+/.exec(t);if(m&&DT.q.length){DT.q.forEach(d=>{if(d.kind=='hit'&&d.need==null&&d.lab==DT.curLab)d.need=+m[1]});let tk=0,mm,re=/ takes (\d+)/g;while(mm=re.exec(t))tk+=+mm[1];DT.q.forEach(d=>{if(d.kind=='save'&&d.tot==null&&d.lab==DT.curLab+' · damage')d.tot=tk})}
+  if(DT.hold&&!DT.flushing){DT.lq.push([t,u]);return true}return false},
+ reset(){DT.tok++;DT.q=[];DT.hold=0;DT.lq=[];DT.auto=null;DT.ac=0;DT.cn=0;document.body.classList.remove('dthold');render()}};
+/* the tray shows one batch at a time: the leading run of dice that belong to the same player; your batches need your clicks, the AI's play themselves */
+const ph=d=>d.kind=='save'?1:0,cur=()=>{const q=DT.q,o=q.length?q[0].own:0,p=q.length?ph(q[0]):0,a=q.length?q[0].aid:0,b=[];for(const d of q){if(d.own!=o||ph(d)!=p||d.aid!==a)break;b.push(d)}return b};   /* one tray = one player, one kind of roll, one action (one weapon firing) */
+function mk(d){const e=document.createElement('div');e.className='die wait';e.tabIndex=0;e.setAttribute('role','button');
+ let f='';for(let n=1;n<=6;n++)f+='<div class="f f'+n+'">'+Array.from({length:9},(_,i)=>PIP[n].includes(i)?'<b></b>':'<i></i>').join('')+'</div>';
+ e.innerHTML='<div class="dt"><div class="dc">'+f+'</div></div><span class="cap"></span>';
+ e.querySelector('.dc').style.transform='rotateX('+(25+Math.random()*50|0)+'deg) rotateY('+(Math.random()*80|0)+'deg)';
+ e.onclick=()=>count(d);e.onkeydown=ev=>{if(ev.key=='Enter'||ev.key==' '){ev.preventDefault();count(d)}};return e}
+function render(){const b=$('dtb');b.innerHTML='';const gs=[],bt=cur();
+ bt.forEach(d=>{let g=gs[gs.length-1];if(!g||g.lab!=d.lab){g={lab:d.lab,ds:[]};gs.push(g)}g.ds.push(d)});
+ gs.forEach(g=>{const w=document.createElement('div'),h=document.createElement('div'),r=document.createElement('div'),n=g.ds.find(d=>d.need!=null);
+  w.className='dg';h.className='dl';r.className='dr';h.textContent=g.lab+(n?' · need '+n.need+'+':'');w.appendChild(h);
+  g.ds.forEach(d=>r.appendChild(d.el||(d.el=mk(d))));w.appendChild(r);b.appendChild(w)});
+ bt.forEach(d=>{if(d.landed)cap(d)});status()}
+function cap(d){const c=d.el.querySelector('.cap');let t='';
+ if(d.v==6)t=d.kind=='hit'?'6 · HIT':d.kind=='save'?'6 · SAVED':'6!';
+ else if(d.v==1)t=d.oh?'1 · OVERHEAT':d.kind=='hit'?'1 · MISS':d.kind=='save'?'1 · FAIL':'1!';
+ else if(d.kind=='hit'&&d.need!=null)t=d.v>=d.need?'hit':'miss';
+ else if(d.kind=='save'&&d.need!=null)t=d.v>=d.need?'saved':'damage';
+ c.textContent=t}
+function status(){const q=cur(),n=q.length,ai=n&&q[0].own==1,more=DT.q.length-n,un=q.filter(d=>!d.rolled).length,ro=q.filter(d=>d.rolled&&!d.landed).length,cnt=q.filter(d=>d.counted).length,all=!!n&&!un&&!ro&&cnt==n;
+ box.classList.toggle('idle',!n);box.classList.toggle('ai',!!ai);
+ const sv=n&&ph(q[0]),nd=[...new Set(q.filter(d=>d.need!=null).map(d=>d.need))].sort();$('dtn').innerHTML=nd.length?'Need '+nd.map(x=>x+'+').join(' / ')+(sv?' to save':' to hit'):'';$('dth').textContent=(ai?'◆ ENEMY ':'◆ ')+(sv?'DAMAGE DICE':ai?'DICE':'DICE TRAY');
+ $('dtm').textContent=!n?'no dice waiting':ai?(all?'counted':ro||!un?'rolling…':'enemy rolls…'):un?(un+' to roll'):ro?'rolling…':all?'all counted':'click each die to count it ('+cnt+'/'+n+')';
+ $('dtr').disabled=ai||!un||!!ro;$('dtc').disabled=ai||!all;$('dtr').style.visibility=$('dtc').style.visibility=ai?'hidden':'';
+ const L=q.filter(d=>d.landed),s6=L.filter(d=>d.v==6).length,s1=L.filter(d=>d.v==1).length,oh=L.filter(d=>d.v==1&&d.oh).length;
+ $('dts').innerHTML=(s6?'<div class="s6">★ '+s6+' natural 6'+(s6>1?'s':'')+'</div>':'')+(s1?'<div class="s1">✖ '+s1+' natural 1'+(s1>1?'s':'')+'</div>':'')+(oh?'<div class="s1">OVERHEAT ×'+oh+': the firing ship takes '+oh+' damage</div>':'')+(all&&!sv&&q.some(d=>d.need!=null)?'<div style="color:#fff">→ '+q.filter(d=>d.need!=null&&(d.v==6||(d.v!=1&&d.v>=d.need))).length+' hit(s) from '+q.filter(d=>d.need!=null).length+' dice</div>':'')+(all&&sv&&q[0].tot!=null?'<div style="color:#fff">→ '+q[0].tot+' damage dealt</div>':'')+(more?'<div style="color:var(--mu);font-weight:600">+'+more+' more dice queued after this</div>':'');
+ /* enemy dice: roll, count one by one, then confirm, all by themselves */
+ if(ai&&DT.auto!==q[0]){DT.auto=q[0];const t=DT.tok;setTimeout(()=>{if(t==DT.tok)roll()},650)}
+ if(ai&&all&&!DT.ac){DT.ac=1;const t=DT.tok;setTimeout(()=>{if(t==DT.tok)done()},1100)}
+ if(ai&&!un&&!ro&&!all&&!DT.cn){DT.cn=1;const t=DT.tok,go=()=>{if(t!=DT.tok)return;const d=cur().find(x=>x.landed&&!x.counted);if(d){count(d,1);setTimeout(go,230)}else DT.cn=0};setTimeout(go,450)}}
+function roll(){const ds=cur().filter(d=>!d.rolled);if(!ds.length)return;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ ds.forEach((d,i)=>{d.rolled=1;const e=d.el,c=e.querySelector('.dc'),F=FACE[d.v],dur=rm?1:1100+Math.random()*500|0,dl=rm?0:i*70,sp=()=>(2+(Math.random()*3|0))*360*(Math.random()<.5?-1:1),t=DT.tok;
+  e.classList.remove('wait');if(!rm){e.style.animationDuration=dur+'ms';e.style.animationDelay=dl+'ms';e.classList.add('toss')}
+  c.style.transition='transform '+dur+'ms cubic-bezier(.12,.7,.2,1) '+dl+'ms';void c.offsetWidth;
+  c.style.transform='rotateX('+(F[0]+sp())+'deg) rotateY('+(F[1]+sp())+'deg)';
+  setTimeout(()=>{if(t!=DT.tok)return;d.landed=1;e.classList.remove('toss');e.style.animation='';e.classList.add('landed');if(d.v==6)e.classList.add('six');if(d.v==1)e.classList.add('one');cap(d);status()},dur+dl+40)});status()}
+function count(d,auto){if(!d.landed||d.counted||(d.own==1&&!auto))return;d.counted=1;d.el.classList.add('done');status()}
+/* finish the current batch: show the next one, or when none are left release the game and write the log */
+function done(){const b=cur();if(!b.length||b.some(d=>!d.counted))return;DT.q=DT.q.slice(b.length);DT.tok++;DT.auto=null;DT.ac=0;DT.cn=0;
+ if(DT.q.length){render();return}
+ DT.hold=0;document.body.classList.remove('dthold');render();
+ DT.flushing=1;DT.lq.splice(0).forEach(([t,u])=>log(t,...u));DT.flushing=0;
+ try{ui();draw()}catch(e){}
+ if(DQ.length||G.dqo){if(!G.dqo)dqRun()}else{const f=G.after;G.after=null;f&&f()}}
+$('dtr').onclick=roll;$('dtc').onclick=done;
+/* name each roll: which weapon is firing at what, and which dice are toughness rolls */
+{const f0=fire;fire=function(s,w,t){DT.lab=DT.curLab=(s.side?'AI ':'')+s.T.n+' '+w.n+' → '+t.T.n;DT.own=s.side;DT.aid=++DT.an;DT.kind='hit';DT.oh=w.sp.includes('overheat')?1:0;try{return f0.apply(this,arguments)}finally{DT.kind=null;DT.oh=0;DT.lab=null;DT.own=null;DT.aid=null;DT.xn++}}}
+{const b0=blockRoll;blockRoll=function(m,hits,w,rear){const l=DT.lab,k=DT.kind,o=DT.oh;try{DT.sneed=cl(m.T.to-coverBonus(m)-(m.side==1&&G.cb==2?1:0)+w.s+(rear?1:0),2,6)}catch(e){DT.sneed=null}DT.lab=(DT.curLab||'')+' · damage';DT.kind='save';DT.oh=0;try{return b0.apply(this,arguments)}finally{DT.lab=l;DT.kind=k;DT.oh=o}}}
+/* the damage-assignment queue waits for the dice too */
+{const d0=dqRun;dqRun=function(){if(DT.hold)return;return d0.apply(this,arguments)}}
+{const n0=newGame;newGame=function(){DT.reset();return n0.apply(this,arguments)}}
+{const a0=askSize;askSize=function(){DT.reset();return a0.apply(this,arguments)}}
+render();
+})();
 </script></body></html>
