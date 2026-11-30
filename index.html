@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Grimdark Future: Warfleets</title><meta name="theme-color" content="#14161a"><meta name="wf-build" content="2026-11-29.5">   <!-- bump on every release: the update check compares this against the server copy --><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Grimdark Future: Warfleets</title><meta name="theme-color" content="#14161a"><meta name="wf-build" content="2026-11-30.1">   <!-- bump on every release: the update check compares this against the server copy --><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>
 :root{--bg:#2a2f38;--fg:#e8eaee;--pn:#1e2229;--bd:#343a44;--ac:#4aa3ff;--en:#ff6b6b;--tb:#0e1420;--gd:#e0a800;--mu:#9aa3b0;--ink:#14161a;--amber:#f2a93b;--panel:#1e2229;--line:#343a44;--bench:#2a2f38;
 --cw:63mm;--ch:88mm;--icS:50mm;--fsName:2.8mm;--fsRules:2mm;--fsWpn:2.05mm;--fsFac:1.9mm;
 --cCardBg:#ffffff;--cCardBd:#000000;--cNameBg:#ffffff;--cNameFg:#111111;--cNameBd:#222222;--cFacBg:#000000;--cFacFg:#ffffff;
@@ -15,8 +15,8 @@ button{border:0;border-radius:4px;padding:8px 14px;margin:2px;font:inherit;font-
 button.g{background:#3a414d;color:#e8eaee}button:disabled{opacity:.4;cursor:default}
 header button{margin:0}
 input[type=range]{width:100%;accent-color:var(--amber)}.s{color:var(--mu);font-size:12px}.hint{color:var(--mu);font-size:13px;margin:4px 0}
-#app{display:grid;grid-template-columns:auto minmax(300px,1fr);gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));align-items:start}
-canvas{cursor:pointer;display:block;width:min(calc(100vw - 350px),calc((100vh - var(--chrome))*1.5));border:1px solid var(--bd);border-radius:6px;background:var(--tb);touch-action:manipulation}
+#app{display:grid;grid-template-columns:auto minmax(236px,1fr);gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));align-items:start}
+canvas{cursor:pointer;display:block;width:min(calc(100vw - 280px),calc((100vh - var(--chrome))*1.5));border:1px solid var(--bd);border-radius:6px;background:var(--tb);touch-action:manipulation}
 #side{position:relative;align-self:stretch;min-width:0}
 #sideIn{position:absolute;inset:0;display:flex;flex-direction:column;gap:8px;min-height:0}
 .pn{background:var(--pn);border:1px solid var(--bd);border-radius:6px;padding:8px}
@@ -99,6 +99,16 @@ body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}#app{
 #bar button.cur{outline:2px solid #fff;outline-offset:-3px}
 #rinfo{margin:0 16px 0 var(--cvl,16px);width:var(--cvw,auto);padding:0 0 calc(6px + env(safe-area-inset-bottom,0px));font-size:12px;line-height:14px;color:var(--mu)}#rinfo b{color:var(--fg)}
 #board{position:relative;width:fit-content;max-width:100%}
+.htg{display:flex;gap:8px}header .htg button{padding:7px 14px}
+#bar{display:none !important}   /* the old buttons stay in the page as hidden controllers: the circles around the unit press them */
+#rad{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:4;overflow:visible}
+.rb{position:absolute;transform:translate(-50%,-50%);border-radius:50%;border:2px solid rgba(255,255,255,.92);background:var(--amber);color:#14161a;padding:0;margin:0;min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font:800 10.5px/1.1 Arial,sans-serif;letter-spacing:0;text-transform:none;box-shadow:0 2px 10px rgba(0,0,0,.6);cursor:pointer;pointer-events:auto;touch-action:manipulation;animation:rbin .14s ease-out}
+.rb span{display:block;max-width:100%;white-space:nowrap}.rb .t3{font-weight:600;font-size:9px;opacity:.85}.rb .big{font-size:19px;line-height:1}
+.rb.ab{background:var(--ac)}.rb.ok{background:#3ddc97}.rb.bk{background:#3a414d;color:#e8eaee;border-color:rgba(255,255,255,.5)}
+.rb:disabled{background:#272c34;color:#7c8696;border-color:rgba(255,255,255,.18);cursor:default;box-shadow:none}
+.rb:not(:disabled):hover{filter:brightness(1.12);transform:translate(-50%,-50%) scale(1.07)}
+@keyframes rbin{from{opacity:0;transform:translate(-50%,-50%) scale(.35)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@media(max-width:640px){.rb{font-size:9.5px}.rb .t3{font-size:8px}}
 #cv{background:transparent;position:relative;z-index:1}   /* the table colour and the sonar sweep live on the canvas behind it */
 #fxb,#fxt{position:absolute;left:0;top:0;width:100%;height:100%;box-sizing:border-box;pointer-events:none;cursor:default;touch-action:none}
 #fxb{z-index:0;background:var(--tb);border:1px solid var(--bd);border-radius:6px}#fxt{z-index:2;border:0;background:none}
@@ -113,13 +123,14 @@ body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}#app{
 </style><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"></head><body>
 <header>
   <h1>Warfleets</h1>
+  <div class="htg"><button id="fcBtn" class="g">Facings</button><button id="rgBtn">Ranges</button></div>
   <div class="expwrap" id="ngWrap"><button id="ngBtn">New game ▾</button><div id="ngMenu" hidden><button data-pts="300">300 point game</button><button data-pts="450">450 point game</button></div></div><button id="settingsBtn">⚙ Settings</button>
 </header>
 <div id="app">
-<div id="board"><canvas id="fxb" width="936" height="624" aria-hidden="true"></canvas><canvas id="cv" width="936" height="624"></canvas><canvas id="fxt" width="936" height="624" aria-hidden="true"></canvas><div id="hud"><div id="rnd"></div><div id="ctl"></div></div></div>
+<div id="board"><canvas id="fxb" width="936" height="624" aria-hidden="true"></canvas><canvas id="cv" width="936" height="624"></canvas><canvas id="fxt" width="936" height="624" aria-hidden="true"></canvas><div id="hud"><div id="rnd"></div><div id="ctl"></div></div><div id="rad"></div></div>
 <div id="side"><div id="sideIn"><div class="pn" id="inf"><span class="s">Click any ship or terrain piece to inspect it.</span></div><div class="pn" id="log"></div></div></div>
 </div>
-<div id="foot"><div id="tray" hidden></div><div id="bar"><div id="barMain"><div class="st"><button id="fcBtn" class="g">Facings</button><button id="rgBtn">Ranges</button></div><div class="ab" id="abBar"></div><div class="ac"><button id="aHold" disabled title="Pivot 180° on the spot; enemies hit this ship on 2+">Hold</button><button id="aMove" disabled>Move</button><button id="aCruise" disabled>Cruise</button><button id="aRam" disabled title="Ships only">Ram</button></div><button id="cfBtn" class="cf" disabled>Confirm</button></div></div></div>
+<div id="foot"><div id="tray" hidden></div><div id="bar"><div id="barMain"><div class="ab" id="abBar"></div><div class="ac"><button id="aHold" disabled title="Pivot 180° on the spot; enemies hit this ship on 2+">Hold</button><button id="aMove" disabled>Move</button><button id="aCruise" disabled>Cruise</button><button id="aRam" disabled title="Ships only">Ram</button></div><button id="cfBtn" class="cf" disabled>Confirm</button></div></div></div>
 <div id="dlg" hidden><div class="sbox dbox" role="dialog" aria-modal="true" aria-labelledby="dlgT"><div class="shead"><h2 id="dlgT"></h2></div><div class="sbody"><div id="dlgM"></div><div id="dlgB" class="dlgb"></div></div></div></div>
 <div id="settings" hidden>
   <div class="sbox" role="dialog" aria-modal="true" aria-label="Settings">
@@ -131,11 +142,11 @@ body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}#app{
 <h3>Playing a game</h3>
 <ul>
 <li><b>Setup:</b> press <b>New game</b> (top right) and choose a 300 or 450 point game, then objective markers are placed first (you and the AI take turns), then both fleets deploy. Both fleets cost exactly the game size, and Heroes and Titles are assigned to ships at random.</li>
-<li><b>Deploying:</b> pick a unit from the list under the board (it scrolls sideways if needed), then hold and drag (or click) inside the blue zone to place it. After placing, rotate it (hold and drag, or move the mouse), then confirm. The ghost is <b>orange</b> over difficult or dangerous terrain and <b>red</b> where it cannot go. A Vanguard then shows a line in front of it: drag or click along the line to choose how far it advances.</li>
+<li><b>Deploying:</b> pick a unit from the list under the board (it scrolls sideways if needed), then hold and drag (or click) inside the blue zone to place it. After placing a ship, rotate it (hold and drag, or move the mouse), then confirm. Squadrons need no turning: one click or tap deploys them. The ghost is <b>orange</b> over difficult or dangerous terrain and <b>red</b> where it cannot go. A Vanguard then shows a line in front of it: drag or click along the line to choose how far it advances.</li>
 <li><b>Taking damage:</b> when one of your ships is hit, a window asks which upgrade takes the damage (it then keeps taking damage until it is disabled). If you have a Tactical Master, you can deploy it at the start of any round after the first, or press <b>Keep in reserve</b> to wait.</li>
 <li><b>Rounds:</b> a game lasts 4 rounds. Each round has four phases in order: <b>Squadrons</b>, <b>Light ships</b>, <b>Medium ships</b>, <b>Heavy ships</b>. In a phase, you and the AI alternate activating one unit of that class at a time.</li>
-<li><b>Activating:</b> click one of your units marked with a <b>!</b> (the ones still to activate this phase), use any optional abilities (each has its own button in the middle of the bottom bar), then choose <b>Hold</b>, <b>Move</b> + shoot, <b>Cruise</b> or <b>Ram</b> (ships only) from the buttons along the bottom. Buttons that don’t apply right now are greyed out. Abilities with a reach (mines, Avenger, carrier launch, Repair Bay, Tractor Beam) show a ring under the ship; a click outside it places the effect at the closest point inside. Ships move straight and pivot once, at any point from halfway to the end of the move: aim where you want the ship to end up (move the mouse and left-click; on a touch screen hold and drag anywhere, then press Confirm). The faint outline shows everywhere the move can end, and the white dot is where it will pivot. <b>Right-click</b> (mouse) or <b>long-press</b> (touch) steps back or cancels whatever you are doing.</li>
-<li><b>Shooting:</b> after moving, click an enemy to open its weapon list, then press <b>Fire</b> for each weapon that can reach it. A red ring marks enemies in reach, and hovering one lists the weapons that can fire at it. Dashed rings under your ship show each weapon’s range. Your activation ends by itself once no weapon has a target left.</li>
+<li><b>Activating:</b> click one of your units marked with a <b>!</b> (the ones still to activate this phase), use any optional abilities, then choose <b>Hold</b>, <b>Move</b> + shoot, <b>Cruise</b> or <b>Ram</b> (ships only). The choices appear as circle buttons around the selected unit: abilities are blue, the green circle confirms, and the ✕ circle steps back. Circles that don’t apply right now are greyed out. Abilities with a reach (mines, Avenger, carrier launch, Repair Bay, Tractor Beam) show a ring under the ship; a click outside it places the effect at the closest point inside. Ships move straight and pivot once, at any point from halfway to the end of the move: aim where you want the ship to end up (move the mouse and left-click; on a touch screen hold and drag anywhere, then tap the green Confirm circle). The faint outline shows everywhere the move can end, and the white dot is where it will pivot. <b>Right-click</b> (mouse) or <b>long-press</b> (touch) steps back or cancels whatever you are doing.</li>
+<li><b>Shooting:</b> after moving, click an enemy to open a ring of weapon circles around it, then tap each weapon that can reach it to fire. A spinning red reticle marks enemies in reach, a pulsing line joins your ship to the enemy you have selected, and hovering one lists the weapons that can fire at it. Dashed rings under your ship show each weapon’s range. Your activation ends by itself once no weapon has a target left.</li>
 <li><b>Game rules</b> (Game rules tab): Core rules by default. <b>Advanced rules</b> adds the Beginner’s Guide terrain pieces (planets, asteroid fields, nebulae, stations, stars and so on) from the next game. <b>Sensors</b> is an optional crutch for you: AI units are only visible while one of your units has them inside its turret range, or after they fire on you (they then stay visible for the rest of the game). The Black Box (bottom right) only lists what you can see.</li>
 <li><b>Objectives:</b> markers can be picked up and carried; the score line at the top shows markers carried by each side.</li>
 <li><b>Terrain:</b> cover, difficult, impassable and dangerous terrain are all in play. Hover a terrain piece for its rule names, or click it to see the full rules on the card; a unit standing inside terrain is noted under its card.</li>
@@ -303,10 +314,10 @@ function ui(){const c=$('ctl'),s=G.sel;let h='';
  else if(G.mode=='vang')h=vangUI();else if(G.mode=='specpick')h=G.spmsg+'<br><span class="s">Right-click / long-press to go back.</span>';else if(G.mode=='objs')h='<b>Place objectives</b>: click inside the gold strip (over 9″ from table edges, deployment zones and other markers). '+O.length+' of '+G.nobj+' placed.';else if(G.mode=='deploy')h=G.dres?tmUI():depUI()+depPend();else if(G.mode=='wait')h='AI thinking…';
  else if(G.mode=='select')h='Click one of your units marked with a <b>!</b> to activate it.';
  else if(G.mode=='act'){h='<b>'+s.T.n+'</b>: '+((G.abl||[]).length?'use an ability if you want to, then ':'')+(s.T.sq&&engd(s).length?'it is engaged and can\u2019t move, so choose Hold (it can only shoot the squadrons it is engaged with).':'choose Hold (pivot 180°, enemies hit on 2+), Move + shoot, Cruise'+(s.T.sq?'':' or Ram')+'.')+' <span class="s">Click another unit to switch to it, or right-click / long-press to cancel.</span>'}
- else if(G.mode=='plan')h=G.act=='hold'?'<b>Hold</b>: pivot <span id="pvv">'+G.pv+'</span>° on the spot. Mouse: move to aim, <b>left-click</b> to confirm. Touch: <b>hold and drag</b> to aim, then press <b>Confirm</b> (bottom right). <span class="s">Right-click / long-press to go back.</span>':'<b>'+(G.act=='move'?'Move':'Cruise')+'</b>: aim where it should end up. It pivots <span id="pvv">'+G.pv+'</span>° after <span id="pfv">'+pfTxt()+'</span>. Mouse: <b>left-click</b> to confirm. Touch: <b>hold and drag</b> anywhere, then press <b>Confirm</b>. <span class="s">Right-click / long-press to go back.</span>';
+ else if(G.mode=='plan')h=G.act=='hold'?'<b>Hold</b>: pivot <span id="pvv">'+G.pv+'</span>° on the spot. Mouse: move to aim, <b>left-click</b> to confirm. Touch: <b>hold and drag</b> to aim, then tap the green <b>Confirm</b> circle. <span class="s">Right-click / long-press to go back.</span>':'<b>'+(G.act=='move'?'Move':'Cruise')+'</b>: aim where it should end up. It pivots <span id="pvv">'+G.pv+'</span>° after <span id="pfv">'+pfTxt()+'</span>. Mouse: <b>left-click</b> to confirm. Touch: <b>hold and drag</b> anywhere, then tap the green <b>Confirm</b> circle. <span class="s">Right-click / long-press to go back.</span>';
  else if(G.mode=='ram')h='Click a highlighted enemy ship to ram (must be within 45° ahead and cruise reach).<br><span class="s">Right-click / long-press to go back.</span>';
  else if(G.mode=='sqmove')h=sqUI();else if(0)h='Click the table to move the squadron (range '+(G.act=='move'?s.T.mv:s.T.cr)+'″). <button class="g" onclick="G.mode=\'act\';ui();draw()">Back</button>';
- else if(G.mode=='shoot'){h='<b>Shooting</b> — click an enemy in a red ring to open its weapon list, then press Fire. <span class="s">The activation ends by itself once no weapon has a target left.</span>'}
+ else if(G.mode=='shoot'){h='<b>Shooting</b> — pick an enemy marked with a red reticle, then a weapon circle to fire. <span class="s">The activation ends once no weapon has a target.</span>'}
  c.innerHTML=RS.hints===0||RS.hints===false?'':devHint(h.replace(/<br>/g,' '))}
 function info(u){$('inf').innerHTML='<b>'+(u.side?'AI ':'Your ')+u.T.n+'</b> Eva '+u.T.ev+'+ / Tou '+u.T.to+'+'+(u.carry?' · carrying '+u.carry:'')+'<br>'+(u.T.sq?'Damage '+u.hp+'/2':u.ups.map(x=>'<span class="s" style="'+(x.d>=x.m?'text-decoration:line-through':'')+'">'+x.n+(x.face?' ('+x.face+')':'')+' '+x.d+'/'+x.m+'</span>').join('<br>'))}
 /* ---------- AI ---------- */
@@ -326,8 +337,10 @@ function ai(){if(G.over)return;const c=live().filter(u=>u.side==1&&!u.act&&u.T.p
 function shoot(s,en){s.wl.forEach(w=>{for(let i=0;i<2;i++){if(s.dead)return;const c=en.filter(e=>canShoot(s,w,e));if(!c.length)return;
  const sc=e=>dist(s,e)+(e.act?30:0)+(e.T.sz==s.T.sz?0:60)-(w.a>=3?e.T.ev*200:0)-(w.s>=2?e.T.to*200:0)-(w.sp.includes('deadly')?e.T.sz*200:0);
  c.sort((a,b)=>sc(a)-sc(b));fire(s,w,c[0])}})}
+/* shared with the animated layer: the fleet colours and the enemies currently in reach (shoot / ram) */
+var FX={tg:[],ac:'#4aa3ff',en:'#ff6b6b'};
 /* ---------- draw ---------- */
-function draw(){const c=cv.getContext('2d'),k=cv.width/72,st=getComputedStyle(document.documentElement),ac=st.getPropertyValue('--ac'),en=st.getPropertyValue('--en'),gd=st.getPropertyValue('--gd');
+function draw(){const c=cv.getContext('2d'),k=cv.width/72,st=getComputedStyle(document.documentElement),ac=st.getPropertyValue('--ac'),en=st.getPropertyValue('--en'),gd=st.getPropertyValue('--gd');FX.tg=[];FX.ac=ac.trim()||FX.ac;FX.en=en.trim()||FX.en;
  c.clearRect(0,0,936,624);c.strokeStyle='rgba(120,140,180,.18)';c.lineWidth=1;for(let i=0;i<=72;i+=6){c.beginPath();c.moveTo(i*k,0);c.lineTo(i*k,624);c.stroke()}for(let i=0;i<=48;i+=6){c.beginPath();c.moveTo(0,i*k);c.lineTo(936,i*k);c.stroke()}
  c.fillStyle='rgba(255,90,90,.07)';c.fillRect(0,0,936,12*k);c.fillStyle='rgba(74,163,255,.07)';c.fillRect(0,36*k,936,12*k);
  try{terrLayer(c,k)}catch(e){}
@@ -348,11 +361,10 @@ function draw(){const c=cv.getContext('2d'),k=cv.width/72,st=getComputedStyle(do
  if(s&&G.mode=='sqmove'){sqBand(c);c.strokeStyle='#fff';c.setLineDash([5,4]);c.beginPath();c.arc(s.x*k,s.y*k,(G.act=='move'?s.T.mv:s.T.cr)*k,0,7);c.stroke();c.setLineDash([])}
  live().filter(vis).forEach(u=>{const col=u.side?en:ac,hd=u==s&&G.mode=='plan'&&G.act=='hold'?u.h+G.pv:u.h;c.globalAlpha=u.act?.45:1;drawUnit(c,u,u.x,u.y,hd,col,bo(u));c.globalAlpha=1;
   if(!u.T.sq){c.fillStyle='#fff';c.font='11px sans-serif';c.textAlign='center';c.fillText(u.ups.filter(x=>x.d<x.m).length+'/'+u.ups.length+(u.carry?' ★'+u.carry:''),u.x*k,(u.y-Math.max(ICO[u.t]*ISC*.5,u.r+.6))*k)}
-  const ring=(cc,w)=>{c.strokeStyle=cc;c.lineWidth=w;c.beginPath();c.arc(u.x*k,u.y*k,(u.r+.5)*k,0,7);c.stroke();c.lineWidth=1};
   if(G.round&&!G.over&&!u.act&&u.T.ph==G.phase&&!['size','objs','deploy','vang'].includes(G.mode)){   /* still to activate in this phase */
    const bx=u.x*k+Math.max(u.r*k*.72,7),by=u.y*k+Math.max(u.r*k*.72,7)+4;c.save();c.font='bold 14px sans-serif';c.textAlign='center';c.textBaseline='alphabetic';c.lineWidth=3.5;c.lineJoin='round';c.strokeStyle='rgba(8,10,14,.9)';c.strokeText('!',bx,by);c.fillStyle='#ffd23f';c.fillText('!',bx,by);c.restore()}
-  if(G.mode=='ram'&&u.side&&canRam(s,u))ring(en,3);
-  if(G.mode=='shoot'&&u.side&&s.wl.some(w=>canShoot(s,w,u)))ring(en,3)})}
+  if(G.mode=='ram'&&u.side&&canRam(s,u))FX.tg.push(u);
+  if(G.mode=='shoot'&&u.side&&s.wl.some(w=>canShoot(s,w,u)))FX.tg.push(u)})}
 function tri(c,x,y,h,r,col){c.save();c.translate(x,y);c.rotate(rd(h));c.fillStyle=col;c.beginPath();c.moveTo(0,-r*1.3);c.lineTo(r*.9,r);c.lineTo(-r*.9,r);c.closePath();c.fill();c.restore()}
 function info(u){inspect(u)}
 const tip=document.createElement('div');tip.style.cssText='position:fixed;z-index:9;pointer-events:none;display:none;background:var(--pn);color:var(--fg);border:1px solid var(--bd);border-radius:6px;padding:6px 8px;max-width:280px;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.35)';document.body.appendChild(tip);
@@ -384,7 +396,7 @@ const ms0=moveSq;moveSq=function(s,x,y,lim){if(engd(s).length){log('Engaged squa
 const coverAt=(x,y)=>TR.some(t=>t.k=='cover'&&Math.hypot(t.x-x,t.y-y)<=t.r);
 function hazard(pts,dest){let h=0;TR.forEach(t=>{if((t.k!='difficult'&&t.k!='dangerous')||Math.hypot(t.x-dest.x,t.y-dest.y)<=t.r)return;if(segD(t,pts[0],pts[1])<=t.r||segD(t,pts[1],pts[2])<=t.r)h++});return h}
 function bestPv(s,act,dest,mx){let best={pv:0,f:.5},bs=1e9;for(let f=.5;f<=1.001;f+=.0625)for(let p=-mx;p<=mx;p+=5){const ff=Math.min(f,1),q=plan(s,act,p,ff),e=q.pts[2],sc=Math.hypot(e[0]-dest.x,e[1]-dest.y)+hazard(q.pts,dest)*40-(coverAt(e[0],e[1])?5:0);if(sc<bs-1e-9){bs=sc;best={pv:p,f:ff}}}return best}   /* the AI also pivots at any point from half to the full move */
-function showTip(e,h){tip.innerHTML=h;tip.style.display='block';tip.style.left=Math.min(e.clientX+14,innerWidth-300)+'px';tip.style.top=Math.min(e.clientY+14,innerHeight-tip.offsetHeight-8)+'px'}
+function showTip(e,h){if(G&&G.pop)return;tip.innerHTML=h;tip.style.display='block';tip.style.left=Math.min(e.clientX+14,innerWidth-300)+'px';tip.style.top=Math.min(e.clientY+14,innerHeight-tip.offsetHeight-8)+'px'}
 function terrInfo(u){let h='';const z=TR.filter(t=>Math.hypot(t.x-u.x,t.y-u.y)<=t.r);if(z.length)h+='<br><b>Inside:</b> '+[...new Set(z.map(t=>t.nm))].join(', ');const s=G.sel;if(s&&s.side!=u.side&&inCover(s,u))h+='<br><b>In cover</b> from the selected ship (+1 toughness).';return h}
 /* terrain art: white silhouettes with cut-out details (same style as the ship icons), kept as vector ops so the holes are truly transparent */
 const TART={"Planet":[["C",0,0,34,0],["S","M-31 -13 Q0 -24 31 -13",2.4,1],["S","M-34 5 Q0 -6 34 5",2.4,1],["S","M-29 23 Q0 14 29 23",2.4,1],["C",14,-26,3.5,1],["C",-12,-6,2.5,1],["C",18,16,4.5,1],["C",-18,30,2.5,1]],"Space Station":[["O",0,0,28,6,0],["R",-2.5,-28,5,56,0],["R",-28,-2.5,56,5,0],["C",0,0,11,0],["O",0,0,7,2,1],["C",0,0,2.5,1],["R",-48,-14,14,28,0],["S","M-48 -7 H-34 M-48 0 H-34 M-48 7 H-34 M-41 -14 V14",1.6,1],["R",-36,-2,6,4,0],["R",34,-14,14,28,0],["S","M34 -7 H48 M34 0 H48 M34 7 H48 M41 -14 V14",1.6,1],["R",27,-2,6,4,0],["C",0,-39,6,0],["C",0,-39,2.4,1],["R",-2,-34,4,3,0],["C",0,39,6,0],["C",0,39,2.4,1],["R",-2,31,4,3,0]],"Asteroid Field":[["P",[-30,-14,-20,-28,-4,-26,6,-14,4,2,-10,10,-26,4],0],["C",-16,-12,4,1],["C",-6,-4,2.5,1],["S","M-24 -4 L-14 4",1.6,1],["P",[12,-26,26,-34,38,-24,36,-8,22,-4,14,-14],0],["C",26,-20,3.4,1],["S","M18 -12 L30 -10",1.6,1],["P",[8,10,24,8,36,18,30,32,14,34,6,24],0],["C",20,20,4,1],["C",28,27,2,1],["S","M10 16 L18 12",1.6,1],["P",[-36,18,-24,14,-14,22,-18,34,-32,34],0],["C",-25,25,2.6,1],["C",-2,24,3.5,0],["C",-8,-38,3,0],["C",40,6,3,0],["C",0,-8,2.2,0]],"Nebula":[["C",-18,6,16,0],["C",0,12,19,0],["C",18,6,15,0],["C",-8,-8,17,0],["C",12,-10,15,0],["C",0,-22,11,0],["S","M-26 4 Q-8 -8 8 2 Q18 8 28 2",2.4,1],["S","M-18 18 Q0 8 16 18",2.2,1],["S","M-14 -12 Q2 -22 16 -14",2.2,1],["C",-40,-14,3,0],["C",38,-26,2.5,0],["C",40,22,3,0],["C",-38,26,2,0]],"Particle Nebula":[["C",-15.5,-23.7,1.4,0],["C",-24.4,8.7,1.8,0],["C",6.8,-7,3,0],["C",7.2,9.4,2.5,0],["C",-16.4,5.8,2.2,0],["C",-17.6,20,1.1,0],["C",-22.5,5.1,2.3,0],["C",23.3,5,1.9,0],["C",-16.4,13.3,1.8,0],["C",7,-3,3,0],["C",-19,-7.8,2.6,0],["C",-4.5,3.4,3.9,0],["C",-7.5,-9.6,3,0],["C",-1.3,6.1,3.2,0],["C",-11.5,4.5,2.8,0],["C",16.8,1.1,2.5,0],["C",15.5,-30.3,1.1,0],["C",24.6,25.5,1.1,0],["C",-12,-32.3,1.1,0],["C",-3,-1.1,3.6,0],["C",31,20.8,1.1,0],["C",-19.4,-16.4,2.1,0],["C",40.2,-3.6,1.1,0],["C",-1.8,10.4,2.7,0],["C",-36.5,10.9,1.3,0],["C",-9.2,-6.7,2.8,0],["C",27,-24.1,1.1,0],["C",13.2,1.8,2.5,0],["C",-5.8,25.3,1.2,0],["C",-7.1,-25.1,1.3,0],["C",-12.9,-2.8,3,0],["C",35.6,-5.4,1.1,0],["C",0.1,2.2,3.8,0],["C",-28.8,-1.8,1.2,0],["C",5,-11.8,2.5,0],["C",24,0.5,1.7,0],["C",9.9,0.4,3.1,0],["C",17,-3.2,2.2,0],["C",-21.2,4,1.8,0],["C",-37.6,11.5,1.1,0],["C",-9,-0.9,3.1,0],["C",-14.8,8.4,2.6,0],["C",-6.8,28,1.1,0],["C",-21.2,-23.8,1.2,0],["C",-16.5,-13.3,2.2,0],["C",-13.8,22.6,1.6,0],["P",[-18,-20,-16.2,-13.8,-10,-12,-16.2,-10.2,-18,-4,-19.8,-10.2,-26,-12,-19.8,-13.8],0],["C",-18,-12,1.1,1],["P",[16,0,18.2,7.8,26,10,18.2,12.2,16,20,13.8,12.2,6,10,13.8,7.8],0],["C",16,10,1.4,1],["P",[30,-28,31.3,-23.3,36,-22,31.3,-20.7,30,-16,28.7,-20.7,24,-22,28.7,-23.3],0],["C",30,-22,0.8,1]],"Mine Field":[["P",[-3.2,-11.2,0,-20.1,3.2,-11.2],0],["P",[5.7,-10.2,14.2,-14.2,10.2,-5.7],0],["P",[11.2,-3.2,20.1,0,11.2,3.2],0],["P",[10.2,5.7,14.2,14.2,5.7,10.2],0],["P",[3.2,11.2,0,20.1,-3.2,11.2],0],["P",[-5.7,10.2,-14.2,14.2,-10.2,5.7],0],["P",[-11.2,3.2,-20.1,0,-11.2,-3.2],0],["P",[-10.2,-5.7,-14.2,-14.2,-5.7,-10.2],0],["C",0,0,13,0],["O",0,0,7.5,1.8,1],["C",0,0,2.6,1],["P",[-32,-28.9,-30,-34.4,-28,-28.9],0],["P",[-26.5,-28.3,-21.2,-30.8,-23.7,-25.5],0],["P",[-23.1,-24,-17.6,-22,-23.1,-20],0],["P",[-23.7,-18.5,-21.2,-13.2,-26.5,-15.7],0],["P",[-28,-15.1,-30,-9.6,-32,-15.1],0],["P",[-33.5,-15.7,-38.8,-13.2,-36.3,-18.5],0],["P",[-36.9,-20,-42.4,-22,-36.9,-24],0],["P",[-36.3,-25.5,-38.8,-30.8,-33.5,-28.3],0],["C",-30,-22,8,0],["O",-30,-22,4.6,1.3,1],["C",-30,-22,1.6,1],["P",[26.8,-27.8,29,-34,31.2,-27.8],0],["P",[32.9,-27.1,38.9,-29.9,36.1,-23.9],0],["P",[36.8,-22.2,43,-20,36.8,-17.8],0],["P",[36.1,-16.1,38.9,-10.1,32.9,-12.9],0],["P",[31.2,-12.2,29,-6,26.8,-12.2],0],["P",[25.1,-12.9,19.1,-10.1,21.9,-16.1],0],["P",[21.2,-17.8,15.1,-20,21.2,-22.2],0],["P",[21.9,-23.9,19.1,-29.9,25.1,-27.1],0],["C",29,-20,9,0],["O",29,-20,5.2,1.3,1],["C",29,-20,1.8,1],["P",[-26.2,18.2,-24,12.1,-21.8,18.2],0],["P",[-20.1,18.9,-14.1,16.1,-16.9,22.1],0],["P",[-16.2,23.8,-10.1,26,-16.2,28.2],0],["P",[-16.9,29.9,-14.1,35.9,-20.1,33.1],0],["P",[-21.8,33.8,-24,40,-26.2,33.8],0],["P",[-27.9,33.1,-33.9,35.9,-31.1,29.9],0],["P",[-31.8,28.2,-38,26,-31.8,23.8],0],["P",[-31.1,22.1,-33.9,16.1,-27.9,18.9],0],["C",-24,26,9,0],["O",-24,26,5.2,1.3,1],["C",-24,26,1.8,1],["P",[28.1,19.5,30,14.4,31.9,19.5],0],["P",[33.3,20.1,38.2,17.8,35.9,22.7],0],["P",[36.5,24.1,41.6,26,36.5,27.9],0],["P",[35.9,29.3,38.2,34.2,33.3,31.9],0],["P",[31.9,32.5,30,37.6,28.1,32.5],0],["P",[26.7,31.9,21.8,34.2,24.1,29.3],0],["P",[23.5,27.9,18.4,26,23.5,24.1],0],["P",[24.1,22.7,21.8,17.8,26.7,20.1],0],["C",30,26,7.5,0],["O",30,26,4.3,1.3,1],["C",30,26,1.5,1]],"Heavy Debris":[["P",[-38,-10,-22,-30,6,-34,20,-18,14,0,-6,8,-30,6],0],["S","M-6 -33 L-6 8",1.8,1],["S","M-36 -8 L16 -14",1.8,1],["R",-20,-25,7,4,1],["R",-20,-18,7,4,1],["R",2,-27,6,4,1],["R",2,-19,6,4,1],["P",[14,12,34,8,40,26,30,36,14,32],0],["C",28,22,7,1],["C",28,22,3.2,0],["P",[-40,18,-22,16,-16,30,-36,36],0],["S","M-34 24 L-20 24",1.6,1],["P",[0,18,10,20,4,32],0],["P",[36,-24,46,-16,38,-6],0],["C",-8,38,2.6,0],["C",44,4,2.4,0]],"Light Debris":[["P",[-24,-8,-6,-20,6,-8,-10,4],0],["S","M-18 -6 L-2 -10",1.6,1],["P",[10,10,28,6,32,22,14,26],0],["C",22,16,2.6,1],["P",[-30,16,-14,14,-20,30],0],["C",20,-16,3,0],["C",-2,24,2.4,0],["C",32,-2,2,0]],"Star":[["P",[-4,-19.6,0,-48,4,-19.6],0],["P",[6.4,-19,24,-41.6,13.2,-15],0],["P",[15,-13.2,41.6,-24,19,-6.4],0],["P",[19.6,-4,48,0,19.6,4],0],["P",[19,6.4,41.6,24,15,13.2],0],["P",[13.2,15,24,41.6,6.4,19],0],["P",[4,19.6,0,48,-4,19.6],0],["P",[-6.4,19,-24,41.6,-13.2,15],0],["P",[-15,13.2,-41.6,24,-19,6.4],0],["P",[-19.6,4,-48,0,-19.6,-4],0],["P",[-19,-6.4,-41.6,-24,-15,-13.2],0],["P",[-13.2,-15,-24,-41.6,-6.4,-19],0],["P",[2,-19.9,9.1,-33.8,8.2,-18.2],0],["P",[11.7,-16.2,24.7,-24.7,16.2,-11.7],0],["P",[18.2,-8.2,33.8,-9.1,19.9,-2],0],["P",[19.9,2,33.8,9.1,18.2,8.2],0],["P",[16.2,11.7,24.7,24.7,11.7,16.2],0],["P",[8.2,18.2,9.1,33.8,2,19.9],0],["P",[-2,19.9,-9.1,33.8,-8.2,18.2],0],["P",[-11.7,16.2,-24.7,24.7,-16.2,11.7],0],["P",[-18.2,8.2,-33.8,9.1,-19.9,2],0],["P",[-19.9,-2,-33.8,-9.1,-18.2,-8.2],0],["P",[-16.2,-11.7,-24.7,-24.7,-11.7,-16.2],0],["P",[-8.2,-18.2,-9.1,-33.8,-2,-19.9],0],["C",0,0,24,0],["O",0,0,17,2.6,1],["S","M-8 -4 Q0 -12 9 -5",2.4,1],["S","M-9 7 Q0 14 10 6",2.4,1],["C",0,0,3.2,1]]};
@@ -417,7 +429,7 @@ function depClick(e){if(G.dturn!=0||!G.pick)return;depPlace(sx(e))}
 function depConfirm(){const p=G.dp,u=G.pick;if(!p||!u)return;G.hv=null;
  if(G.dres){u.x=p.x;u.y=p.y;u.h=G.fh;u.off=0;u.res=0;G.dres=0;G.pick=null;G.dp=null;log('You deploy your Tactical Master.');G.mode='wait';next();return}
  G.dp=null;u.x=p.x;u.y=p.y;u.h=G.fh;u.off=0;log('You deployed a '+u.T.n+'.');if(u.title=='VAN'){G.vu=u;G.vd=null;G.mode='vang';G.pick=null;ui();draw();return}G.pick=null;G.dturn=1;depAdvance()}
-function depUI(){if(G.dturn)return 'AI is deploying…';return '<b>Deploy '+(G.dsq?'squadrons':'ships')+'</b>: pick a unit above, then place it in the blue zone.'}
+function depUI(){if(G.dturn)return 'AI is deploying…';return '<b>Deploy '+(G.dsq?'squadrons':'ships')+'</b>: pick a unit above, then '+(G.dsq?'click in the blue zone to deploy it.':'place it in the blue zone.')}
 function startPlay(){log('<b>Deployment complete.</b> Round 1 begins.');G.mode='wait';G.turn=G.first;G.pick=null;challengeCheck();next()}
 /* pivot aiming: the mouse direction (seen from the pivot point, or from the ship when holding) sets the pivot, within its limit */
 const HOVER=matchMedia('(hover:hover)').matches;
@@ -524,9 +536,9 @@ function terrAt(p){const g={};TR.forEach(z=>{const key=(z.nm||z.k)+'|'+z.x+'|'+z
  let best=null,bd=1e9;Object.values(g).forEach(P=>{const d=Math.hypot(P.x-p.x,P.y-p.y);if(P.list.some(z=>d<=z.r)){const s=d-Math.min(...P.list.map(z=>z.r));if(s<bd){bd=s;best=P}}});return best}
 function inspect(u){rt.style.display='none';INSP=u;if(u.terr){$('inf').innerHTML=terrCard(u);fitCard();return}const s=G.sel;let h='';if(s&&u!=s&&!s.dead&&!s.off)h+='<div style="color:var(--ac);font-weight:600">'+(dist(s,u)-s.r-u.r).toFixed(1)+'″ from '+s.T.n+' <span class="s">('+dist(s,u).toFixed(1)+'″ centre to centre)</span></div>';h+=terrInfo(u).replace(/^<br>/,'');
  $('inf').innerHTML=cardFor(u)+(h?'<div class="cap s">'+h+'</div>':'');fitCard()}
-function showPop(u,e){inspect(u);if(!shootable(u)){hidePop();return}G.pop=u;pop.innerHTML=popHTML(u);pop.style.display='block';pop.style.left=Math.max(4,Math.min(e.clientX+12,innerWidth-pop.offsetWidth-8))+'px';pop.style.top=Math.max(4,Math.min(e.clientY+12,innerHeight-pop.offsetHeight-8))+'px'}
-function hidePop(){G.pop=null;pop.style.display='none'}
-function refreshPop(){if(!G.pop||G.pop.dead||G.pop.off||!shootable(G.pop)){hidePop();return}pop.innerHTML=popHTML(G.pop)}
+function showPop(u,e){inspect(u);if(!shootable(u)){hidePop();return}G.pop=u;tip.style.display='none';radSync()}   /* the weapons are circles around the enemy now (see radSync) */
+function hidePop(){G.pop=null;pop.style.display='none';if(typeof radSync==='function')radSync()}
+function refreshPop(){if(!G.pop||G.pop.dead||G.pop.off||!shootable(G.pop)){hidePop();return}}
 function fireW(i){const s=G.sel,u=G.pop;if(!s||!u||G.mode!='shoot')return;const w=s.wl[i];if(!canShoot(s,w,u))return;fire(s,w,u);if(G.snp){ui();draw();return}shotDone(s)}
 const _ui=ui;ui=function(){_ui();if(G.mode!='shoot')tip.style.display='none';if(G.pop)refreshPop();if(INSP)inspect(INSP)};
 function boardStart(s){if(s.bm&&s.bdr!==G.round){s.bdr=G.round;   /* boarding is rolled once per activation, even if you switch units and come back */let rem=0,d=0;for(let i=0;i<s.bm;i++)R(6)>=4?rem++:d++;log('Your '+s.T.n+' boarding: '+rem+' cleared, '+d+' damage.');s.bm-=rem;dmg(s,d)}}
@@ -642,10 +654,20 @@ function fxFrame(now){requestAnimationFrame(fxFrame);if(document.hidden||now-fxL
   FXB.strokeStyle='rgba(140,255,205,.65)';FXB.lineWidth=2;FXB.beginPath();FXB.moveTo(cx,cy);FXB.lineTo(cx+Math.cos(th)*R,cy+Math.sin(th)*R);FXB.stroke();
   FXB.fillStyle='rgba(140,255,205,.8)';FXB.beginPath();FXB.arc(cx,cy,3,0,7);FXB.fill()}
  else if(fxBdirty){FXB.clearRect(0,0,W,H);fxBdirty=0}
- const u=typeof G!=='undefined'&&G&&G.sel;
- if(u&&!u.dead&&!u.off&&!G.over){const k=cv.width/72,hs=Math.max(u.r*k*1.35,18),arm=hs*.5;fxTdirty=1;FXT.clearRect(0,0,W,H);FXT.save();FXT.translate(u.x*k,u.y*k);FXT.rotate(now/3500*Math.PI*2);FXT.strokeStyle='#ff3b30';FXT.lineWidth=3;FXT.lineCap='round';FXT.lineJoin='round';FXT.shadowColor='rgba(255,59,48,.85)';FXT.shadowBlur=6;
-  for(let i=0;i<4;i++){FXT.rotate(Math.PI/2);FXT.beginPath();FXT.moveTo(-hs,-hs+arm);FXT.lineTo(-hs,-hs);FXT.lineTo(-hs+arm,-hs);FXT.stroke()}FXT.restore()}
+ const u=typeof G!=='undefined'&&G&&G.sel,sel=!!(u&&!u.dead&&!u.off&&!G.over),tg=sel?(FX.tg||[]).filter(e=>!e.dead&&!e.off):[];
+ if(sel){const k=cv.width/72;fxTdirty=1;FXT.clearRect(0,0,W,H);
+  const hsU=fxRet(FXT,u,k,FX.ac,now,1);                       /* your unit: blue (your fleet colour), turning clockwise */
+  tg.forEach(e=>fxRet(FXT,e,k,FX.en,now,-1));                  /* enemies in reach: red (the AI's colour), turning the other way */
+  const t=G.pop;if(t&&tg.includes(t)){const dx=t.x-u.x,dy=t.y-u.y,d=Math.hypot(dx,dy)*k;      /* pulsing line from your unit to the selected enemy */
+   if(d>1){const nx=dx*k/d,ny=dy*k/d,rt=Math.max(t.r*k*1.35,18)*1.15,ru=hsU*1.15,x0=u.x*k+nx*ru,y0=u.y*k+ny*ru,x1=t.x*k-nx*rt,y1=t.y*k-ny*rt;
+    if(d>ru+rt){const p=(Math.sin(now/200)+1)/2,gr=FXT.createLinearGradient(x0,y0,x1,y1);gr.addColorStop(0,FX.ac);gr.addColorStop(1,FX.en);
+     FXT.save();FXT.globalAlpha=.45+.55*p;FXT.strokeStyle=gr;FXT.lineWidth=2+1.8*p;FXT.lineCap='round';FXT.shadowColor=FX.en;FXT.shadowBlur=6+8*p;FXT.setLineDash([12,8]);FXT.lineDashOffset=-now/45;
+     FXT.beginPath();FXT.moveTo(x0,y0);FXT.lineTo(x1,y1);FXT.stroke();FXT.setLineDash([]);
+     const f=(now/900)%1;FXT.globalAlpha=1;FXT.shadowBlur=10;FXT.fillStyle='#fff';FXT.beginPath();FXT.arc(x0+(x1-x0)*f,y0+(y1-y0)*f,3+1.5*p,0,7);FXT.fill();FXT.restore()}}}}
  else if(fxTdirty){FXT.clearRect(0,0,W,H);fxTdirty=0}}
+/* a spinning square reticle made of four corner brackets; returns its half-size */
+function fxRet(g,u,k,col,now,dir){const hs=Math.max(u.r*k*1.35,18),arm=hs*.5;g.save();g.translate(u.x*k,u.y*k);g.rotate(dir*now/3500*Math.PI*2);g.strokeStyle=col;g.lineWidth=3;g.lineCap='round';g.lineJoin='round';g.shadowColor=col;g.shadowBlur=6;
+ for(let i=0;i<4;i++){g.rotate(Math.PI/2);g.beginPath();g.moveTo(-hs,-hs+arm);g.lineTo(-hs,-hs);g.lineTo(-hs+arm,-hs);g.stroke()}g.restore();return hs}
 requestAnimationFrame(fxFrame);
 /* weapon ring: with Facings on, each ring is clipped to the arcs its weapons can actually fire into */
 function ringDraw(c,s,g,Rr){const k=cv.width/72,X=s.x*k,Y=s.y*k,fs=new Set(g.ws.map(w=>w.face));
@@ -671,7 +693,7 @@ const mm9=cv.onmousemove;cv.onmousemove=e=>{mm9(e);if(G.mode=='sqmove'&&G.sel&&G
 /* deployment / Tactical Master placement: pick a spot, set facing, confirm */
 
 function tmUI(){return '<b>Tactical Master</b>: place it anywhere over 9″ from enemies, then rotate it freely (360°) and confirm, or keep it in reserve for a later round.'+depPend()}
-function depPend(){return G.dp?' <b>Placed: now rotate it.</b> Hold and drag to turn it (mouse: move to aim, click to confirm), then press <b>Confirm</b> (bottom right). <span class="s">Right-click / long-press picks it up again.'+(G.dres?' A Tactical Master can face any direction.':' Facing is limited to 90° either side of straight ahead.')+'</span>':' <span class="s">Hold and drag (or click) on the table to place it; you rotate it next. <span style="color:#ff9a2e">Orange</span> = difficult or dangerous terrain, <span style="color:#ff4040">red</span> = not allowed.</span>'}
+function depPend(){return G.dp?' <b>Placed: now rotate it.</b> Hold and drag to turn it (mouse: move to aim, click to confirm), then tap the green <b>Confirm</b> circle. <span class="s">Right-click / long-press picks it up again.'+(G.dres?' A Tactical Master can face any direction.':' Facing is limited to 90° either side of straight ahead.')+'</span>':' <span class="s">Hold and drag (or click) on the table to place it; you rotate it next. <span style="color:#ff9a2e">Orange</span> = difficult or dangerous terrain, <span style="color:#ff4040">red</span> = not allowed.</span>'}
 /* round / phase / markers line at the top of the control box */
 /* status hint: show only the instructions that fit the device (touch: no mouse text; mouse: no touch text) */
 function devHint(h){const t=matchMedia('(hover:none)').matches;
@@ -721,7 +743,7 @@ function depValid(u,p){
  if(G.dres){if(!okSpot(u,p.x,p.y)||live().some(o=>o.side!=u.side&&dist(o,p)-o.r-u.r<=9))return 'Needs a free spot over 9″ from enemies.';return ''}
  if(p.y-u.r<36||p.y+u.r>48)return 'Deploy within 12″ of your table edge (the blue zone).';
  if(!okSpot(u,p.x,p.y))return 'Cannot place there (overlap or impassable terrain).';return ''}
-function depPlace(p){const u=G.pick;if(!u)return 0;const m=depValid(u,p);G.hv=null;if(m){log(m);draw();return 0}G.dp={x:p.x,y:p.y};G.fh=0;ui();draw();return 1}
+function depPlace(p){const u=G.pick;if(!u)return 0;const m=depValid(u,p);G.hv=null;if(m){log(m);draw();return 0}G.dp={x:p.x,y:p.y};G.fh=0;if(u.T.sq&&!G.dres){depConfirm();return 1}ui();draw();return 1}   /* squadrons can face any way, so one click places and deploys them */
 const pvTxt=()=>{const v=$('pvv');if(v)v.textContent=G.pv;const f=$('pfv');if(f)f.textContent=pfTxt()};
 
 /* ---- Vanguard ---- */
@@ -729,7 +751,7 @@ const vangProj=p=>{const u=G.vu,d=dir(u.h);return cl((p.x-u.x)*d[0]+(p.y-u.y)*d[
 function vangPos(dd){const u=G.vu,d=dir(u.h);for(let m=dd;m>.01;m-=.5){const x=u.x+d[0]*m,y=u.y+d[1]*m;if(x>=0&&x<=72&&y>=0&&y<=48&&okSpot(u,x,y)&&!segClip([u.x,u.y],[x,y],u.r)[1])return m}return 0}
 
 /* ---- Avenger ---- */
-const avMsg=()=>G.avP?'Avenger: now <b>rotate</b> the ship freely (360°). Hold and drag, or move the mouse to aim, then press Confirm (bottom right) or click.':'Avenger rolled '+G.avr+'″: hold and drag (or click) to place the ship. Outside the ring it snaps to the closest point.';
+const avMsg=()=>G.avP?'Avenger: now <b>rotate</b> the ship freely (360°). Hold and drag, or move the mouse to aim, then tap the green Confirm circle or click.':'Avenger rolled '+G.avr+'″: hold and drag (or click) to place the ship. Outside the ring it snaps to the closest point.';
 const avSnap=p=>{const s=G.sel;return snapIn(s,p,G.avr,(x,y)=>okSpot(s,x,y))};
 function avgPlace(p){const a=avSnap(p);G.avV=null;if(!a){log('No free spot within '+G.avr+'″.');draw();return 0}G.avP={x:a[0],y:a[1]};G.avH=G.sel.h;G.spmsg=avMsg();ui();draw();return 1}
 function avgConfirm(){const s=G.sel,q=G.avP;if(!s||!q)return;s.x=q.x;s.y=q.y;s.h=G.avH;G.used.avg=1;G.avP=null;G.avV=null;log('Avenger relocates and pivots.');specDone()}
@@ -844,19 +866,65 @@ const AB={mine:'Lay mine',avg:'Avenger move',ac:'Launch carrier',rep:'Repair Bay
 function abSync(){const el=$('abBar'),s=G.sel,mine=!G.over&&G.turn==0&&s&&!s.dead,l=mine&&G.abl&&['act','specpick','plan','ram','sqmove','shoot'].includes(G.mode)?G.abl:[],cur=l.length?specList(s):[],key=l.map(x=>x[0]).join();
  if(el.dataset.k!==key){el.dataset.k=key;el.innerHTML=l.map(x=>'<button data-k="'+x[0]+'">'+(AB[x[0]]||x[0])+'</button>').join('')}
  l.forEach(x=>{const b=el.querySelector('[data-k="'+x[0]+'"]'),c=cur.find(y=>y[0]==x[0]);if(!b)return;b.title=(c||x)[1];b.disabled=!(G.mode=='act'&&c&&!c[2]);b.classList.toggle('cur',G.mode=='specpick'&&G.sp==x[0])})}
-function traySync(){const tr=$('tray'),dep=G.mode=='deploy'&&!G.over;document.body.classList.toggle('dep',dep);tr.hidden=!dep;if(!dep){tr.dataset.k='';return}
+function traySync(){const tr=$('tray'),dep=G.mode=='deploy'&&!G.over;document.body.classList.toggle('dep',dep);tr.hidden=!dep;$('foot').style.display=dep?'':'none';if(!dep){tr.dataset.k='';return}
  if(G.dres){const k='tm'+G.round;if(tr.dataset.k!==k){tr.dataset.k=k;tr.innerHTML='<span class="s">Tactical Master:</span><button class="g" data-later="1">Keep in reserve</button>'}return}
  const l=dcls(0),k=l.map(u=>U.indexOf(u)).join()+'|'+(G.pick?U.indexOf(G.pick):'')+'|'+(G.dturn?1:0)+'|'+G.dsq;
  if(tr.dataset.k!==k){tr.dataset.k=k;tr.innerHTML='<span class="s">'+(G.dturn?'AI is deploying…':'Deploy:')+'</span>'+l.map(u=>'<button class="'+(u==G.pick?'':'g')+'" data-i="'+U.indexOf(u)+'"'+(G.dturn?' disabled':'')+'>'+u.T.n+'</button>').join('');const on=tr.querySelector('button:not(.g)');if(on)on.scrollIntoView({block:'nearest',inline:'nearest'})}}
 $('abBar').onclick=e=>{const b=e.target.closest('button[data-k]');if(b&&!b.disabled&&G.mode=='act'&&G.sel&&G.turn==0)specGo(b.dataset.k)};
 $('tray').onclick=e=>{const b=e.target.closest('button[data-i],button[data-later]');if(!b||b.disabled||G.mode!='deploy')return;if(b.dataset.later){if(G.dres){G.dres=0;G.dp=null;G.pick=null;G.hv=null;log('Your Tactical Master stays in reserve.');G.mode='wait';next()}return}if(G.dturn)return;G.pick=U[+b.dataset.i];G.dp=null;G.hv=null;ui();draw()};
+/* ---------- circle buttons around the unit they act on ----------
+   Hold / Move / Cruise / Ram, abilities, Confirm, Back (around your selected unit) and the weapons that can fire (around the targeted enemy).
+   They press the hidden controller buttons, so every rule about what is enabled stays in one place. */
+let RADKEY='',RADIT=[];
+function radCtx(){
+ if(G.over||!G.round)return null;
+ const s=G.sel,mine=G.turn==0&&s&&!s.dead,m=G.mode,I=[],add=(t1,t2,cls,f,title,dis,t3)=>I.push({t1,t2,cls,f,title,dis:!!dis,t3});
+ const back=()=>{const used=m=='act'&&Object.keys(G.used||{}).length>0;add('\u2715','','bk',()=>backStep(),used?'You already used an ability, so you cannot back out':'Back (same as right-click / long-press)',used)};
+ const conf=()=>{const cf=$('cfBtn');if(!cf.disabled)add('\u2713','Confirm','ok',()=>cf.click(),'Confirm');if(I.length)I[I.length-1].big=1};
+ if(m=='shoot'&&mine&&G.pop&&shootable(G.pop)){const t=G.pop;
+  s.wl.map((w,i)=>[w,i]).filter(x=>canShoot(s,x[0],t)).forEach(([w,i])=>{const nm=w.n.split(' ');add(nm[0],nm.slice(1).join(' '),'wp',()=>fireW(i),'Fire '+w.n+' (A'+w.a+' S'+w.s+(w.sp?', '+w.sp:'')+')',0,'A'+w.a+' S'+w.s)});
+  if(!I.length)return 'close';
+  add('\u2715','','bk',()=>hidePop(),'Close');return{u:t,ax:t.x,ay:t.y,mode:'fire',from:s,items:I}}
+ if(m=='act'&&mine){
+  [['aHold','Hold'],['aMove','Move'],['aCruise','Cruise'],['aRam','Ram']].forEach(([id])=>{const b=$(id);if(id=='aRam'&&s.T.sq)return;const w=b.textContent.split(' ');add(w[0],w[1]||'','ac',()=>b.click(),b.title||w[0],b.disabled)});
+  [...$('abBar').querySelectorAll('button')].forEach(b=>{const w=(AB[b.dataset.k]||b.textContent).split(' ');add(w[0],w.slice(1).join(' '),'ab',()=>b.click(),b.title,b.disabled)});
+  back();return{u:s,ax:s.x,ay:s.y,mode:'act',items:I}}
+  const behind=u=>{const h=(u.h||0)*Math.PI/180;return Math.atan2(Math.cos(h),-Math.sin(h))};   /* straight behind the unit */
+ if(['plan','ram','sqmove'].includes(m)&&mine){conf();back();let b=behind(s);if(m=='sqmove'&&G.sqp)b=Math.atan2(s.y-G.sqp.y,s.x-G.sqp.x);return{u:s,ax:s.x,ay:s.y,mode:'busy',base:b,items:I}}   /* aiming: keep the circles out of the area you point into */
+ if(m=='specpick'&&mine){conf();back();return{u:s,ax:s.x,ay:s.y,mode:'busy',base:behind(s),items:I}}
+ if(m=='deploy'&&!G.dturn&&G.dp&&G.pick){conf();return I.length?{u:G.pick,ax:G.dp.x,ay:G.dp.y,mode:'dep',items:I}:null}
+ return null}
+function radLayout(n,ax,ay,keep,rad,base,W,H){const pad=rad+3,inB=(x,y)=>x>=pad&&x<=W-pad&&y>=pad&&y<=H-pad,rings=[];
+ /* fill ring by ring: each ring keeps only the spots that are actually on the board, so a unit in a corner gets a second ring outward instead of circles piled on top of it */
+ let placed=0;for(let k=0;placed<n&&k<7;k++){const Rr=keep+rad+8+k*(2*rad+6),st=2*Math.asin(Math.min(1,(rad+4)/Rr)),sp=[];
+  for(let j=0;j<Math.ceil(2*Math.PI/st);j++){const idx=j==0?0:(j%2?(j+1)/2:-j/2),a=base+idx*st,x=ax+Math.cos(a)*Rr,y=ay+Math.sin(a)*Rr;if(inB(x,y))sp.push({idx,x,y})}
+  sp.sort((p,q)=>Math.abs(p.idx)-Math.abs(q.idx)||p.idx-q.idx);const take=sp.slice(0,n-placed).sort((p,q)=>p.idx-q.idx);   /* the spots nearest the facing direction, then in order around the ring */
+  rings.push(take);placed+=take.length}
+ let P=[].concat(...rings.map(r=>r.map(p=>[p.x,p.y])));while(P.length<n)P.push([Math.min(Math.max(ax+keep+rad+8,pad),W-pad),Math.min(Math.max(ay,pad),H-pad)]);
+ for(let it=0;it<60;it++){   /* light tidy-up: stay clear of the unit, on the board, off each other */
+  for(let i=0;i<n;i++){let x=P[i][0],y=P[i][1];const dx=x-ax,dy=y-ay,d=Math.hypot(dx,dy)||1;if(d<keep+rad){x=ax+dx/d*(keep+rad);y=ay+dy/d*(keep+rad)}P[i]=[Math.min(Math.max(x,pad),W-pad),Math.min(Math.max(y,pad),H-pad)]}
+  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const dx=P[j][0]-P[i][0],dy=P[j][1]-P[i][1],d=Math.hypot(dx,dy)||.01,m=2*rad+4;if(d<m){const k=(m-d)/2/d;P[i][0]-=dx*k;P[i][1]-=dy*k;P[j][0]+=dx*k;P[j][1]+=dy*k}}}
+ return P.map(p=>[Math.min(Math.max(p[0],pad),W-pad),Math.min(Math.max(p[1],pad),H-pad)])}
+function radSync(){const el=$('rad');if(!el)return;const c=radCtx();
+ if(c==='close'){hidePop();return}
+ if(!c){if(RADKEY){el.innerHTML='';RADKEY='';RADIT=[]}return}
+ const r=cv.getBoundingClientRect(),W=r.width,H=r.height;if(!W)return;
+ const ax=c.ax/72*W,ay=c.ay/48*H,sc=W/936,keep=Math.max(c.u.r*13*1.35,18)*sc*1.42+6,compact=W<640,rad=compact?(c.mode=='fire'?26:22):(c.mode=='fire'?32:27);
+ RADIT=c.items;
+ const sig=[c.mode,Math.round(ax),Math.round(ay),Math.round(W),Math.round(H),c.items.map(i=>[i.t1,i.t2,i.t3,i.cls,i.dis?1:0].join('~')).join('|')].join('#');
+ if(sig===RADKEY)return;RADKEY=sig;
+ const base=c.base!=null?c.base:c.from?Math.atan2(c.ay-c.from.y,c.ax-c.from.x):Math.atan2(H/2-ay,W/2-ax);   /* weapons fan out beyond the target, away from your ship (the pulsing line stays clear); other menus open toward the middle of the board */
+ const P=radLayout(c.items.length,ax,ay,keep,rad,base,W,H);
+ el.innerHTML=c.items.map((i,n)=>'<button class="rb '+i.cls+'" data-i="'+n+'" style="left:'+P[n][0].toFixed(1)+'px;top:'+P[n][1].toFixed(1)+'px;width:'+rad*2+'px;height:'+rad*2+'px"'+(i.dis?' disabled':'')+(i.title?' title="'+String(i.title).replace(/"/g,'&quot;')+'"':'')+'><span'+(i.big?' class="big"':'')+'>'+i.t1+'</span>'+(i.t2?'<span>'+i.t2+'</span>':'')+(i.t3?'<span class="t3">'+i.t3+'</span>':'')+'</button>').join('')}
+$('rad').addEventListener('click',e=>{const b=e.target.closest('.rb');if(!b||b.disabled)return;const it=RADIT[+b.dataset.i];if(it&&it.f)it.f()});
+addEventListener('resize',()=>{RADKEY='';radSync()});
 function barSync(){traySync();sw();abSync();const s=G.sel,mine=!G.over&&G.turn==0&&s&&!s.dead,act=G.mode=='act'&&mine,busy=['plan','ram','sqmove'].includes(G.mode)&&mine;
  const pe=mine&&!s.T.sq&&has(s,'Pulse Engine');
  $('aHold').textContent='Hold';$('aMove').textContent='Move'+(mine?' '+(s.T.mv+(pe?2:0))+'″':'');$('aCruise').textContent='Cruise'+(mine?' '+(s.T.cr+(pe?3:0))+'″':'');$('aRam').textContent='Ram';
  const eng=!!(mine&&s.T.sq&&engd(s).length);$('aHold').disabled=!act;$('aMove').disabled=$('aCruise').disabled=!act||eng;$('aMove').title=$('aCruise').title=eng?'Engaged squadrons can\u2019t move.':'';$('aRam').disabled=!(act&&!s.T.sq);
  [['aHold','hold'],['aMove','move'],['aCruise','cruise'],['aRam','ram']].forEach(([id,a])=>$(id).classList.toggle('cur',!!busy&&G.act==a));
  
- $('cfBtn').disabled=!(!G.over&&((G.mode=='plan'&&mine)||(G.mode=='deploy'&&!G.dturn&&!!G.dp)||(G.mode=='specpick'&&G.sp=='avg'&&!!G.avP)||(G.mode=='sqmove'&&mine&&!!G.sqL&&!!G.sqp)))}
+ $('cfBtn').disabled=!(!G.over&&((G.mode=='plan'&&mine)||(G.mode=='deploy'&&!G.dturn&&!!G.dp)||(G.mode=='specpick'&&G.sp=='avg'&&!!G.avP)||(G.mode=='sqmove'&&mine&&!!G.sqL&&!!G.sqp)));radSync()}
 $('aHold').onclick=()=>choose('hold');$('aMove').onclick=()=>choose('move');$('aCruise').onclick=()=>choose('cruise');$('aRam').onclick=()=>choose('ram');
 function cfGo(){const m=G.mode;if(G.over)return;if(m=='plan'&&G.sel&&G.turn==0)confirmPlan();else if(m=='deploy'&&!G.dturn&&G.dp)depConfirm();else if(m=='specpick'&&G.sp=='avg'&&G.avP)avgConfirm();else if(m=='sqmove'&&G.sel&&G.turn==0&&G.sqL&&G.sqp)sqConfirm()}
 $('cfBtn').onclick=cfGo;
