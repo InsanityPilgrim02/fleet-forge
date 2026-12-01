@@ -1,7 +1,7 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Grimdark Future: Warfleets</title><meta name="theme-color" content="#14161a"><meta name="wf-build" content="2026-11-30.14">   <!-- bump on every release: the update check compares this against the server copy --><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Grimdark Future: Warfleets</title><meta name="theme-color" content="#14161a"><meta name="wf-build" content="2026-11-30.21">   <!-- bump on every release: the update check compares this against the server copy --><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>
 :root{--bg:#2a2f38;--fg:#e8eaee;--pn:#1e2229;--bd:#343a44;--ac:#4aa3ff;--en:#ff6b6b;--tb:#0e1420;--gd:#e0a800;--mu:#9aa3b0;--ink:#14161a;--amber:#f2a93b;--panel:#1e2229;--line:#343a44;--bench:#2a2f38;
 --cw:63mm;--ch:88mm;--icS:50mm;--fsName:2.8mm;--fsRules:2mm;--fsWpn:2.05mm;--fsFac:1.9mm;
---cCardBg:#ffffff;--cCardBd:#000000;--cNameBg:#ffffff;--cNameFg:#111111;--cNameBd:#222222;--cFacBg:#000000;--cFacFg:#ffffff;
+--cCardBg:#2a2f38;--cCardBd:#000000;--cNameBg:#ffffff;--cNameFg:#111111;--cNameBd:#222222;--cFacBg:#000000;--cFacFg:#ffffff;
 --cRuleBg:#ffffff;--cRuleFg:#111111;--cRuleBd:#222222;--cWpnBg:#ffffff;--cWpnFg:#111111;--cWpnBd:#2e2e2e;
 --cStatBg:#ffffff;--cStatLb:#444444;--cStatVl:#111111;--cStatBd:#222222}
 *{box-sizing:border-box}[hidden]{display:none!important}html,body{margin:0}
@@ -122,15 +122,15 @@ body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}#app{
 #bar .st button,#bar .ac button{width:100%;height:34px;font-size:13px}#rinfo{margin:0;padding:0 10px calc(4px + env(safe-area-inset-bottom,0px))}}
 
 /* ---------- dice tray ---------- */
-#dt{flex:0 0 25%;height:25%;min-height:0;overflow:hidden;display:flex;flex-direction:column;position:relative;width:auto;box-sizing:border-box;background:rgba(14,16,20,.88);border:1.5px solid #ffd23f;border-radius:10px;padding:4px 8px 6px;color:var(--fg);box-shadow:0 0 6px #ffd23f,0 0 16px rgba(255,210,63,.45),inset 0 0 10px rgba(255,210,63,.12);font:12px/1.3 Arial,sans-serif}
-#dt .dh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font:800 10px/1.4 Arial,sans-serif;letter-spacing:.14em;color:#ffd23f;text-shadow:0 0 6px #ffd23f}
-#dtm{font-weight:600;letter-spacing:0;color:var(--mu);text-shadow:none;text-align:right}
+#dt{flex:0 0 25%;height:25%;min-height:0;overflow:hidden;display:flex;flex-direction:column;position:relative;width:auto;box-sizing:border-box;background:var(--pn);border:1.5px solid #ffd23f;border-radius:6px;padding:8px;color:var(--fg);box-shadow:0 0 6px #ffd23f,0 0 16px rgba(255,210,63,.45),inset 0 0 10px rgba(255,210,63,.12);font-size:12px;line-height:1.3}
+#dt .dh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font:800 11px/1.6 "Arial Narrow",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#ffd23f;text-shadow:0 0 6px #ffd23f;margin:-2px 0 2px}
+#dtm{font:600 10.5px Arial,sans-serif;letter-spacing:0;text-transform:none;color:var(--mu);text-shadow:none;text-align:right}
 #dt.idle{opacity:.72}
 #dtn{min-height:15px;flex:0 0 auto;margin-top:1px;font:800 12px/1.25 Arial,sans-serif;color:#fff;text-shadow:0 0 8px #ffd23f,0 0 16px #ffd23f}#dtn small{font:600 10px Arial,sans-serif;color:var(--mu);text-shadow:none}
-#dtb{flex:1 1 0;min-height:0;overflow:auto;margin-top:2px}
-#dt .dl{font-size:9.5px;color:var(--mu);margin:3px 0 0}
-#dt .dr{display:flex;flex-wrap:wrap;gap:0 6px}
-.die{position:relative;width:34px;height:34px;margin:8px 5px 14px;perspective:260px;cursor:default;outline:0}
+#dtb{flex:1 1 0;min-height:0;overflow:auto;margin-top:2px;padding:12px 8px 2px}
+#dt .dl{font-size:9.5px;color:var(--mu);margin:3px 0 0;text-align:center}
+#dt .dr{display:flex;flex-wrap:wrap;justify-content:center;gap:0 4px}
+.die{position:relative;width:34px;height:34px;margin:6px 8px 14px;perspective:260px;cursor:default;outline:0}
 .die.landed:not(.done){cursor:pointer}
 .die .dt{width:100%;height:100%;transform-style:preserve-3d;transform:rotateX(-24deg) rotateY(-28deg)}
 .die .dc{position:relative;width:100%;height:100%;transform-style:preserve-3d}
@@ -139,7 +139,7 @@ body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}#app{
 .die .f1{transform:translateZ(17px)}.die .f6{transform:rotateY(180deg) translateZ(17px)}.die .f3{transform:rotateY(90deg) translateZ(17px)}.die .f4{transform:rotateY(-90deg) translateZ(17px)}.die .f2{transform:rotateX(90deg) translateZ(17px)}.die .f5{transform:rotateX(-90deg) translateZ(17px)}
 .die.wait .f{filter:saturate(.6) brightness(.78)}
 .die.toss{animation:dtoss 1.2s ease-out both}
-@keyframes dtoss{0%{transform:translate(-30px,8px) scale(.8)}35%{transform:translate(-8px,-42px) scale(1.25)}62%{transform:translate(0,0) scale(1)}78%{transform:translate(0,-12px)}100%{transform:none}}
+@keyframes dtoss{0%{transform:translate(0,10px) scale(.8)}35%{transform:translate(0,-20px) scale(1.2)}62%{transform:translate(0,0) scale(1)}78%{transform:translate(0,-7px)}100%{transform:none}}
 .die.landed:not(.done)::before{content:'';position:absolute;inset:-5px;border:1.5px dashed #ffd23f;border-radius:10px;animation:dprompt 1s ease-in-out infinite;pointer-events:none}
 @keyframes dprompt{50%{opacity:.25}}
 .die.done{opacity:.6}.die.done.six,.die.done.one{opacity:.85}
@@ -158,15 +158,25 @@ body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}#app{
 #dts{flex:0 0 auto;max-height:26px;overflow:auto;margin-top:2px;font-size:9.5px;font-weight:700;display:flex;flex-wrap:wrap;gap:0 10px}#dts .s6{color:#fff;text-shadow:0 0 6px #ffd23f}#dts .s1{color:#ff7b7b;text-shadow:0 0 6px #ff3b3b}#dts div{margin:0}
 #dt .da{flex:0 0 auto;display:flex;gap:6px;margin-top:3px}
 #dt .da button{flex:1;margin:0;padding:4px 8px;font-weight:800;border-radius:6px;border:1.5px solid #ffd23f;background:transparent;color:#ffd23f;text-shadow:0 0 6px #ffd23f;box-shadow:0 0 6px #ffd23f}
-#dtr:not(:disabled){animation:dprompt 1s ease-in-out infinite}
-#dtc:not(:disabled){background:#3ddc97;color:#14161a;border-color:#3ddc97;text-shadow:none;box-shadow:0 0 10px #3ddc97}
+#dtr:not(:disabled):not(.ok){animation:dprompt 1s ease-in-out infinite}
+#dtr.ok:not(:disabled){background:#3ddc97;color:#14161a;border-color:#3ddc97;text-shadow:none;box-shadow:0 0 10px #3ddc97}
 #dt .da button:disabled{opacity:.3;box-shadow:none;cursor:default}
-#dt.ai{border-color:#ff6b6b;box-shadow:0 0 6px #ff6b6b,0 0 16px rgba(255,107,107,.45),inset 0 0 10px rgba(255,107,107,.12)}#dt.ai .dh{color:#ff8a8a;text-shadow:0 0 6px #ff6b6b}
+#dt.ai .dh #dth{color:#ff8a8a;text-shadow:0 0 6px #ff6b6b}
 body.dthold #cv,body.dthold .rb{pointer-events:none}   /* the game waits until every roll is counted and confirmed */
 @media(max-width:900px),(max-aspect-ratio:1/1){#dt{flex:0 0 auto;height:auto;aspect-ratio:6/1}}   /* stacked layout: as tall as the deployment zone is (a sixth of the board's width) */
 /* the same yellow neon border and heading as the dice tray, on Sensor Readings and the Black Box */
 #inf,#log{border:1.5px solid #ffd23f;box-shadow:0 0 6px #ffd23f,0 0 16px rgba(255,210,63,.45),inset 0 0 10px rgba(255,210,63,.12)}
 #inf::before,#log::before{color:#ffd23f;text-shadow:0 0 6px #ffd23f}
+#board{outline:1.5px solid #ffd23f;border-radius:4px;box-shadow:0 0 6px #ffd23f,0 0 16px rgba(255,210,63,.45)}
+#board::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:4px;box-shadow:inset 0 0 10px rgba(255,210,63,.18)}
+#log .lA{color:#7fbcff}#log .lE{color:#ff8a8a}
+.card.ship{box-shadow:0 0 5px var(--cCardBd),0 0 14px color-mix(in srgb,var(--cCardBd) 55%,transparent),inset 0 0 8px color-mix(in srgb,var(--cCardBd) 18%,transparent)}
+.card.ship .cic>*,.card.ship .ci{filter:drop-shadow(0 0 2px var(--cCardBd)) drop-shadow(0 0 7px var(--cCardBd))}
+#board #tray{position:absolute;left:50%;top:93.75%;transform:translate(-50%,-50%);z-index:4;width:auto;max-width:94%;height:38px;margin:0;padding:0;background:none;pointer-events:none}
+#board #tray[hidden]{display:none}
+#board #tray button,#board #tray .s{pointer-events:auto}
+#board #tray .s{color:#ffd23f;font-weight:800;text-shadow:0 0 6px #ffd23f,0 1px 3px #000}
+#board #tray button{box-shadow:0 0 6px rgba(255,210,63,.6),0 2px 8px rgba(0,0,0,.6)}
 </style><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"></head><body>
 <header>
   <h1>Warfleets</h1>
@@ -242,7 +252,7 @@ body.dthold #cv,body.dthold .rb{pointer-events:none}   /* the game waits until e
 </div>
 <div id="fleetWin" hidden><div class="sbox fwbox" role="dialog" aria-modal="true"><div class="shead"><h2>Your fleet</h2></div><div class="sbody" id="fwBody"></div><div style="padding:10px 14px"><button id="fwGo">Continue: place objectives</button></div></div></div>
 <script>
-const $=id=>document.getElementById(id),R=n=>{const v=Math.floor(Math.random()*n)+1;if(n==6&&window.DT)DT.rec(v);return v},rd=d=>d*Math.PI/180,dir=h=>[Math.sin(rd(h)),-Math.cos(rd(h))],dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),norm=a=>((a%360+540)%360)-180,brg=(a,b)=>Math.atan2(b.x-a.x,-(b.y-a.y))*180/Math.PI,cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+const $=id=>document.getElementById(id),RN=n=>Math.floor(Math.random()*n)+1,R=n=>{const v=RN(n);if(n==6&&window.DT)DT.rec(v);return v},rd=d=>d*Math.PI/180,dir=h=>[Math.sin(rd(h)),-Math.cos(rd(h))],dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),norm=a=>((a%360+540)%360)-180,brg=(a,b)=>Math.atan2(b.x-a.x,-(b.y-a.y))*180/Math.PI,cl=(v,a,b)=>Math.max(a,Math.min(b,v));
 const W={EC:{n:'Energy Cannon',r:12,a:3,s:1,sp:'antiship'},GC:{n:'Giga Cannon',r:6,a:1,s:4,sp:'deadly'},LR:{n:'Linked Railgun',r:24,a:3,s:1,sp:'overheat'},MC:{n:'Missile Cluster',r:18,a:1,s:1,sp:'blast'},PC:{n:'Plasma Cannon',r:18,a:2,s:3,sp:'overheat'},PR:{n:'Precision Cannon',r:24,a:1,s:2,sp:'sniper'},RC:{n:'Rapid Cannon',r:12,a:3,s:0,sp:'twin'},WB:{n:'Weapon Batteries',r:6,a:2,s:2,sp:'broadside'},PL:{n:'Pod Launcher',r:6,a:2,s:0,sp:'boarding'}};
 const TY={cruiser:{n:'Cruiser',mv:4,cr:6,t:[24,2,2],ev:2,to:2,r:1.18,mm:60,ph:3,sz:3},destroyer:{n:'Destroyer',mv:6,cr:9,t:[18,2,1],ev:3,to:3,r:1.18,mm:60,ph:2,sz:2},corvette:{n:'Corvette',mv:8,cr:12,t:[12,2,0],ev:4,to:4,r:.63,mm:32,ph:1,sz:1},gunship:{n:'Gunship',mv:10,cr:15,t:[2,2,0],ev:5,to:5,sq:1,r:.63,mm:32,ph:0,sz:0,sp:''},fighter:{n:'Fighter',mv:10,cr:15,t:[2,3,0],ev:5,to:6,sq:1,r:.63,mm:32,ph:0,sz:0,sp:'antisq'},bomber:{n:'Bomber',mv:8,cr:12,t:[2,1,2],ev:4,to:5,sq:1,r:.63,mm:32,ph:0,sz:0,sp:'antiship deadly'}};
 const SQ=['fighter','fighter','bomber','gunship'];
@@ -255,7 +265,7 @@ const PH=['Squadrons','Light ships','Medium ships','Heavy ships'],cv=$('cv');
 let U=[],O=[],G={},BO=()=>0;
 function mk(side,t,ups,x,y){const o={side,t,T:TY[t],r:TY[t].r,x,y,h:side?180:0,act:0,held:0,carry:0,dead:0,hp:0,ups:[],start:1};
  (ups||[]).forEach(u=>{const p=u.split(':');o.ups.push(p.length>1?{k:'w',n:W[p[0]].n,w:W[p[0]],face:p[1],d:0,m:2}:{k:'s',n:u,d:0,m:u=='Armored Plating'?4:2})});return o}
-const has=(s,n)=>s.ups.some(u=>u.n==n&&u.d<u.m),log=(t,...u)=>{if(window.DT&&DT.bufLog(t,u))return;if(RS.sens&&u.some(x=>x&&x.side==1&&!vis(x)))return;const l=$('log');l.innerHTML+=t+'<br>';l.scrollTop=1e9};
+const has=(s,n)=>s.ups.some(u=>u.n==n&&u.d<u.m),log=(t,...u)=>{if(window.DT&&DT.bufLog(t,u))return;if(RS.sens&&u.some(x=>x&&x.side==1&&!vis(x)))return;const l=$('log'),sd=u.find(x=>x&&x.side!=null),c=sd?(sd.side?'lE':'lA'):/^(<b>)?AI\b/.test(t)?'lE':/^(<b>)?(You|Your)\b/.test(t)?'lA':'';l.innerHTML+=(c?'<span class="'+c+'">'+t+'</span>':t)+'<br>';l.scrollTop=1e9};
 const sizeBtns=()=>'<span class="s">Use the <b>New game</b> button (top right) to pick a 300 or 450 point game.</span>';
 function askSize(){INSP=null;$('inf').innerHTML='<span class="s">Click any ship or terrain piece to inspect it.</span>';U=[];O=[];MN=[];TR=[];DQ=[];$('log').innerHTML='';G={mode:'size',over:0,round:1,phase:0,turn:0};ui();draw()}
 function newGame(pts){const big=pts==450;INSP=null;$('inf').innerHTML='<span class="s">Click any ship or terrain piece to inspect it.</span>';U=[];O=[];$('log').innerHTML='';
@@ -329,7 +339,7 @@ function next(){if(G.over)return;if(dqGate(next))return;
 function finish(s){if(dqGate(()=>finish(s)))return;hidePop();s.act=1;G.sel=null;G.turn=1-s.side;const a=live().filter(u=>u.side==0&&!u.T.sq).length,b=live().filter(u=>u.side==1&&!u.T.sq).length;
  if(!live().some(u=>u.side==0)||!live().some(u=>u.side==1)){endGame();return}next()}
 function endRound(){log('<b>End of round '+G.round+'.</b>');U.filter(u=>u.back&&!u.dead).forEach(u=>{u.back=0;u.off=0;const ex=Math.min(u.x,72-u.x)<Math.min(u.y,48-u.y);for(let i=0;i<60;i++){const j=(Math.random()-.5)*(i?8:0),x=cl(u.x+(ex?0:j),u.r,72-u.r),y=cl(u.y+(ex?j:0),u.r,48-u.r);if(okSpot(u,x,y)){u.x=x;u.y=y;break}}log(u.T.n+' returns to the table.',u)});
- [0,1].forEach(sd=>{const ships=U.filter(u=>u.side==sd&&!u.T.sq),st=ships.length,al=ships.filter(u=>!u.dead);if(al.length<=st/2){log((sd?'AI':'Your')+' fleet is at half strength: morale tests.');al.forEach(s=>{const d=R(6),v=s.ups.filter(u=>u.d<u.m).length;if(d+v<6)kill(s,'surrenders (rolled '+d+'+'+v+')');else log(s.T.n+' holds firm ('+d+'+'+v+').',s)});
+ [0,1].forEach(sd=>{const ships=U.filter(u=>u.side==sd&&!u.T.sq),st=ships.length,al=ships.filter(u=>!u.dead);if(al.length<=st/2){log((sd?'AI':'Your')+' fleet is at half strength: morale tests.');al.forEach(s=>{const d=RO(6,s.side,'Morale test · '+s.T.n),v=s.ups.filter(u=>u.d<u.m).length;if(d+v<6)kill(s,'surrenders (rolled '+d+'+'+v+')');else log(s.T.n+' holds firm ('+d+'+'+v+').',s)});
   if(!U.some(u=>u.side==sd&&!u.T.sq&&!u.dead)){U.filter(u=>u.side==sd&&!u.dead).forEach(u=>kill(u,'surrenders'))}}});
  if(G.round>=4||!live().some(u=>u.side==0)||!live().some(u=>u.side==1)){endGame();return}
  G.round++;G.first=1-G.first;G.turn=G.first;G.phase=0;U.forEach(u=>{u.act=0;u.T=u.rogue?Object.assign({},TY[u.t],{ph:R(3)}):TY[u.t]});log('<b>Round '+G.round+'.</b> '+(G.first?'AI':'You')+' activates first.');challengeCheck();resDeploy()}
@@ -349,7 +359,7 @@ cv.onclick=e=>{const p=sx(e);const hit=live().filter(u=>vis(u)&&dist(u,p)<=hr(u)
  else if(G.mode=='shoot'&&hit&&hit.side==1){draw()}};
 function start(s){if(s.T.sq)return;heroStart(s);if(s.dead)return;
  if(s.bm){let rem=0,d=0;for(let i=0;i<s.bm;i++)R(6)>=4?rem++:d++;log((s.side?'AI ':'Your ')+s.T.n+' boarding: '+rem+' marker(s) cleared, '+d+' damage.',s);s.bm-=rem;dmg(s,d);if(s.dead)return}
- if(has(s,'Repair Bay')){const a=live().filter(u=>u!=s&&u.side==s.side&&!u.T.sq&&dist(u,s)-u.r-s.r<=4&&u.ups.some(x=>x.d>0)).sort((x,y)=>y.ups.reduce((q,z)=>q+z.d,0)-x.ups.reduce((q,z)=>q+z.d,0))[0];if(a){const u=a.ups.filter(x=>x.d>0).sort((x,y)=>y.d-x.d)[0];u.d--;reveal(s,'Repair Bay');log('Repair Bay fixes 1 damage on '+a.T.n+'.',a)}}
+ if(has(s,'Repair Bay')){const a=live().filter(u=>u.side==s.side&&!u.T.sq&&(u==s||dist(u,s)-u.r-s.r<=4)&&u.ups.some(x=>x.d>0)).sort((x,y)=>y.ups.reduce((q,z)=>q+z.d,0)-x.ups.reduce((q,z)=>q+z.d,0))[0];if(a){const u=a.ups.filter(x=>x.d>0).sort((x,y)=>y.d-x.d)[0];u.d--;reveal(s,'Repair Bay');log('Repair Bay fixes 1 damage on '+a.T.n+'.',a)}}
  if(has(s,'Tractor Beam')){const t=live().filter(u=>u.side!=s.side&&!u.T.sq&&dist(u,s)-u.r-s.r<=8).sort((x,y)=>dist(s,x)-dist(s,y))[0];if(t){const d=dist(s,t),mv=Math.min(R(6)+1,Math.max(0,d-s.r-t.r));const pm=tractorPull(s,t,mv);reveal(s,'Tractor Beam');log('Tractor Beam drags '+t.T.n+' '+pm.toFixed(1)+'″ closer'+(pm<mv-.01?' (stopped by impassable terrain)':'')+'.')}}}
 function canFire(s){return !s.dead&&s.wl.some(w=>live().some(e=>e.side!=s.side&&vis(e)&&canShoot(s,w,e)))}
 /* an activation ends by itself as soon as no weapon has anything left to shoot at */
@@ -372,7 +382,7 @@ function info(u){$('inf').innerHTML='<b>'+(u.side?'AI ':'Your ')+u.T.n+'</b> Eva
 /* Tractor Beam pull: slides the target toward the beam ship in small steps and stops at the first impassable terrain; returns the distance actually moved */
 function tractorPull(s,t,mv){const d=dist(s,t);if(!d||mv<=0)return 0;const ux=(s.x-t.x)/d,uy=(s.y-t.y)/d;let m=0;while(m<mv-1e-9){const st=Math.min(.25,mv-m),nx=t.x+ux*st,ny=t.y+uy*st;if(TR.some(z=>z.k=='impassable'&&Math.hypot(z.x-nx,z.y-ny)<z.r+t.r))break;t.x=nx;t.y=ny;m+=st}return m}
 function ai(){if(G.over)return;const c=live().filter(u=>u.side==1&&!u.act&&u.T.ph==G.phase);if(!c.length){next();return}
- const s=c[R(c.length)-1],en=live().filter(u=>u.side==0),T=s.T;if(!en.length){finish(s);return}start(s);if(s.dead){finish(s);return}
+ const s=c[RN(c.length)-1],en=live().filter(u=>u.side==0),T=s.T;if(!en.length){finish(s);return}start(s);if(s.dead){finish(s);return}
  const rs=s.ups.filter(u=>['Reinforced Ram','Pulse Engine'].includes(u.n)).length,ws=s.ups.filter(u=>u.k=='w'&&u.d<u.m).length,ty=T.sq?'sh':rs&&ws?'hy':rs?'me':'sh';
  const mw=Math.max(...wl(s).map(w=>w.r)),near=(a,l)=>l.slice().sort((x,y)=>dist(a,x)-dist(a,y))[0];
  let dest;const obs=O.filter(o=>!(live().some(f=>f!=s&&f.side==1&&f.carry+0>=0&&!f.T.sq&&dist(f,o)<=6)&&dist(s,o)>6));
@@ -421,16 +431,18 @@ function vAnim(u,h){const now=performance.now();
  const hh=a.fb?aLerp(a.h0,a.h1,Math.min(1,e*2.5)):s<=a.cs?a.h0:s>=a.ce?a.h1:aLerp(a.h0,a.h1,(()=>{const z=(s-a.cs)/(a.ce-a.cs);return z*z*(3-2*z)})());
  const r={x:A[0]+(B[0]-A[0])*q,y:A[1]+(B[1]-A[1])*q,h:hh};
  u.vx=r.x;u.vy=r.y;u.vh=r.h;ANIM.act=1;return r}
+const dpos=u=>u.vx!==undefined?{x:u.vx,y:u.vy,h:u.vh}:{x:u.x,y:u.y,h:u.h};   /* where the unit is drawn right now; range rings and facing arcs follow it */
 function draw(){const c=cv.getContext('2d'),k=cv.width/72,st=getComputedStyle(document.documentElement),ac=st.getPropertyValue('--ac'),en=st.getPropertyValue('--en'),gd=st.getPropertyValue('--gd');FX.tg=[];FX.ac=ac.trim()||FX.ac;FX.en=en.trim()||FX.en;
  c.__gl=0;c.clearRect(0,0,936,624);c.strokeStyle='rgba(120,140,180,.18)';c.lineWidth=1;for(let i=0;i<=72;i+=6){c.beginPath();c.moveTo(i*k,0);c.lineTo(i*k,624);c.stroke()}for(let i=0;i<=48;i+=6){c.beginPath();c.moveTo(0,i*k);c.lineTo(936,i*k);c.stroke()}
  c.__gl=1;c.fillStyle='rgba(255,90,90,.07)';c.fillRect(0,0,936,12*k);c.fillStyle='rgba(74,163,255,.07)';c.fillRect(0,36*k,936,12*k);
  try{terrLayer(c,k)}catch(e){}
  O.forEach(o=>{c.fillStyle=gd;c.beginPath();c.arc(o.x*k,o.y*k,.8*k,0,7);c.fill();c.strokeStyle=gd;c.beginPath();c.arc(o.x*k,o.y*k,1.4*k,0,7);c.stroke()});
  const s=G.sel,rg=spRing();
- if(rg){c.save();c.fillStyle='rgba(255,255,255,.08)';c.strokeStyle='#fff';c.lineWidth=2;c.setLineDash([8,5]);c.beginPath();c.arc(rg[0].x*k,rg[0].y*k,rg[1]*k,0,7);c.fill();c.stroke();c.restore()}
+ const SV=s&&!s.dead&&!s.off&&vis(s)?vAnim(s,G.mode=='plan'&&G.act=='hold'?s.h+G.pv:s.h):null,sp0=SV?Object.assign(Object.create(s),{x:SV.x,y:SV.y,h:SV.h}):s;   /* the selected unit as drawn this frame */
+ if(rg){c.save();c.fillStyle='rgba(255,255,255,.08)';c.strokeStyle='#fff';c.lineWidth=2;c.setLineDash([8,5]);c.beginPath();c.arc(sp0.x*k,sp0.y*k,rg[1]*k,0,7);c.fill();c.stroke();c.restore()}
  if(G.mode=='shoot'&&s&&s.wl&&!s.dead&&VW.r){c.save();c.globalAlpha=.9;c.lineWidth=1.3;c.setLineDash([4,3]);c.font='bold 11px sans-serif';c.textAlign='center';c.textBaseline='middle';
-  wRings(s).forEach((g,i)=>{const Rr=(s.r+g.r)*k;c.strokeStyle=g.col;ringDraw(c,s,g,Rr);
-   const txt=g.r+'″ '+g.ws.map(w=>w.n).join(' / ');let px,py;for(let j=0;j<36;j++){const an=rd(-25+i*30+j*10);px=s.x*k+Math.sin(an)*Rr;py=s.y*k-Math.cos(an)*Rr;if(px>80&&px<cv.width-80&&py>10&&py<cv.height-10)break}
+  wRings(s).forEach((g,i)=>{const Rr=(s.r+g.r)*k;c.strokeStyle=g.col;ringDraw(c,sp0,g,Rr);
+   const txt=g.r+'″ '+g.ws.map(w=>w.n).join(' / ');let px,py;for(let j=0;j<36;j++){const an=rd(-25+i*30+j*10);px=sp0.x*k+Math.sin(an)*Rr;py=sp0.y*k-Math.cos(an)*Rr;if(px>80&&px<cv.width-80&&py>10&&py<cv.height-10)break}
    px=cl(px,80,cv.width-80);py=cl(py,10,cv.height-10);c.setLineDash([]);c.lineWidth=3;c.strokeStyle='rgba(0,0,0,.75)';c.strokeText(txt,px,py);c.fillStyle=g.col;c.fillText(txt,px,py);c.setLineDash([4,3]);c.lineWidth=1.3});c.restore()}
  let pe=null;
  if(G.mode=='plan'&&G.act!='hold'){const p=plan(s,G.act,G.pv,G.pf);
@@ -439,7 +451,7 @@ function draw(){const c=cv.getContext('2d'),k=cv.width/72,st=getComputedStyle(do
   band(c,p.pts,s.r*2);c.strokeStyle='#fff';c.setLineDash([5,4]);c.beginPath();p.pts.forEach((q,i)=>i?c.lineTo(q[0]*k,q[1]*k):c.moveTo(q[0]*k,q[1]*k));c.stroke();c.setLineDash([]);{const pb=p.pts[1];c.save();c.beginPath();c.arc(pb[0]*k,pb[1]*k,.38*k,0,7);c.fillStyle='#fff';c.fill();c.lineWidth=2;c.strokeStyle='#14161a';c.stroke();c.restore()}   /* pivot point */
   const e=p.pts[2];pe=e;c.globalAlpha=.5;drawUnit(c,s,e[0],e[1],p.h,ac,ovl(s,e[0],e[1]));c.globalAlpha=1}
  const bo=u=>{if(!s||s.dead||u==s)return 0;const m=G.mode;if(m=='ram')return u.side!=s.side&&canRam(s,u)?1:0;if(m=='shoot')return u.side!=s.side&&s.wl&&s.wl.some(w=>canShoot(s,w,u))?1:0;if(m=='specpick')return spOk(s,G.sp,u)?1:0;if(m=='plan')return pe&&!s.T.sq&&!u.T.sq&&Math.hypot(u.x-pe[0],u.y-pe[1])<u.r+s.r?1:0;return 0};BO=bo;
- if(s&&G.mode=='sqmove'){sqBand(c);c.strokeStyle='#fff';c.setLineDash([5,4]);c.beginPath();c.arc(s.x*k,s.y*k,(G.act=='move'?s.T.mv:s.T.cr)*k,0,7);c.stroke();c.setLineDash([])}
+ if(s&&G.mode=='sqmove'){sqBand(c);c.strokeStyle='#fff';c.setLineDash([5,4]);c.beginPath();c.arc(sp0.x*k,sp0.y*k,(G.act=='move'?s.T.mv:s.T.cr)*k,0,7);c.stroke();c.setLineDash([])}
  ANIM.act=0;U.forEach(u=>{if(u.dead||u.off||!vis(u)){u.vx=undefined;u.an=null}});
  live().filter(vis).forEach(u=>{const col=u.side?en:ac,V=vAnim(u,u==s&&G.mode=='plan'&&G.act=='hold'?u.h+G.pv:u.h);c.globalAlpha=1;drawUnit(c,u,V.x,V.y,V.h,col,bo(u));c.globalAlpha=1;
   if(!u.T.sq){c.fillStyle='#fff';c.font='11px sans-serif';c.textAlign='center';c.fillText(u.ups.filter(x=>x.d<x.m).length+'/'+u.ups.length+(u.carry?' ★'+u.carry:''),V.x*k,(V.y-Math.max(ICO[u.t]*ISC*.5,u.r+.6))*k)}
@@ -502,7 +514,7 @@ function depAdvance(){G.dp=null;if(!dcls(0).length&&!dcls(1).length){if(!G.dsq){
  if(sd){ui();draw();setTimeout(()=>{aiPlace();G.dturn=0;depAdvance()},350);return}
  if(!G.pick||!G.pick.off||!!G.pick.T.sq!=!!G.dsq)G.pick=dcls(0)[0];ui();draw()}
 function aiPlace(){if(!G.asec){const a=U.filter(u=>u.side==1).sort(()=>Math.random()-.5);let s;do{s=[R(3),R(3),R(3)]}while(s[0]==s[1]&&s[1]==s[2]);a.forEach((u,i)=>u.sec=s[i%3]);G.asec=1}
- const l=dcls(1),u=l[R(l.length)-1];let best=null,bd=1e9;for(let i=0;i<200;i++){const x=24*(u.sec-1)+u.r+Math.random()*(24-2*u.r),y=u.r+Math.random()*(12-2*u.r);
+ const l=dcls(1),u=l[RN(l.length)-1];let best=null,bd=1e9;for(let i=0;i<200;i++){const x=24*(u.sec-1)+u.r+Math.random()*(24-2*u.r),y=u.r+Math.random()*(12-2*u.r);
  if(!okSpot(u,x,y)||TR.some(t=>Math.hypot(t.x-x,t.y-y)<t.r+u.r))continue;const d=O.length?Math.min(...O.map(o=>Math.hypot(o.x-x,o.y-y))):0;if(d<bd){bd=d;best=[x,y]}}
  if(!best)best=[24*(u.sec-1)+12,6];u.x=best[0];u.y=best[1];u.h=180;u.off=0;vang(u);log('AI deployed a '+u.T.n+'.',u)}
 function depClick(e){if(G.dturn!=0||!G.pick)return;depPlace(sx(e))}
@@ -622,14 +634,19 @@ function refreshPop(){if(!G.pop||G.pop.dead||G.pop.off||!shootable(G.pop)){hideP
 function fireW(i){const s=G.sel,u=G.pop;if(!s||!u||G.mode!='shoot')return;const w=s.wl[i];if(!canShoot(s,w,u))return;fire(s,w,u);if(G.snp){ui();draw();return}shotDone(s)}
 const _ui=ui;ui=function(){_ui();if(G.mode!='shoot')tip.style.display='none';if(G.pop)refreshPop();if(INSP)inspect(INSP)};
 function boardStart(s){if(s.bm&&s.bdr!==G.round){s.bdr=G.round;   /* boarding is rolled once per activation, even if you switch units and come back */let rem=0,d=0;for(let i=0;i<s.bm;i++)R(6)>=4?rem++:d++;log('Your '+s.T.n+' boarding: '+rem+' cleared, '+d+' damage.');s.bm-=rem;dmg(s,d)}}
-function specList(s){const l=[],u=G.used||{},en=live().filter(o=>o.side!=s.side&&!o.T.sq&&vis(o)),al=live().filter(o=>o!=s&&o.side==s.side&&!o.T.sq&&o.ups.some(x=>x.d>0)&&dist(o,s)-o.r-s.r<=4);
+function specList(s){const l=[],u=G.used||{},en=live().filter(o=>o.side!=s.side&&!o.T.sq&&vis(o)),al=live().filter(o=>o.side==s.side&&!o.T.sq&&o.ups.some(x=>x.d>0)&&(o==s||dist(o,s)-o.r-s.r<=4));
  if(s.hero=='ES'&&!u.mine)l.push(['mine','Lay mine (within 4″)']);if(s.title=='AVG'&&!u.avg)l.push(['avg','Avenger move (D3+1″)']);
  if(s.hero=='AC'&&!(G.ac||{})[0]&&!u.ac&&U.some(q=>q.res==2&&q.side==0&&!q.dead))l.push(['ac','Launch carrier squadrons (once per game)']);
- if(has(s,'Repair Bay')&&!u.rep&&al.length)l.push(['rep','Repair Bay: heal a ship within 4″']);if(has(s,'Tractor Beam')&&!u.tr){const inr=en.some(o=>dist(o,s)-o.r-s.r<=8);l.push(['tr','Tractor Beam: pull an enemy within 8″'+(inr?'':' (no enemy ship in reach)'),!inr])};return l}
+ if(has(s,'Repair Bay')&&!u.rep&&al.length)l.push(['rep','Repair Bay: heal a ship within 4″ (or this one)']);if(has(s,'Tractor Beam')&&!u.tr){const inr=en.some(o=>dist(o,s)-o.r-s.r<=8);l.push(['tr','Tractor Beam: pull an enemy within 8″'+(inr?'':' (no enemy ship in reach)'),!inr])};return l}
 function specInit(s){G.used={};G.abl=specList(s).map(x=>[x[0],x[1]]);G.mode='act';ui();draw()}
-function specGo(k){G.sp=k;const m={mine:'Click to place the mine. The ring shows its 4″ reach; a click outside it is placed at the closest point.',rep:'Click a damaged friendly ship within 4″.',tr:'Click an enemy ship within 8″.'};
- if(k=='avg'){G.avr=R(3)+1;G.avP=null;G.avV=null;G.avH=G.sel.h;G.spmsg=avMsg()}else if(k=='ac'){G.acq=U.filter(q=>q.res==2&&q.side==0&&!q.dead);G.spmsg='Click to place a '+G.acq[0].T.n+' within 2″ of the carrier ('+G.acq.length+' left). Clicks outside the ring go to the closest point.'}else G.spmsg=m[k];G.mode='specpick';ui();draw()}
+function specGo(k){G.sp=k;const m={mine:'Click to place the mine. The ring shows its 4″ reach; a click outside it is placed at the closest point.',rep:'Click a damaged friendly ship within 4″, or this ship itself.',tr:'Click an enemy ship within 8″.'};
+ if(k=='avg'){G.avr=R(3)+1;G.avP=null;G.avV=null;G.avH=G.sel.h;G.spmsg=avMsg()}else if(k=='ac'){G.acq=U.filter(q=>q.res==2&&q.side==0&&!q.dead);G.spmsg='Click to place a '+G.acq[0].T.n+' within 2″ of the carrier ('+G.acq.length+' left). Clicks outside the ring go to the closest point.'}else if(k=='mine'){G.mnP=null;G.mnV=null;G.spmsg=mnMsg()}else G.spmsg=m[k];G.mode='specpick';ui();draw()}
 function specDone(){G.mode='act';ui();draw()}
+/* Lay mine: the mine follows the cursor inside the 4″ reach, a click sets it down, Confirm lays it */
+const mnMsg=()=>G.mnP?'Mine set down. Tap the green <b>Confirm</b> circle to lay it, or click somewhere else to move it. Right-click / long-press to pick it up again.':'Move the mine under the cursor (4″ reach) and click to set it down. You confirm before it is laid.';
+function mnSnap(p){const s=G.sel,a=snapIn(s,p,s.r+4);return[Math.min(72,Math.max(0,a[0])),Math.min(48,Math.max(0,a[1]))]}
+function mnPlace(p){const a=mnSnap(p);G.mnP={x:a[0],y:a[1]};G.mnV=null;G.spmsg=mnMsg();ui();draw()}
+function mnConfirm(){const s=G.sel,q=G.mnP;if(!s||!q)return;MN.push({x:q.x,y:q.y,side:0});G.used.mine=1;G.mnP=null;G.mnV=null;log('You lay a mine.');specDone()}
 /* ability reach: ring under the ship, clicks outside it snap to the closest valid point */
 const ovl=(s,x,y)=>!s.T.sq&&live().some(o=>o!=s&&!o.T.sq&&Math.hypot(o.x-x,o.y-y)<o.r+s.r);
 const WCOL=['#ffd24a','#6fe0ff','#ff9d5c','#c79bff','#7dff9b'];
@@ -637,14 +654,14 @@ function wRings(s){const g=[];(s.wl||[]).forEach(w=>{let x=g.find(q=>q.r==w.r);i
 const wCol=(s,w)=>{const g=wRings(s).find(q=>q.ws.includes(w));return g?g.col:'#fff'};
 function spRing(){const s=G.sel,k=G.sp;if(G.mode!='specpick'||!s)return null;const q=G.acq&&G.acq[0];
  const r=k=='mine'||k=='rep'?s.r+4:k=='avg'?G.avr:k=='ac'&&q?s.r+q.r+2:k=='tr'?s.r+8:0;return r?[s,r]:null}
-function spOk(s,k,u){if(!u||u==s||u.dead||u.T.sq)return 0;const d=dist(u,s)-u.r-s.r;return k=='rep'?u.side==s.side&&d<=4&&u.ups.some(x=>x.d>0):k=='tr'?u.side!=s.side&&d<=8:0}
+function spOk(s,k,u){if(!u||(u==s&&k!='rep')||u.dead||u.T.sq)return 0;const d=u==s?0:dist(u,s)-u.r-s.r;return k=='rep'?u.side==s.side&&d<=4&&u.ups.some(x=>x.d>0):k=='tr'?u.side!=s.side&&d<=8:0}
 function snapIn(s,p,R,ok){const d=Math.hypot(p.x-s.x,p.y-s.y),f=d>R?R/d:1,x=s.x+(p.x-s.x)*f,y=s.y+(p.y-s.y)*f;if(!ok||ok(x,y))return[x,y];
  let b=null,bd=1e9;for(let a=-R;a<=R;a+=.25)for(let e=-R;e<=R;e+=.25){const px=s.x+a,py=s.y+e;if(a*a+e*e>R*R||px<0||px>72||py<0||py>48||!ok(px,py))continue;const dd=Math.hypot(px-p.x,py-p.y);if(dd<bd){bd=dd;b=[px,py]}}return b}
 function specClick(p,hit){const s=G.sel,k=G.sp;
- if(k=='mine'){const a=snapIn(s,p,s.r+4);MN.push({x:a[0],y:a[1],side:0});G.used.mine=1;log('You lay a mine.');specDone()}
+ if(k=='mine'){mnPlace(p)}
  else if(k=='avg'){avgTap(p)}
  else if(k=='ac'){const q=G.acq[0];const a=snapIn(s,p,s.r+q.r+2,(x,y)=>okSpot(q,x,y));if(a){q.x=a[0];q.y=a[1];q.res=0;q.off=0;q.act=0;q.T=Object.assign({},TY[q.t],{ph:G.phase});G.acq.shift();log('Carrier launches a '+q.T.n+'.');if(!G.acq.length){G.ac=G.ac||{};G.ac[0]=1;G.used.ac=1;specDone()}else{G.spmsg='Place the next squadron ('+G.acq.length+' left).';ui();draw()}}else log('No free spot within 2″ of the carrier.')}
- else if(k=='rep'){if(hit&&hit!=s&&hit.side==0&&!hit.T.sq&&dist(hit,s)-hit.r-s.r<=4&&hit.ups.some(x=>x.d>0)){const u=hit.ups.filter(x=>x.d>0).sort((a,b)=>b.d-a.d)[0];u.d--;G.used.rep=1;log('Repair Bay fixes 1 damage on '+hit.T.n+'.');specDone()}else log('Pick a damaged friendly ship within 4″.')}
+ else if(k=='rep'){if(hit&&hit.side==0&&!hit.T.sq&&(hit==s||dist(hit,s)-hit.r-s.r<=4)&&hit.ups.some(x=>x.d>0)){const u=hit.ups.filter(x=>x.d>0).sort((a,b)=>b.d-a.d)[0];u.d--;G.used.rep=1;log('Repair Bay fixes 1 damage on '+hit.T.n+'.');specDone()}else log('Pick a damaged friendly ship within 4″ (or this ship).')}
  else if(k=='tr'){if(hit&&hit.side==1&&!hit.T.sq&&dist(hit,s)-hit.r-s.r<=8){const d=dist(s,hit),mv=Math.min(R(6)+1,Math.max(0,d-s.r-hit.r));const pm=tractorPull(s,hit,mv);G.used.tr=1;log('Tractor Beam drags '+hit.T.n+' '+pm.toFixed(1)+'″ closer'+(pm<mv-.01?' (stopped by impassable terrain)':'')+'.');specDone()}else log('Pick an enemy ship within 8″.')}}
 function vangUI(){return '<b>Vanguard</b>: advance straight ahead. Hold and drag along the white line (or click it). Past the end of the line = full '+G.vu.T.mv+'″; click on or behind the ship to stay put. It moves when you let go.'}
 function vangDo(){const u=G.vu,d=dir(u.h),m=G.vd==null?0:vangPos(G.vd);if(m>0){u.x+=d[0]*m;u.y+=d[1]*m;log('Vanguard advances '+m.toFixed(1)+'″.')}else log('Vanguard holds position.');G.vu=null;G.vd=null;G.mode='deploy';G.dturn=1;depAdvance()}
@@ -758,7 +775,7 @@ const facLen=u=>{const w=u.ups.filter(x=>x.k=='w'&&x.d<x.m&&shownUp(u,x.n,x)).ma
 function facDraw(c,u,X0,Y0,h,al){if(u.T.sq)return;const k=cv.width/72,R=facLen(u)*k,X=X0*k,Y=Y0*k,r=u.r*k;c.save();c.globalAlpha=al==null?1:al;c.strokeStyle='rgba(242,169,59,.9)';c.lineWidth=1.3;c.setLineDash([4,3]);
  [45,135,225,315].forEach(a=>{const an=rd(h+a),sn=Math.sin(an),cs=Math.cos(an);c.beginPath();c.moveTo(X+sn*r,Y-cs*r);c.lineTo(X+sn*R,Y-cs*R);c.stroke()});
  c.beginPath();c.arc(X,Y,r,0,7);c.stroke();c.restore()}
-const _dF=draw;draw=function(){_dF();if(!VW.f)return;const c=cv.getContext('2d'),s=G.sel;const t=G.sel||(INSP&&!INSP.terr?INSP:null);if(t&&!t.dead&&!t.off&&vis(t))facDraw(c,t,t.x,t.y,t==s&&G.mode=='plan'&&G.act=='hold'?t.h+G.pv:t.h)};   /* only the unit being activated (or, if none, the one you clicked) */
+const _dF=draw;draw=function(){_dF();if(!VW.f)return;const c=cv.getContext('2d'),s=G.sel;const t=G.sel||(INSP&&!INSP.terr?INSP:null);if(t&&!t.dead&&!t.off&&vis(t)){const P=dpos(t);facDraw(c,t,P.x,P.y,P.h)}};   /* only the unit being activated (or, if none, the one you clicked) */
 /* movement band: as wide as the base */
 function band(c,pts,w){const k=cv.width/72;c.save();c.lineJoin='round';c.lineCap='butt';c.lineWidth=w*k;c.strokeStyle='rgba(255,255,255,.17)';c.beginPath();pts.forEach((q,i)=>i?c.lineTo(q[0]*k,q[1]*k):c.moveTo(q[0]*k,q[1]*k));c.stroke();c.restore()}
 const sqLim=()=>G.act=='move'?G.sel.T.mv:G.sel.T.cr;
@@ -807,12 +824,12 @@ const SYSPOOL=['Armored Plating','Shield Booster','Tracking Servo','Reinforced R
 const WPOOL={EC:['front','side'],GC:['front'],LR:['front','rear'],MC:['front','rear','side'],PC:['front','side'],PR:['front','rear'],RC:['front','side'],WB:['side'],PL:['front','side']};
 /* fleet shapes: [ships (C cruiser, D destroyer, V corvette), number of squadrons]; points stay close to the game size and respect the force-organisation limits */
 const FT3=[['CDDV',5],['CCVV',5],['CCDV',3],['CDVV',7],['CCD',7]],FT4=[['CCDDVV',7],['CCCDVV',6],['CCDDDV',6],['CDDDVVV',6],['CCDDVVV',4]],KN={C:'cruiser',D:'destroyer',V:'corvette'};
-function pickFaces(ws){let c=[[]];ws.forEach(w=>{c=c.flatMap(p=>WPOOL[w].filter(x=>!p.includes(x)).map(x=>p.concat(x)))});if(!c.length)return ws.map(()=>'front');const pf=c.filter(p=>p[0]=='front'),l=pf.length?pf:c;return l[R(l.length)-1]}   /* every weapon on a ship gets its own facing */
-function genFleet(big){const tp=big?FT4:FT3,pk=tp[R(tp.length)-1],wb=mkBag(Object.keys(WPOOL)),sb=mkBag(SYSPOOL),ships=[];
+function pickFaces(ws){let c=[[]];ws.forEach(w=>{c=c.flatMap(p=>WPOOL[w].filter(x=>!p.includes(x)).map(x=>p.concat(x)))});if(!c.length)return ws.map(()=>'front');const pf=c.filter(p=>p[0]=='front'),l=pf.length?pf:c;return l[RN(l.length)-1]}   /* every weapon on a ship gets its own facing */
+function genFleet(big){const tp=big?FT4:FT3,pk=tp[RN(tp.length)-1],wb=mkBag(Object.keys(WPOOL)),sb=mkBag(SYSPOOL),ships=[];
  pk[0].split('').forEach(c=>{const t=KN[c],nw=t=='cruiser'?2:t=='corvette'?1:R(2),ns=(t=='cruiser'?4:t=='destroyer'?3:2)-nw,ws=[],ss=[];
   for(let i=0;i<nw;i++)ws.push(wb(ws));for(let i=0;i<ns;i++)ss.push(sb(ss));
   const fc=pickFaces(ws);ships.push([t,ws.map((w,i)=>w+':'+fc[i]).concat(ss)])});
- return{ships,sq:Array.from({length:pk[1]},()=>SQ[R(SQ.length)-1])}}
+ return{ships,sq:Array.from({length:pk[1]},()=>SQ[RN(SQ.length)-1])}}
 
 /* ---- helpers ---- */
 const OR='#ff9a2e';
@@ -840,7 +857,7 @@ function avgTap(p){if(G.avP){G.avH=aimHd(G.avP,p,G.avH,180);avgConfirm()}else av
 /* ---- right-click / long-press: one step back ---- */
 function backStep(){const m=G.mode;if(G.over||m=='size'||m=='wait')return 0;
  if(m=='deploy'){if(G.dturn)return 0;if(G.dp){G.dp=null;G.hv=null;ui();draw();return 1}return 0}
- if(m=='specpick'){if(G.sp=='avg'&&G.avP){G.avP=null;G.avV=null;G.spmsg=avMsg();ui();draw();return 1}G.avP=null;G.avV=null;G.mode='act';ui();draw();return 1}
+ if(m=='specpick'){if(G.sp=='mine'&&G.mnP){G.mnP=null;G.mnV=null;G.spmsg=mnMsg();ui();draw();return 1}G.mnP=null;G.mnV=null;if(G.sp=='avg'&&G.avP){G.avP=null;G.avV=null;G.spmsg=avMsg();ui();draw();return 1}G.avP=null;G.avV=null;G.mode='act';ui();draw();return 1}
  if(G.turn!=0)return 0;
  if(m=='plan'||m=='ram'||m=='sqmove'){G.mode='act';G.sqp=null;G.sqL=0;ui();draw();return 1}
  if(m=='act'){if(Object.keys(G.used||{}).length){log('You already used an ability this activation, so you cannot back out of it.');return 0}G.mode='select';G.sel=null;ui();draw();return 1}
@@ -852,21 +869,25 @@ function dragKind(touch){const m=G.mode;if(G.over)return '';
  if(m=='deploy'&&!G.dturn&&G.pick)return 'dep';
  if(m=='vang'&&G.vu)return 'vang';
  if(m=='specpick'&&G.sp=='avg'&&G.sel)return 'avg';
+ if(m=='specpick'&&G.sp=='mine'&&G.sel)return 'mine';
  if(touch!==false&&G.turn==0&&G.sel){if(m=='plan')return 'plan';if(m=='sqmove')return 'sq'}   /* mouse keeps its hover-and-click behaviour there */
  return ''}
 function dragDown(q,p){const k=q.kind;
+ if(k=='mine'){G.mnP=null;G.mnV=mnSnap(p);G.spmsg=mnMsg();draw();return}
  if(k=='dep'){if(G.dp){if(q.touch){q.prev=G.fh;G.fh=aimHd(G.dp,p,G.fh,depLim());draw()}}else{G.hv=p;draw()}}
  else if(k=='avg'){if(G.avP){if(q.touch){q.prev=G.avH;G.avH=aimHd(G.avP,p,G.avH,180);draw()}}else{G.avV=avSnap(p);draw()}}
  else if(k=='vang'){G.vd=vangProj(p);draw()}
  else if(k=='plan'){q.prev=G.pv;q.pe=aimEnd();aimPv(p);pvTxt();draw()}
  else if(k=='sq'){const s=G.sel;if(G.sqL&&G.sqp&&!engd(s).length){const e=sqEnd(s,G.sqp.x,G.sqp.y);if(Math.hypot(p.x-e[0],p.y-e[1])<=Math.max(s.r+.8,2)){q.tap=1;return}}G.sqp=p;G.sqL=0;draw()}}
 function dragMove(q,p){const k=q.kind;
+ if(k=='mine'){G.mnV=mnSnap(p);draw();return}
  if(k=='dep'){if(G.dp)G.fh=aimHd(G.dp,p,G.fh,depLim());else G.hv=p;draw()}
  else if(k=='avg'){if(G.avP)G.avH=aimHd(G.avP,p,G.avH,180);else G.avV=avSnap(p);draw()}
  else if(k=='vang'){G.vd=vangProj(p);draw()}
  else if(k=='plan'){aimPv(p);pvTxt();draw()}
  else if(k=='sq'&&!q.tap){G.sqp=p;draw()}}
 function dragUp(q,p){const k=q.kind;
+ if(k=='mine'){mnPlace(p);return}
  if(k=='dep'){if(G.dp){if(!q.touch){G.fh=aimHd(G.dp,p,G.fh,depLim());depConfirm()}else if(!q.moved&&Math.abs(G.fh-q.prev)<=2)depConfirm()}else depPlace(p)}
  else if(k=='avg'){if(G.avP){if(!q.touch){G.avH=aimHd(G.avP,p,G.avH,180);avgConfirm()}else if(!q.moved&&Math.abs(norm(G.avH-q.prev))<=2)avgConfirm()}else avgPlace(p)}
  else if(k=='vang'){G.vd=vangProj(p);vangDo()}
@@ -900,6 +921,7 @@ cv.onmousemove=e=>{if(PT&&PT.touch)return;const k=dragKind(false),p=sx(e);
  if(k=='dep'&&G.dp){G.fh=aimHd(G.dp,p,G.fh,depLim());draw();return}
  if(k=='avg'){if(G.avP)G.avH=aimHd(G.avP,p,G.avH,180);else G.avV=avSnap(p);draw();return}
  if(k=='vang'){G.vd=vangProj(p);draw();return}
+ if(k=='mine'){if(!G.mnP){G.mnV=mnSnap(p);draw()}return}
  mm10(e)};
 const ml10=cv.onmouseleave;cv.onmouseleave=()=>{ml10();if(G.avV){G.avV=null;draw()}};
 addEventListener('keydown',e=>{if(e.key=='Escape'&&$('settings').hidden)backStep()});
@@ -937,7 +959,7 @@ const _dN=draw;draw=function(){_dN();const c=cv.getContext('2d'),k=cv.width/72,a
   else if(G.mode=='specpick'&&G.sp=='avg'&&G.sel){const q=G.avP||(G.avV&&{x:G.avV[0],y:G.avV[1]});if(q)gh=[G.sel,q.x,q.y,G.avP?G.avH:G.sel.h]}
   else if(G.mode=='sqmove'&&G.sel&&G.act=='move'&&G.sqp&&!engd(G.sel).length){const e=sqEnd(G.sel,G.sqp.x,G.sqp.y);gh=[G.sel,e[0],e[1],G.sel.h]}
   if(gh)ringsAt(c,gh[0],gh[1],gh[2],gh[3],.6);
-  else if(!(G.mode=='plan'&&G.act!='hold')&&G.mode!='ram'&&G.mode!='sqmove'){const t=G.sel||(INSP&&!INSP.terr?INSP:null);if(t&&!t.dead&&!t.off&&vis(t))ringsAt(c,t,t.x,t.y,t==G.sel&&G.mode=='plan'&&G.act=='hold'?t.h+G.pv:t.h,.6)}}
+  else if(!(G.mode=='plan'&&G.act!='hold')&&G.mode!='ram'&&G.mode!='sqmove'){const t=G.sel||(INSP&&!INSP.terr?INSP:null);if(t&&!t.dead&&!t.off&&vis(t)){const P=dpos(t);ringsAt(c,t,P.x,P.y,P.h,.6)}}}
 };
 /* ---- bottom bar: greyed out unless it applies right now ---- */
 const sw=()=>{const r=document.documentElement.style,ap=getComputedStyle($('app'));r.setProperty('--chrome',Math.ceil(document.querySelector('header').offsetHeight+parseFloat(ap.paddingTop)+parseFloat(ap.paddingBottom)+$('foot').offsetHeight)+'px');   /* board height = what is left under the header, minus the buttons: the gap under the board equals the gap above it */
@@ -1004,9 +1026,9 @@ function barSync(){traySync();sw();abSync();const s=G.sel,mine=!G.over&&G.turn==
  const eng=!!(mine&&s.T.sq&&engd(s).length);$('aHold').disabled=!act;$('aMove').disabled=$('aCruise').disabled=!act||eng;$('aMove').title=$('aCruise').title=eng?'Engaged squadrons can\u2019t move.':'';$('aRam').disabled=!(act&&!s.T.sq);
  [['aHold','hold'],['aMove','move'],['aCruise','cruise'],['aRam','ram']].forEach(([id,a])=>$(id).classList.toggle('cur',!!busy&&G.act==a));
  
- $('cfBtn').disabled=!(!G.over&&((G.mode=='plan'&&mine)||(G.mode=='deploy'&&!G.dturn&&!!G.dp)||(G.mode=='specpick'&&G.sp=='avg'&&!!G.avP)||(G.mode=='sqmove'&&mine&&!!G.sqL&&!!G.sqp)));radSync()}
+ $('cfBtn').disabled=!(!G.over&&((G.mode=='plan'&&mine)||(G.mode=='deploy'&&!G.dturn&&!!G.dp)||(G.mode=='specpick'&&G.sp=='avg'&&!!G.avP)||(G.mode=='specpick'&&G.sp=='mine'&&!!G.mnP)||(G.mode=='sqmove'&&mine&&!!G.sqL&&!!G.sqp)));radSync()}
 $('aHold').onclick=()=>choose('hold');$('aMove').onclick=()=>choose('move');$('aCruise').onclick=()=>choose('cruise');$('aRam').onclick=()=>choose('ram');
-function cfGo(){const m=G.mode;if(G.over)return;if(m=='plan'&&G.sel&&G.turn==0)confirmPlan();else if(m=='deploy'&&!G.dturn&&G.dp)depConfirm();else if(m=='specpick'&&G.sp=='avg'&&G.avP)avgConfirm();else if(m=='sqmove'&&G.sel&&G.turn==0&&G.sqL&&G.sqp)sqConfirm()}
+function cfGo(){const m=G.mode;if(G.over)return;if(m=='plan'&&G.sel&&G.turn==0)confirmPlan();else if(m=='deploy'&&!G.dturn&&G.dp)depConfirm();else if(m=='specpick'&&G.sp=='avg'&&G.avP)avgConfirm();else if(m=='specpick'&&G.sp=='mine'&&G.mnP)mnConfirm();else if(m=='sqmove'&&G.sel&&G.turn==0&&G.sqL&&G.sqp)sqConfirm()}
 $('cfBtn').onclick=cfGo;
 /* New game menu. Timers from the old game (AI turns, deployment) are dropped so they cannot touch the new one. */
 let GEN=0;const _st=window.setTimeout.bind(window);window.setTimeout=(f,t,...a)=>{if(typeof f!='function')return _st(f,t,...a);const g=GEN;return _st(()=>{if(g===GEN)f(...a)},t,...a)};
@@ -1072,8 +1094,9 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator
 (function(){
 const FACE={1:[0,0],2:[-90,0],3:[0,-90],4:[0,90],5:[90,0],6:[0,180]},PIP={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
 const box=document.createElement('div');box.id='dt';box.className='idle';
-box.innerHTML='<div class="dh"><span id="dth">◆ DICE TRAY</span><span id="dtm"></span></div><div id="dtn"></div><div id="dtb"></div><div id="dts"></div><div class="da"><button id="dtr" disabled>Roll dice</button><button id="dtc" disabled>Confirm</button></div>';
-$('sideIn').appendChild(box);   /* bottom right: under the Black Box */
+box.innerHTML='<div class="dh"><span id="dth">Dice tray</span><span id="dtm"></span></div><div id="dtn"></div><div id="dtb"></div><div id="dts"></div><div class="da"><button id="dtr" disabled>Roll dice</button></div>';
+$('sideIn').appendChild(box);
+$('board').appendChild($('tray'));   /* the deployment buttons (and the Tactical Master prompt) sit on the board, 6″ into your zone */   /* bottom right: under the Black Box */
 const DT=window.DT={q:[],hold:0,lq:[],flushing:0,lab:null,curLab:null,kind:null,oh:0,own:null,aid:null,an:0,xn:0,tm:0,tok:0,auto:null,ac:0,
  rec(v){if(!(G&&G.round)||['size','objs','deploy','vang'].includes(G.mode))return;
   DT.q.push({v,lab:DT.lab||'Dice roll',kind:DT.kind||'other',oh:DT.oh,own:DT.own!=null?DT.own:(G.turn==1?1:0),aid:DT.aid!=null?DT.aid:'x'+DT.xn,need:DT.kind=='save'&&DT.sneed!=null?DT.sneed:null,rolled:0,landed:0,counted:0,el:null});DT.hold=1;document.body.classList.add('dthold');clearTimeout(DT.tm);DT.tm=setTimeout(render,0)},
@@ -1101,9 +1124,9 @@ function cap(d){const c=d.el.querySelector('.cap');let t='';
  c.textContent=t}
 function status(){const q=cur(),n=q.length,ai=n&&q[0].own==1,more=DT.q.length-n,un=q.filter(d=>!d.rolled).length,ro=q.filter(d=>d.rolled&&!d.landed).length,cnt=q.filter(d=>d.counted).length,all=!!n&&!un&&!ro&&cnt==n;
  box.classList.toggle('idle',!n);box.classList.toggle('ai',!!ai);
- const sv=n&&ph(q[0]),nd=[...new Set(q.filter(d=>d.need!=null).map(d=>d.need))].sort();$('dtn').innerHTML=nd.length?'Need '+nd.map(x=>x+'+').join(' / ')+(sv?' to save':' to hit'):'';$('dth').textContent=(ai?'◆ ENEMY ':'◆ ')+(sv?'DAMAGE DICE':ai?'DICE':'DICE TRAY');
+ const sv=n&&ph(q[0]),nd=[...new Set(q.filter(d=>d.need!=null).map(d=>d.need))].sort();$('dtn').innerHTML=nd.length?'Need '+nd.map(x=>x+'+').join(' / ')+(sv?' to save':' to hit'):'';$('dth').textContent=(ai?'Enemy ':'')+(sv?'damage dice':ai?'dice':'Dice tray');
  $('dtm').textContent=!n?'no dice waiting':ai?(all?'counted':ro||!un?'rolling…':'enemy rolls…'):un?(un+' to roll'):ro?'rolling…':all?'all counted':'click each die to count it ('+cnt+'/'+n+')';
- $('dtr').disabled=ai||!un||!!ro;$('dtc').disabled=ai||!all;$('dtr').style.visibility=$('dtc').style.visibility=ai?'hidden':'';
+ const bt=$('dtr');bt.style.visibility=ai?'hidden':'';bt.textContent=!n||un?'Roll dice':ro?'Rolling…':all?'Confirm':'Count each die ('+cnt+'/'+n+')';bt.disabled=ai||!n||ro>0||(!un&&!all);bt.classList.toggle('ok',!!all&&!ai);
  const L=q.filter(d=>d.landed),s6=L.filter(d=>d.v==6).length,s1=L.filter(d=>d.v==1).length,oh=L.filter(d=>d.v==1&&d.oh).length;
  $('dts').innerHTML=(s6?'<div class="s6">★ '+s6+' natural 6'+(s6>1?'s':'')+'</div>':'')+(s1?'<div class="s1">✖ '+s1+' natural 1'+(s1>1?'s':'')+'</div>':'')+(oh?'<div class="s1">OVERHEAT ×'+oh+': the firing ship takes '+oh+' damage</div>':'')+(all&&!sv&&q.some(d=>d.need!=null)?'<div style="color:#fff">→ '+q.filter(d=>d.need!=null&&(d.v==6||(d.v!=1&&d.v>=d.need))).length+' hit(s) from '+q.filter(d=>d.need!=null).length+' dice</div>':'')+(all&&sv&&q[0].tot!=null?'<div style="color:#fff">→ '+q[0].tot+' damage dealt</div>':'')+(more?'<div style="color:var(--mu);font-weight:600">+'+more+' more dice queued after this</div>':'');
  /* enemy dice: roll, count one by one, then confirm, all by themselves */
@@ -1124,14 +1147,22 @@ function done(){const b=cur();if(!b.length||b.some(d=>!d.counted))return;DT.q=DT
  DT.flushing=1;DT.lq.splice(0).forEach(([t,u])=>log(t,...u));DT.flushing=0;
  try{ui();draw()}catch(e){}
  if(DQ.length||G.dqo){if(!G.dqo)dqRun()}else{const f=G.after;G.after=null;f&&f()}}
-$('dtr').onclick=roll;$('dtc').onclick=done;
+$('dtr').onclick=()=>{if(cur().some(d=>!d.rolled))roll();else done()};
+window.RO=(n,own,lab)=>{const p=[DT.own,DT.lab,DT.aid];DT.own=own;DT.lab=lab||DT.lab;DT.aid=++DT.an;try{return R(n)}finally{[DT.own,DT.lab,DT.aid]=p}};
+/* safety nets: if a continuation was left waiting with nothing left to wait for, run it; if the AI sits idle for 8 s with nothing pending, nudge the turn on */
+let idle=0;setInterval(()=>{try{
+ const free=!DT.hold&&!DQ.length&&!G.dqo&&$('dlg').hidden;
+ if(free&&G.after){const f=G.after;G.after=null;console.warn('resuming a stalled step');f();idle=0;return}
+ if(free&&!G.over&&G.mode=='wait'&&!G.after){if(++idle>=8){idle=0;console.warn('AI turn stalled: moving on');next()}}else idle=0}catch(e){console.error(e)}},1000);
 /* name each roll: which weapon is firing at what, and which dice are toughness rolls */
 {const f0=fire;fire=function(s,w,t){DT.lab=DT.curLab=(s.side?'AI ':'')+s.T.n+' '+w.n+' → '+t.T.n;DT.own=s.side;DT.aid=++DT.an;DT.kind='hit';DT.oh=w.sp.includes('overheat')?1:0;try{return f0.apply(this,arguments)}finally{DT.kind=null;DT.oh=0;DT.lab=null;DT.own=null;DT.aid=null;DT.xn++}}}
-{const b0=blockRoll;blockRoll=function(m,hits,w,rear){const l=DT.lab,k=DT.kind,o=DT.oh;try{DT.sneed=cl(m.T.to-coverBonus(m)-(m.side==1&&G.cb==2?1:0)+w.s+(rear?1:0),2,6)}catch(e){DT.sneed=null}DT.lab=(DT.curLab||'')+' · damage';DT.kind='save';DT.oh=0;try{return b0.apply(this,arguments)}finally{DT.lab=l;DT.kind=k;DT.oh=o}}}
+{const b0=blockRoll;blockRoll=function(m,hits,w,rear){const l=DT.lab,k=DT.kind,o=DT.oh,ow=DT.own;try{DT.sneed=cl(m.T.to-coverBonus(m)-(m.side==1&&G.cb==2?1:0)+w.s+(rear?1:0),2,6)}catch(e){DT.sneed=null}DT.lab=(DT.curLab||'')+' · damage';DT.kind='save';DT.oh=0;DT.own=m.side;try{return b0.apply(this,arguments)}finally{DT.lab=l;DT.kind=k;DT.oh=o;DT.own=ow}}}
 /* the damage-assignment queue waits for the dice too */
 {const d0=dqRun;dqRun=function(){if(DT.hold)return;return d0.apply(this,arguments)}}
 {const n0=newGame;newGame=function(){DT.reset();return n0.apply(this,arguments)}}
 {const a0=askSize;askSize=function(){DT.reset();return a0.apply(this,arguments)}}
 render();
+/* the mine being placed: ghost under the cursor, ring turns green once it is set down and waits for Confirm */
+{const d0=draw;draw=function(){d0.apply(this,arguments);try{if(G.mode=='specpick'&&G.sp=='mine'&&G.sel){const q=G.mnP||(G.mnV&&{x:G.mnV[0],y:G.mnV[1]});if(q){const c=cv.getContext('2d');c.save();c.globalAlpha=G.mnP?1:.7;c.strokeStyle='#4aa3ff';c.lineWidth=2;c.beginPath();c.arc(q.x*13,q.y*13,39,0,7);c.setLineDash([3,4]);c.stroke();c.setLineDash([]);c.fillStyle='#4aa3ff';c.fillRect(q.x*13-5,q.y*13-5,10,10);if(G.mnP){c.strokeStyle='#3ddc97';c.beginPath();c.arc(q.x*13,q.y*13,48,0,7);c.stroke()}c.restore()}}}catch(e){}}}
 })();
 </script></body></html>
