@@ -199,7 +199,7 @@ body.dthold #cv,body.dthold .rb{pointer-events:none}   /* the game waits until e
 <p>Grimdark Future: Warfleets is a solo game of fleet battles against an AI opponent, played on a 72″ × 48″ table. It's an unofficial fan project and isn't affiliated with One Page Rules.</p>
 <h3>Playing a game</h3>
 <ul>
-<li><b>Setup:</b> press <b>New game</b> (top right) and choose a 300 or 450 point game, with Advanced rules on you then pick which faction you and the AI play (Core or Human Defense Force; a faction fleet may also include Core ships and squadrons, and every ship can carry Core or faction weapons and systems); then objective markers are placed first (you and the AI take turns), then both fleets deploy. Both fleets cost exactly the game size, and Heroes and Titles are assigned to ships at random.</li>
+<li><b>Setup:</b> press <b>New game</b> (top right) and choose a 300 or 450 point game, with Advanced rules on you then pick which faction you and the AI play (Core or Human Defense Force; a faction fleet may also include Core ships and squadrons (at most 30% of its points), and ships can carry Core or faction weapons and systems (at most 30% of all its upgrades)); then objective markers are placed first (you and the AI take turns), then both fleets deploy. Both fleets cost exactly the game size, and Heroes and Titles are assigned to ships at random.</li>
 <li><b>Deploying:</b> pick a unit from the list under the board (it scrolls sideways if needed), then hold and drag (or click) inside the blue zone to place it. After placing a ship, rotate it (hold and drag, or move the mouse), then confirm. Squadrons need no turning: one click or tap deploys them. The ghost is <b>orange</b> over difficult or dangerous terrain and <b>red</b> where it cannot go. A Vanguard then shows a line in front of it: drag or click along the line to choose how far it advances.</li>
 <li><b>Taking damage:</b> when one of your ships is hit, a window asks which upgrade takes the damage (it then keeps taking damage until it is disabled). If you have a Tactical Master, you can deploy it at the start of any round after the first, or press <b>Keep in reserve</b> to wait.</li>
 <li><b>Rounds:</b> a game lasts 4 rounds. Each round has four phases in order: <b>Squadrons</b>, <b>Light ships</b>, <b>Medium ships</b>, <b>Heavy ships</b>. In a phase, you and the AI alternate activating one unit of that class at a time.</li>
@@ -229,6 +229,8 @@ body.dthold #cv,body.dthold .rb{pointer-events:none}   /* the game waits until e
         <h3>Rule set</h3>
         <div class="row"><label><input type="checkbox" id="rsAdv"> Advanced rules</label></div>
         <p class="hint">Off = Core rules only: the four basic terrain types (cover, difficult, impassable, dangerous) as plain zones. On adds the Beginner’s Guide terrain: named pieces (Planet, Asteroid Field, Nebula, Particle Nebula, Mine Field, Space Station, Heavy and Light Debris, Star) with blocking sight, sight screens, Heavy Debris cruise damage and the Star danger zone. Takes effect when the next game starts.</p>
+        <div class="row"><label><input type="checkbox" id="rsVar"> Varied terrain</label></div>
+        <p class="hint">Only matters with Advanced rules on. Off (default) = every terrain piece is a plain circle. On = Asteroid Fields, Nebulae, Particle Nebulae, Mine Fields and Light and Heavy Debris take random shapes (long and thin, curved, wavy, bent or lozenge) with smooth edges. The rules work the same either way; a shaped piece counts as one piece. Takes effect when the next game starts.</p>
         <h3>Optional rules</h3>
         <div class="row"><label><input type="checkbox" id="rsSens"> Sensors</label></div>
         <p class="hint">You can only see an AI unit while one of your ships or squadrons has it within its turret range, or after it fires on you (it then stays visible for the rest of the game). Out of range it disappears again. This only limits what you see; the AI is unchanged. Sensor Readings only record what you can see.</p>
@@ -577,7 +579,7 @@ function terrBlobs(nm,r){const rnd=(a,b)=>a+Math.random()*(b-a),sc=r/3,neb=nm=='
  let acc=0,next=0;
  for(let i=0;i<D.length;i++){if(i)acc+=Math.hypot(D[i][0]-D[i-1][0],D[i][1]-D[i-1][1]);if(acc>=next||i==D.length-1){const rr=Math.max(.3,prof(tot?acc/tot:0,acc));bl.push({x:D[i][0],y:D[i][1],r:rr});next=acc+Math.max(.2,rr*.45)}}   /* circles overlap heavily, so the edge is smooth */
  const cx=bl.reduce((t,b)=>t+b.x,0)/bl.length,cy=bl.reduce((t,b)=>t+b.y,0)/bl.length;return bl.map(b=>({x:b.x-cx,y:b.y-cy,r:b.r}))}
-function newBase(e){const bl=REFORM.has(e.p[0])?terrBlobs(e.p[0],e.r):[{x:0,y:0,r:e.r}];return bl}
+function newBase(e){const bl=RS.varied&&REFORM.has(e.p[0])?terrBlobs(e.p[0],e.r):[{x:0,y:0,r:e.r}];return bl}   /* round pieces unless Varied terrain is on */
 function placeFeat(e,out,gap){let base=e.base;for(let i=0;i<300;i++){if(i&&i%75==0)base=newBase(e);const th=Math.random()*6.2832,cs=Math.cos(th),sn=Math.sin(th),x0=6+Math.random()*60,y0=6+Math.random()*36,
   bl=base.map(b=>({x:x0+b.x*cs-b.y*sn,y:y0+b.x*sn+b.y*cs,r:b.r}));
   if(!bl.every(b=>b.x-b.r>=3&&b.x+b.r<=69&&b.y-b.r>=3&&b.y+b.r<=45))continue;
@@ -585,7 +587,7 @@ function placeFeat(e,out,gap){let base=e.base;for(let i=0;i<300;i++){if(i&&i%75=
   if(!out.every(q=>Math.hypot(q.bx-bx,q.by-by)>q.bR+bR+gap||q.bl.every(a=>bl.every(b=>Math.hypot(a.x-b.x,a.y-b.y)>a.r+b.r+gap))))continue;   /* at least 6″ between pieces */
   if(!bl.every(b=>O.every(o=>Math.hypot(o.x-b.x,o.y-b.y)>b.r+(e.p[1].includes('impassable')?2:.5))))continue;
   return{p:e.p,r:e.r,bl,bx,by,bR}}return null}
-function genTerrain(){for(let a=0;a<80;a++){const L=[];PRE.forEach(p=>{for(let i=0;i<p[4];i++)L.push({p,r:p[2]+Math.random()*(p[3]-p[2])})});L.forEach(e=>{e.base=newBase(e);e.sz=Math.max(...e.base.map(b=>Math.hypot(b.x,b.y)+b.r))});L.sort((x,y)=>y.sz-x.sz);const out=[],gap=a<40?6:a<70?4:2;   /* biggest footprint first; the gap only shrinks if packing keeps failing */
+function genTerrain(){for(let a=0;a<80;a++){const L=[];PRE.forEach(p=>{for(let i=0;i<p[4];i++)L.push({p,r:p[2]+Math.random()*(p[3]-p[2])})});L.forEach(e=>{e.base=newBase(e);e.sz=Math.max(...e.base.map(b=>Math.hypot(b.x,b.y)+b.r))});L.sort((x,y)=>y.sz-x.sz);const out=[],gap=RS.varied?(a<40?6:a<70?4:2):6;   /* biggest footprint first; the gap only shrinks if packing keeps failing */
  L.forEach(e=>{const f=placeFeat(e,out,gap);if(f)out.push(f)});
  if(out.length==L.length||a==79){TR=[];let id=0;out.forEach(q=>{const gid=q.bl.length>1?'t'+(++id):undefined;q.p[1].forEach((k,j,ar)=>q.bl.forEach(b=>TR.push({k,nm:q.p[0],r:q.p[0]=='Star'&&k=='dangerous'?b.r+6:b.r,x:b.x,y:b.y,ix:(j-(ar.length-1)/2)*Math.min(1.4,b.r*.5),gid})))});terrPrep();return}}}
 /* the outline of a chain: trace the edge of the union of its circles (marching squares), then round it off */
@@ -792,13 +794,14 @@ $('isz').oninput=e=>{ISC=+e.target.value/100;try{localStorage.setItem('wf-isz',I
 $('iszR').onclick=()=>{ISC=1;try{localStorage.removeItem('wf-isz')}catch(x){}iszSync();draw()};
 iszSync();
 /* ---------- rules, sensors, view toggles ---------- */
-let RS={adv:0,sens:0,chal:0,hints:1},VW={f:0,r:1};
+let RS={adv:0,varied:0,sens:0,chal:0,hints:1},VW={f:0,r:1};
 try{Object.assign(RS,JSON.parse(localStorage.getItem('wf-rules')||'{}'))}catch(e){}
 try{Object.assign(VW,JSON.parse(localStorage.getItem('wf-view')||'{}'))}catch(e){}
 function vis(u){if(!RS.sens||u.side==0||u.shot)return true;return U.some(f=>f.side==0&&!f.dead&&!f.off&&dist(f,u)-f.r-u.r<=f.T.t[0])}
-function rsSync(){$('rsAdv').checked=!!RS.adv;$('rsSens').checked=!!RS.sens;$('rsChal').checked=!!RS.chal;$('rsHints').checked=RS.hints!==0&&RS.hints!==false}
+function rsSync(){$('rsAdv').checked=!!RS.adv;$('rsVar').checked=!!RS.varied;$('rsSens').checked=!!RS.sens;$('rsChal').checked=!!RS.chal;$('rsHints').checked=RS.hints!==0&&RS.hints!==false}
 function rsSave(){try{localStorage.setItem('wf-rules',JSON.stringify(RS))}catch(e){}}
 $('rsAdv').onchange=e=>{RS.adv=e.target.checked?1:0;rsSave()};
+$('rsVar').onchange=e=>{RS.varied=e.target.checked?1:0;rsSave()};
 $('rsSens').onchange=e=>{RS.sens=e.target.checked?1:0;rsSave();ui();draw()};
 $('rsHints').onchange=e=>{RS.hints=e.target.checked?1:0;rsSave();ui()};
 $('rsChal').onchange=e=>{RS.chal=e.target.checked?1:0;rsSave();if(!RS.chal){G.cb=0}ui()};
@@ -1392,21 +1395,25 @@ function hFaces(ws,rl){const cap={front:1,side:1,rear:1};if(rl=='arsenal'){cap.f
   for(const w of ws){let al=AF(w).filter(f=>used[f]<cap[f]);if(rl=='line'&&W[w].sp.includes('twin'))al=al.filter(f=>f=='side');if(!al.length){ok=0;break}
    const f=al.includes('front')&&Math.random()<.6?'front':rdm(al);used[f]++;fc.push(f)}
   if(ok)return fc}return null}
+const CORE_SHARE=.3;   /* a faction fleet is at least 70% faction by points */
 const AF=w=>WPOOL[w]||HFACE[w]||['front','side','rear'];
 function cFaces(ws){let c=[[]];ws.forEach(w=>{c=c.flatMap(p=>AF(w).filter(x=>!p.includes(x)).map(x=>p.concat(x)))});if(!c.length)return null;const pf=c.filter(p=>p[0]=='front'),l=pf.length?pf:c;return rdm(l)}   /* every weapon its own facing, as on any Core ship */
 function genFleetHDF(big){const T=big?450:300,SH=['praetorian','centurion','legionary','princeps','vulpes','senator','cruiser','destroyer','corvette'],SQH=['traex','myrmillo','retarius','gunship','fighter','bomber'],
  maxCopy=Math.floor(T/150),maxSh=Math.floor(T/50),maxSq=Math.floor(T/35),WK=['IW','MB','AG','DS','GB','PG','SF','VC'],CWK=Object.keys(WPOOL).concat(WK),CSYS=HSYS.concat(SYSPOOL);
  for(let tr=0;tr<30000;tr++){const n=3+Math.floor(Math.random()*(maxSh-2)),ts=[],cnt={},hero=rdm(['BM','CM','OM']),title=rdm(['DL','DS','RD']);let pts=HT[hero].c+HT[title].c;
   for(let i=0;i<n;i++){const t=rdm(SH);if((cnt[t]||0)>=maxCopy)continue;cnt[t]=(cnt[t]||0)+1;ts.push(t);pts+=TY[t].pts}
-  const rem=T-pts;if(ts.length<3||rem<0||rem%10||rem/10>maxSq)continue;
-  const ships=ts.map(t=>{const core=!TY[t].fac,sl=core?{cruiser:4,destroyer:3,corvette:2}[t]:{praetorian:5,centurion:4,legionary:3,princeps:3,vulpes:2,senator:1}[t],
-    nw=core?(t=='cruiser'?2:t=='corvette'?1:1+Math.floor(Math.random()*2)):(t=='senator'?0:t=='praetorian'||t=='centurion'?2+Math.floor(Math.random()*2):1+Math.floor(Math.random()*2)),rl=TY[t].rl||'',WP=CWK;let ws=[],fc=[];
-   for(let a=0;a<60&&nw;a++){ws=[];while(ws.length<nw){const w=rdm(WP);if(!ws.includes(w))ws.push(w)}fc=core?cFaces(ws):hFaces(ws,rl);if(fc)break}
-   if(nw&&!fc){ws=[ws[0]];fc=(core?cFaces(ws):hFaces(ws,rl))||['front']}
-   const ss=[],sb=CSYS.slice();while(ss.length<sl-ws.length)ss.push(sb.splice(Math.floor(Math.random()*sb.length),1)[0]);
-   return[t,ws.map((w,i)=>w+':'+fc[i]).concat(ss),{}]});
+  const rem=T-pts,cap=Math.floor(T*CORE_SHARE),coreShips=ts.reduce((t,x)=>t+(TY[x].fac?0:TY[x].pts),0);if(ts.length<3||rem<0||rem%10||rem/10>maxSq||coreShips>cap)continue;   /* Core units are at most 30% of the fleet's points */
+  const SL={praetorian:5,centurion:4,legionary:3,princeps:3,vulpes:2,senator:1,cruiser:4,destroyer:3,corvette:2},tot=ts.reduce((t,x)=>t+SL[x],0),capU=Math.floor(tot*CORE_SHARE);let coreUsed=0;   /* Core weapons and systems are at most 30% of all the fleet's upgrades */
+  const ships=ts.map(t=>{const core=!TY[t].fac,sl=SL[t],
+    nw=core?(t=='cruiser'?2:t=='corvette'?1:1+Math.floor(Math.random()*2)):(t=='senator'?0:t=='praetorian'||t=='centurion'?2+Math.floor(Math.random()*2):1+Math.floor(Math.random()*2)),rl=TY[t].rl||'',
+    sh=capU*sl/tot,ra=Math.min(capU-coreUsed,Math.floor(sh)+(Math.random()<sh%1?1:0)),CW=Object.keys(WPOOL);let ws=[],fc=[],lc=0;   /* ra = how many Core upgrades this ship may take */
+   for(let a=0;a<60&&nw;a++){ws=[];lc=0;while(ws.length<nw){const w=rdm(lc<ra?CWK:WK);if(ws.includes(w))continue;ws.push(w);if(CW.includes(w))lc++}fc=core?cFaces(ws):hFaces(ws,rl);if(fc)break}
+   if(nw&&!fc){ws=[ws[0]];lc=CW.includes(ws[0])?1:0;fc=(core?cFaces(ws):hFaces(ws,rl))||['front']}
+   const ss=[],sbF=HSYS.slice(),sbC=SYSPOOL.slice();while(ss.length<sl-ws.length){const useC=lc<ra&&sbC.length&&Math.random()<sbC.length/(sbC.length+sbF.length),b=useC?sbC:sbF;ss.push(b.splice(Math.floor(Math.random()*b.length),1)[0]);if(useC)lc++}
+   coreUsed+=lc;return[t,ws.map((w,i)=>w+':'+fc[i]).concat(ss),{}]});
   rdm(ships)[2].hero=hero;rdm(ships)[2].title=title;
-  return{ships,sq:Array.from({length:rem/10},()=>rdm(SQH))}}
+  let coreLeft=Math.floor((cap-coreShips)/10);const sq=Array.from({length:rem/10},()=>{let q=rdm(SQH);if(!TY[q].fac){if(coreLeft>0)coreLeft--;else q=rdm(SQH.filter(x=>TY[x].fac))}return q});
+  return{ships,sq}}
  return genFleet(big)}
 const genFleetF=(f,big)=>f=='hdf'?genFleetHDF(big):genFleet(big);
 /* new game: after the points size, pick the factions (Advanced rules only) */
