@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Grimdark Future: Warfleets</title><meta name="theme-color" content="#14161a"><meta name="wf-build" content="2026-12-02.1">   <!-- bump on every release: the update check compares this against the server copy --><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Grimdark Future: Warfleets</title><meta name="theme-color" content="#14161a"><meta name="wf-build" content="2026-12-02.2">   <!-- bump on every release: the update check compares this against the server copy --><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>
 :root{--bg:#2a2f38;--fg:#e8eaee;--pn:#1e2229;--bd:#343a44;--ac:#4aa3ff;--en:#ff6b6b;--tb:#0e1420;--gd:#e0a800;--mu:#9aa3b0;--ink:#14161a;--amber:#f2a93b;--panel:#1e2229;--line:#343a44;--bench:#2a2f38;
 --cw:63mm;--ch:88mm;--icS:50mm;--fsName:2.8mm;--fsRules:2mm;--fsWpn:2.05mm;--fsFac:1.9mm;
 --cCardBg:#2a2f38;--cCardBd:#000000;--cNameBg:#ffffff;--cNameFg:#111111;--cNameBd:#222222;--cFacBg:#000000;--cFacFg:#ffffff;
@@ -441,7 +441,7 @@ const dpos=u=>u.vx!==undefined?{x:u.vx,y:u.vy,h:u.vh}:{x:u.x,y:u.y,h:u.h};   /* 
 function draw(){const c=cv.getContext('2d'),k=cv.width/72,st=getComputedStyle(document.documentElement),ac=st.getPropertyValue('--ac'),en=st.getPropertyValue('--en'),gd=st.getPropertyValue('--gd');FX.tg=[];FX.ac=ac.trim()||FX.ac;FX.en=en.trim()||FX.en;
  c.__gl=0;c.clearRect(0,0,936,624);c.strokeStyle='rgba(120,140,180,.18)';c.lineWidth=1;for(let i=0;i<=72;i+=6){c.beginPath();c.moveTo(i*k,0);c.lineTo(i*k,624);c.stroke()}for(let i=0;i<=48;i+=6){c.beginPath();c.moveTo(0,i*k);c.lineTo(936,i*k);c.stroke()}
  c.__gl=1;c.fillStyle='rgba(255,90,90,.07)';c.fillRect(0,0,936,12*k);c.fillStyle='rgba(74,163,255,.07)';c.fillRect(0,36*k,936,12*k);
- try{terrLayer(c,k)}catch(e){}
+ try{terrCached(c,k)}catch(e){}
  O.forEach(o=>{c.fillStyle=gd;c.beginPath();c.arc(o.x*k,o.y*k,.8*k,0,7);c.fill();c.strokeStyle=gd;c.beginPath();c.arc(o.x*k,o.y*k,1.4*k,0,7);c.stroke()});
  const s=G.sel,rg=spRing();
  const SV=s&&!s.dead&&!s.off&&vis(s)?vAnim(s,G.mode=='plan'&&G.act=='hold'?s.h+G.pv:s.h,G.mode=='plan'&&G.act=='hold'):null,sp0=SV?Object.assign(Object.create(s),{x:SV.x,y:SV.y,h:SV.h}):s;   /* the selected unit as drawn this frame */
@@ -508,6 +508,12 @@ function terrIcon(nm,col){const key=nm+'|'+(col||''),ops=TART[nm];if(tIc[key])re
   else if(k=='O'){g.lineWidth=o[4];g.beginPath();g.arc(o[1],o[2],o[3],0,7);g.stroke()}});
  g.globalCompositeOperation='source-over';if(col){g.globalCompositeOperation='source-in';g.fillStyle=col;g.fillRect(-50,-50,100,100);g.globalCompositeOperation='source-over'}
  return tIc[key]=cvs}
+let TCH=null;
+function terrCached(c,k){const W=cv.width,H=cv.height;
+ if(!TCH||TCH.tr!==TR||TCH.n!==TR.length||TCH.k!==k||TCH.w!==W||TCH.h!==H){const o=(TCH&&TCH.cv)||document.createElement('canvas');o.width=W;o.height=H;const oc=o.getContext('2d');
+  if(!oc.__wrapped){const st=oc.stroke;oc.stroke=function(){if(this.shadowBlur)return st.apply(this,arguments);const sc=this.shadowColor;this.shadowColor=this.strokeStyle;this.shadowBlur=6;try{return st.apply(this,arguments)}finally{this.shadowBlur=0;this.shadowColor=sc}};oc.__wrapped=1}
+  oc.clearRect(0,0,W,H);terrLayer(oc,k);TCH={cv:o,tr:TR,n:TR.length,k,w:W,h:H}}
+ c.drawImage(TCH.cv,0,0)}   /* the terrain, glow included, is drawn once and copied every frame */
 function terrLayer(c,k){if(TR.some(t=>t.gid&&!t.loops))terrPrep();const filled={};TR.forEach(t=>{const m=TT[t.k],gk=t.gid?t.gid+'|'+t.k:null;
   if(gk){if(filled[gk])return;filled[gk]=1;c.save();c.beginPath();t.loops.forEach(L=>{L.forEach((q,i)=>i?c.lineTo(q[0]*k,q[1]*k):c.moveTo(q[0]*k,q[1]*k));c.closePath()});   /* one smooth shape per zone */
    c.globalAlpha=.3;c.fillStyle=m.c;c.fill('evenodd');c.globalAlpha=1;c.strokeStyle=m.c;c.lineWidth=2;c.lineJoin='round';c.setLineDash(t.k=='difficult'?[6,4]:t.k=='cover'?[2,3]:[]);c.stroke();c.restore();return}
@@ -587,9 +593,10 @@ function placeFeat(e,out,gap){let base=e.base;for(let i=0;i<300;i++){if(i&&i%75=
   if(!out.every(q=>Math.hypot(q.bx-bx,q.by-by)>q.bR+bR+gap||q.bl.every(a=>bl.every(b=>Math.hypot(a.x-b.x,a.y-b.y)>a.r+b.r+gap))))continue;   /* at least 6″ between pieces */
   if(!bl.every(b=>O.every(o=>Math.hypot(o.x-b.x,o.y-b.y)>b.r+(e.p[1].includes('impassable')?2:.5))))continue;
   return{p:e.p,r:e.r,bl,bx,by,bR}}return null}
+function terrCoarse(bl){if(bl.length<4)return bl;const o=[bl[0]];for(let i=1;i<bl.length-1;i++){const l=o[o.length-1],b=bl[i];if(Math.hypot(b.x-l.x,b.y-l.y)>=.8*Math.min(l.r,b.r))o.push(b)}const L=bl[bl.length-1],l=o[o.length-1];if(Math.hypot(L.x-l.x,L.y-l.y)>.3*Math.min(l.r,L.r))o.push(L);return o}   /* far fewer circles for the game rules: about half as many, edges within a few hundredths of an inch of the drawn outline */
 function genTerrain(){for(let a=0;a<80;a++){const L=[];PRE.forEach(p=>{for(let i=0;i<p[4];i++)L.push({p,r:p[2]+Math.random()*(p[3]-p[2])})});L.forEach(e=>{e.base=newBase(e);e.sz=Math.max(...e.base.map(b=>Math.hypot(b.x,b.y)+b.r))});L.sort((x,y)=>y.sz-x.sz);const out=[],gap=RS.varied?(a<40?6:a<70?4:2):6;   /* biggest footprint first; the gap only shrinks if packing keeps failing */
  L.forEach(e=>{const f=placeFeat(e,out,gap);if(f)out.push(f)});
- if(out.length==L.length||a==79){TR=[];let id=0;out.forEach(q=>{const gid=q.bl.length>1?'t'+(++id):undefined;q.p[1].forEach((k,j,ar)=>q.bl.forEach(b=>TR.push({k,nm:q.p[0],r:q.p[0]=='Star'&&k=='dangerous'?b.r+6:b.r,x:b.x,y:b.y,ix:(j-(ar.length-1)/2)*Math.min(1.4,b.r*.5),gid})))});terrPrep();return}}}
+ if(out.length==L.length||a==79){TR=[];let id=0;out.forEach(q=>{const gid=q.bl.length>1?'t'+(++id):undefined;const co=gid?terrCoarse(q.bl):q.bl;q.p[1].forEach((k,j,ar)=>co.forEach(b=>TR.push({k,nm:q.p[0],r:q.p[0]=='Star'&&k=='dangerous'?b.r+6:b.r,x:b.x,y:b.y,ix:(j-(ar.length-1)/2)*Math.min(1.4,b.r*.5),gid,dense:gid?q.bl:undefined})))});terrPrep();return}}}
 /* the outline of a chain: trace the edge of the union of its circles (marching squares), then round it off */
 function terrContour(bl,h){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;bl.forEach(b=>{x0=Math.min(x0,b.x-b.r);x1=Math.max(x1,b.x+b.r);y0=Math.min(y0,b.y-b.r);y1=Math.max(y1,b.y+b.r)});x0-=h*2;y0-=h*2;
  const nx=Math.ceil((x1-x0)/h)+3,ny=Math.ceil((y1-y0)/h)+3,F=new Float32Array(nx*ny);
@@ -607,9 +614,9 @@ function terrIcons(bl){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;bl.forEach(b=>{x0=Math.
   out.push({x:best.x,y:best.y,r,rot:Math.random()*6.2832});pts.forEach(p=>{const d=Math.hypot(p.x-best.x,p.y-best.y)-.72*r;if(d<p.a)p.a=d})}return out}
 function terrPrep(){const g={},byG={},icG={};TR.forEach(t=>{if(!t.gid)return;(g[t.gid+'|'+t.k]=g[t.gid+'|'+t.k]||[]).push(t)});
  Object.values(g).forEach(gr=>gr.forEach(t=>{t.grp=gr}));
- Object.keys(g).forEach(key=>{const gid=key.split('|')[0];if(!byG[gid]){byG[gid]=terrContour(g[key],.1);icG[gid]=terrIcons(g[key])}});
+ Object.keys(g).forEach(key=>{const gid=key.split('|')[0];if(!byG[gid]){const dn=g[key][0].dense;byG[gid]=terrContour(dn,.1);icG[gid]=terrIcons(dn)}});
  TR.forEach(t=>{if(t.gid){t.loops=byG[t.gid];t.icons=icG[t.gid]}})}
-function inFeat(z,p){return TR.some(q=>q.k==z.k&&(z.gid?q.gid==z.gid:q==z)&&Math.hypot(q.x-p.x,q.y-p.y)<=q.r)}
+function inFeat(z,p){const gr=z.grp||[z];for(let i=0;i<gr.length;i++){const q=gr[i];if(Math.hypot(q.x-p.x,q.y-p.y)<=q.r)return true}return false}
 /* ---------- heroes, titles, mines, objectives ---------- */
 const HT={TM:{n:'Tactical Master',c:15,d:'Starts in reserve; may deploy anywhere over 9\u2033 from enemies at the start of any round after the first.'},AC:{n:'Ace Carrier',c:10,d:'Up to its upgrade count of squadrons start in reserve. Once per game, on activation, they launch within 2″ and activate this phase (AI: they arrive near an objective in round 2).'},ES:{n:'Expert Sapper',c:10,d:'On activation lays a mine within 4″. Enemies moving within 3″ take 2 damage and remove it.'},AVG:{n:'Avenger',c:10,d:'On activation may be placed up to D3+1″ away.'},VAN:{n:'Vanguard',c:5,d:'When deployed, immediately moves straight up to its move speed.'},DEF:{n:'Defiant',c:5,d:'When a friendly ship within 6″ is destroyed, removes 2 damage from this ship.'}};
 const RULES={'Anti-Ship':'+1 to hit against ships, but it only hits squadrons on a 6.','Anti-Squadron':'+1 to hit against squadrons, but it only hits ships on a 6.','Deadly':'Each hit that gets past the toughness roll deals 2 damage instead of 1.','Overheat':'For each 1 rolled to hit, the firing ship takes 1 damage.','Blast':'If it hits, every model within 4″ of the target (friendly ones too) is hit as well.','Sniper':'Attacker may assign damage from this weapon to one upgrade of choice.','Twin':'Can be fired at two different targets in the same activation.','Broadside':'Side-mounted only. It fires from both side facings at once, so it can hit one target on each side.','Boarding':'Ships only. Hits place boarding markers instead of damage; at the start of its activation the target rolls for each marker: on a 4+ it is removed, otherwise the ship takes 1 damage.',
@@ -682,8 +689,8 @@ addEventListener('resize',fitCard);
 const TRT={cover:'A model mostly inside it gets +1 to its toughness rolls when shot.',difficult:'Models moving through it halve their speed.',impassable:'Models cannot move through it. Ships pushed into it take 1 damage.',dangerous:'Models that move through it, or are pushed into it, take D3 damage.',blocking:'Models cannot draw line of sight through it.',screen:'Models can see into and out of it, but not through it.',dangerC:'A ship that Cruises through it takes D3 damage. A normal Move through it is safe.'};
 function terrCard(P){const base=Math.min(...P.list.map(z=>z.r)),ic=terrIcon(P.nm,TT[P.list[0].k].c),im=ic?'<img class="ci" alt="" src="'+(ic._u||(ic._u=ic.toDataURL()))+'">':'';
  return '<article class="card ship terr" style="--cCardBd:'+TT[P.list[0].k].c+'"><div class="body"><div class="ov"><div class="namebox">'+im+'<div class="nm">'+P.nm+'</div></div><div class="fac">Terrain</div><div class="tr">'+P.list.map(z=>'<div class="trr" style="--tc:'+TT[z.k].c+'"><b>'+TT[z.k].n+'</b>'+(TRT[z.k]||TT[z.k].d)+(z.r>base+.01?' This zone reaches '+(+(z.r-base).toFixed(1))+'″ beyond the surface.':'')+'</div>').join('')+'</div></div></div></article>'}
-function terrAt(p){const g={};TR.forEach(z=>{const key=z.gid||((z.nm||z.k)+'|'+z.x+'|'+z.y),P=g[key]=g[key]||{terr:1,nm:z.nm||TT[z.k].n,x:z.x,y:z.y,list:[],all:[]};P.all.push(z);if(!P.list.some(q=>q.k==z.k))P.list.push(z)});
- let best=null,bd=1e9;Object.values(g).forEach(P=>{const d=Math.min(...P.all.map(z=>Math.hypot(z.x-p.x,z.y-p.y)-z.r));if(d<=0&&d<bd){bd=d;best=P}});return best}
+function terrAt(p){let bk=null,bd=1e9;TR.forEach(z=>{const d=Math.hypot(z.x-p.x,z.y-p.y)-z.r;if(d<=0&&d<bd){bd=d;bk=z.gid||((z.nm||z.k)+'|'+z.x+'|'+z.y)}});if(bk===null)return null;
+ const P={terr:1,nm:'',x:0,y:0,list:[],all:[]};TR.forEach(z=>{if((z.gid||((z.nm||z.k)+'|'+z.x+'|'+z.y))!==bk)return;if(!P.all.length){P.nm=z.nm||TT[z.k].n;P.x=z.x;P.y=z.y}P.all.push(z);if(!P.list.some(q=>q.k==z.k))P.list.push(z)});return P}
 function inspect(u){rt.style.display='none';INSP=u;if(u.terr){$('inf').innerHTML=terrCard(u);fitCard();return}const s=G.sel;let h='';if(s&&u!=s&&!s.dead&&!s.off)h+='<div style="color:var(--ac);font-weight:600">'+(dist(s,u)-s.r-u.r).toFixed(1)+'″ from '+s.T.n+' <span class="s">('+dist(s,u).toFixed(1)+'″ centre to centre)</span></div>';h+=terrInfo(u).replace(/^<br>/,'');
  $('inf').innerHTML=cardFor(u)+(h?'<div class="cap s">'+h+'</div>':'');fitCard()}
 function showPop(u,e){inspect(u);if(!shootable(u)){hidePop();return}G.pop=u;tip.style.display='none';radSync()}   /* the weapons are circles around the enemy now (see radSync) */
