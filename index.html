@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Grimdark Future: Warfleets</title><meta name="theme-color" content="#14161a"><meta name="wf-build" content="2026-12-02.2">   <!-- bump on every release: the update check compares this against the server copy --><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Grimdark Future: Warfleets</title><meta name="theme-color" content="#14161a"><meta name="wf-build" content="2026-12-04.5">   <!-- bump on every release: the update check compares this against the server copy --><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>
 :root{--bg:#2a2f38;--fg:#e8eaee;--pn:#1e2229;--bd:#343a44;--ac:#4aa3ff;--en:#ff6b6b;--tb:#0e1420;--gd:#e0a800;--mu:#9aa3b0;--ink:#14161a;--amber:#f2a93b;--panel:#1e2229;--line:#343a44;--bench:#2a2f38;
 --cw:63mm;--ch:88mm;--icS:50mm;--fsName:2.8mm;--fsRules:2mm;--fsWpn:2.05mm;--fsFac:1.9mm;
 --cCardBg:#2a2f38;--cCardBd:#000000;--cNameBg:#ffffff;--cNameFg:#111111;--cNameBd:#222222;--cFacBg:#000000;--cFacFg:#ffffff;
@@ -112,12 +112,12 @@ body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}#app{
 #cv{background:transparent;position:relative;z-index:1}   /* the table colour and the sonar sweep live on the canvas behind it */
 #fxb,#fxt{position:absolute;left:0;top:0;width:100%;height:100%;box-sizing:border-box;pointer-events:none;cursor:default;touch-action:none}
 #fxb{z-index:0;background:var(--tb);border:1px solid var(--bd);border-radius:6px}#fxt{z-index:2;border:0;background:none}
-#hud{position:absolute;left:0;right:0;top:6.25%;transform:translateY(-12px);display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none;z-index:3}   /* the round pill is centred 3 of the AI zone's 12 inches down; the status hint sits directly under it */
-#rnd,#ctl{max-width:94%;box-sizing:border-box;text-align:center;background:rgba(14,16,20,.66);border:1px solid rgba(255,255,255,.14);padding:3px 14px;font-size:12.5px;line-height:16px;color:var(--mu)}#rnd{border-radius:999px}#ctl{border-radius:14px;color:var(--fg)}#rnd b,#ctl b{color:var(--fg)}#rnd:empty,#ctl:empty{display:none}   /* top 6.25% of the board = 3 of the AI zone's 12 inches */
-@media(max-width:900px),(max-aspect-ratio:1/1){#foot{background:var(--bg);margin-top:auto;padding-bottom:calc(4px + env(safe-area-inset-bottom,0px))}#bar{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:0;padding:6px 10px 2px}#barMain{display:contents}
+#hud{display:flex;flex-direction:column;align-items:center;gap:4px;margin:0;min-height:66px;min-width:0;grid-column:1;grid-row:2}#board{grid-column:1;grid-row:1}#side{grid-column:2;grid-row:1/span 2}   /* below the board, centred under it: the round pill, with the status hint under that */
+#rnd,#ctl{max-width:94%;box-sizing:border-box;text-align:center;background:rgba(14,16,20,.66);border:1px solid rgba(255,255,255,.14);padding:3px 14px;font-size:12.5px;line-height:16px;color:var(--mu)}#rnd{border-radius:999px}#ctl{border-radius:14px;color:var(--fg)}#rnd b,#ctl b{color:var(--fg)}#rnd:empty,#ctl:empty{display:none}
+@media(max-width:900px),(max-aspect-ratio:1/1){#board,#hud,#side{grid-column:1}#board{grid-row:1}#hud{grid-row:2}#side{grid-row:3}#foot{background:var(--bg);margin-top:auto;padding-bottom:calc(4px + env(safe-area-inset-bottom,0px))}#bar{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:0;padding:6px 10px 2px}#barMain{display:contents}
 #bar .ab{grid-row:1;grid-column:1/span 4;width:100%;height:46px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden}#bar .ab button{flex:1 0 auto;padding:0 10px}#bar .ab:empty{display:none}
 #bar button.cf{grid-row:1;grid-column:5/span 2;width:100%;height:46px;font-size:18px}#bar .ab:empty ~ .cf{grid-column:1/span 6}
-#tray{margin:0;width:auto;padding:4px 10px 0}#rinfo{width:auto}#hud{transform:translateY(-11px)}#rnd,#ctl{font-size:11px;line-height:14px;padding:3px 10px}#rnd,#ctl{border-radius:12px}
+#tray{margin:0;width:auto;padding:4px 10px 0}#rinfo{width:auto}#hud{min-height:46px}#rnd,#ctl{font-size:11px;line-height:14px;padding:3px 10px}#rnd,#ctl{border-radius:12px}
 #bar .st{grid-row:2;grid-column:1/span 2;grid-template-columns:1fr;grid-template-rows:34px 34px}#bar .ac{grid-row:2;grid-column:3/span 4;grid-template-columns:1fr 1fr;grid-template-rows:34px 34px}
 #bar .st button,#bar .ac button{width:100%;height:34px;font-size:13px}#rinfo{margin:0;padding:0 10px calc(4px + env(safe-area-inset-bottom,0px))}}
 
@@ -170,7 +170,7 @@ body.dthold #cv,body.dthold .rb{pointer-events:none}   /* the game waits until e
 #inf::before,#log::before{color:#ffd23f;text-shadow:0 0 6px #ffd23f}
 #board{outline:1.5px solid #ffd23f;border-radius:4px;box-shadow:0 0 6px #ffd23f,0 0 16px rgba(255,210,63,.45)}
 #board::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:4px;box-shadow:inset 0 0 10px rgba(255,210,63,.18)}
-#log .lA{color:#7fbcff}#log .lE{color:#ff8a8a}
+#log .lA{color:var(--ac);color:color-mix(in srgb,var(--ac) 70%,#fff)}#log .lE{color:var(--en);color:color-mix(in srgb,var(--en) 70%,#fff)}   /* Black Box text follows the fleet colours, lightened a little to stay readable on the dark panel */
 .card.ship{box-shadow:0 0 5px var(--cCardBd),0 0 14px color-mix(in srgb,var(--cCardBd) 55%,transparent),inset 0 0 8px color-mix(in srgb,var(--cCardBd) 18%,transparent)}
 .card.ship .cic>*,.card.ship .ci{filter:drop-shadow(0 0 2px var(--cCardBd)) drop-shadow(0 0 7px var(--cCardBd))}
 #board #tray{position:absolute;left:50%;top:93.75%;transform:translate(-50%,-50%);z-index:4;width:auto;max-width:94%;height:38px;margin:0;padding:0;background:none;pointer-events:none}
@@ -185,7 +185,8 @@ body.dthold #cv,body.dthold .rb{pointer-events:none}   /* the game waits until e
   <div class="expwrap" id="ngWrap"><button id="ngBtn">New game ▾</button><div id="ngMenu" hidden><button data-pts="300">300 point game</button><button data-pts="450">450 point game</button></div></div><button id="settingsBtn">⚙ Settings</button>
 </header>
 <div id="app">
-<div id="board"><canvas id="fxb" width="936" height="624" aria-hidden="true"></canvas><canvas id="cv" width="936" height="624"></canvas><canvas id="fxt" width="936" height="624" aria-hidden="true"></canvas><div id="hud"><div id="rnd"></div><div id="ctl"></div></div><div id="rad"></div></div>
+<div id="board"><canvas id="fxb" width="936" height="624" aria-hidden="true"></canvas><canvas id="cv" width="936" height="624"></canvas><canvas id="fxt" width="936" height="624" aria-hidden="true"></canvas><div id="rad"></div></div>
+<div id="hud"><div id="rnd"></div><div id="ctl"></div></div>
 <div id="side"><div id="sideIn"><div class="pn" id="inf"><span class="s">Click any ship or terrain piece to inspect it.</span></div><div class="pn" id="log"></div></div></div>
 </div>
 <div id="foot"><div id="tray" hidden></div><div id="bar"><div id="barMain"><div class="ab" id="abBar"></div><div class="ac"><button id="aHold" disabled title="Pivot 180° on the spot; enemies hit this ship on 2+">Hold</button><button id="aMove" disabled>Move</button><button id="aCruise" disabled>Cruise</button><button id="aRam" disabled title="Ships only">Ram</button></div><button id="cfBtn" class="cf" disabled>Confirm</button></div></div></div>
@@ -223,7 +224,7 @@ body.dthold #cv,body.dthold .rb{pointer-events:none}   /* the game waits until e
       <div class="spane" data-pane="icons" hidden>
         <h3>Fleet colours</h3>
         <div class="row"><label>Your fleet <input type="color" id="c0"></label><label>AI fleet <input type="color" id="c1"></label><button class="g" onclick="fcReset()">Reset</button></div>
-        <p class="hint">Used for bases, icons and the fleet colour on the table.</p>
+        <p class="hint">Used for bases, icons, the fleet colour on the table and the Black Box text.</p>
         <h3>Icons</h3><div id="icp"></div></div>
       <div class="spane" data-pane="rules" hidden>
         <h3>Rule set</h3>
@@ -246,6 +247,9 @@ body.dthold #cv,body.dthold .rb{pointer-events:none}   /* the game waits until e
         <h3>Board effects</h3>
         <div class="row"><label><input type="checkbox" id="sonarOpt"> Sonar sweep behind the board</label></div>
         <p class="hint">A slow radar-style sweep that turns clockwise from the centre of the table. It starts switched off if your device asks for reduced motion; you can still turn it on here. (The red reticle on the selected unit always shows.)</p>
+        <h3>Sound</h3>
+        <div class="row"><label><input type="checkbox" id="sfxOpt"> Weapon and impact sound effects</label><label><input type="checkbox" id="sfxDice"> Dice rolling sounds</label><label>Volume <input type="range" id="sfxVol" min="0" max="100" step="5" style="width:160px"></label><button class="g" id="sfxTest">Test</button></div>
+        <p class="hint">Each weapon has its own sound, with extra sounds for ramming, ships being destroyed and the dice tray (a throw and a clack as each die lands). Your choice is remembered on this device. Phones and tablets only play sound after your first tap on the page.</p>
         <h3>Full screen</h3>
         <div class="row"><label><input type="checkbox" id="fsOpt"> Open in full screen (on the first click or tap)</label><button class="g" id="fsNow">Enter / exit full screen</button></div>
         <p class="hint">Press Esc to leave full screen. On tablets and phones it switches itself back on at the next tap if you swipe out of it (unless you used the exit button). iPhones don’t allow web pages to go full screen; add the app to the Home Screen instead. For the installed app to hide the system bars on its own, set <code>"display": "fullscreen"</code> in manifest.webmanifest and reinstall.</p>
@@ -733,8 +737,8 @@ function specClick(p,hit){const s=G.sel,k=G.sp;
  else if(k=='ac'){mnPlace(p)}
  else if(k=='rep'){if(hit&&hit.side==0&&!hit.T.sq&&(hit==s||dist(hit,s)-hit.r-s.r<=4)&&hit.ups.some(x=>x.d>0)){const u=hit.ups.filter(x=>x.d>0).sort((a,b)=>b.d-a.d)[0];u.d--;G.used.rep=1;log('Repair Bay fixes 1 damage on '+hit.T.n+'.');specDone()}else log('Pick a damaged friendly ship within 4″ (or this ship).')}
  else if(k=='tr'){if(hit&&hit.side==1&&!hit.T.sq&&dist(hit,s)-hit.r-s.r<=8){const d=dist(s,hit),mv=Math.min(R(6)+1,Math.max(0,d-s.r-hit.r));const pm=tractorPull(s,hit,mv);G.used.tr=1;log('Tractor Beam drags '+hit.T.n+' '+pm.toFixed(1)+'″ closer'+(pm<mv-.01?' (stopped by impassable terrain)':'')+'.');specDone()}else log('Pick an enemy ship within 8″.')}}
-function vangUI(){return '<b>Vanguard</b>: advance straight ahead. Hold and drag along the white line (or click it). Past the end of the line = full '+G.vu.T.mv+'″; click on or behind the ship to stay put. It moves when you let go.'}
-function vangDo(){const u=G.vu,d=dir(u.h),m=G.vd==null?0:vangPos(G.vd);if(m>0){u.x+=d[0]*m;u.y+=d[1]*m;log('Vanguard advances '+m.toFixed(1)+'″.')}else log('Vanguard holds position.');G.vu=null;G.vd=null;G.mode='deploy';G.dturn=1;depAdvance()}
+function vangUI(){if(G.vcb)return '<b>Unity Channel</b>: move your <b>'+G.vu.T.n+'</b> straight ahead, any distance up to '+G.vmax+'″. Hold and drag along the white line (or click it). Past the end of the line = the full '+G.vmax+'″; click on or behind the ship to cancel. It moves when you let go. <span class="s">Right-click / long-press to go back.</span>';return '<b>Vanguard</b>: advance straight ahead. Hold and drag along the white line (or click it). Past the end of the line = full '+G.vu.T.mv+'″; click on or behind the ship to stay put. It moves when you let go.'}
+function vangDo(){const u=G.vu,d=dir(u.h),m=G.vd==null?0:vangPos(G.vd);if(G.vcb){const cb=G.vcb;G.vcb=null;G.vmax=0;G.vu=null;G.vd=null;G.mode=G.vprev||'specpick';cb(u,m);return}if(m>0){u.x+=d[0]*m;u.y+=d[1]*m;log('Vanguard advances '+m.toFixed(1)+'″.')}else log('Vanguard holds position.');G.vu=null;G.vd=null;G.mode='deploy';G.dturn=1;depAdvance()}
 /* ---------- bases, icons, faction colours, deploy hover ---------- */
 const ICO={heavy4:4.2,medium3:3.5,light2:2.7,gunship:1.7,fighter:1.7,bomber:1.7,fheavy5:4.8,fheavy4:4.2,fmedium3:3.5,flight2:2.7,flight1:2.4,fgunship:1.7,ffighter:1.7,fbomber:1.7},hr=u=>u.r+1;   /* click target = base radius + 1″ (icon size never affects it) */
 let ISC=1;try{const v=+localStorage.getItem('wf-isz');if(v>=.5&&v<=2.5)ISC=v}catch(e){}
@@ -937,7 +941,9 @@ function depPlace(p){const u=G.pick;if(!u)return 0;const m=depValid(u,p);G.hv=nu
 const pvTxt=()=>{const v=$('pvv');if(v)v.textContent=G.pv;const f=$('pfv');if(f)f.textContent=pfTxt()};
 
 /* ---- Vanguard ---- */
-const vangProj=p=>{const u=G.vu,d=dir(u.h);return cl((p.x-u.x)*d[0]+(p.y-u.y)*d[1],0,u.T.mv)};
+const vmaxOf=u=>G.vcb?G.vmax:u.T.mv;   /* Vanguard: the ship's move; Unity Channel: 4″ */
+const vangProj=p=>{const u=G.vu,d=dir(u.h);return cl((p.x-u.x)*d[0]+(p.y-u.y)*d[1],0,vmaxOf(u))};
+function vangCancel(){G.vcb=null;G.vmax=0;G.vu=null;G.vd=null;G.mode=G.vprev||'specpick';G.spmsg=SPMSG.uc;ui();draw()}
 function vangPos(dd){const u=G.vu,d=dir(u.h);for(let m=dd;m>.01;m-=.5){const x=u.x+d[0]*m,y=u.y+d[1]*m;if(x>=0&&x<=72&&y>=0&&y<=48&&okSpot(u,x,y)&&!segClip([u.x,u.y],[x,y],u.r)[1])return m}return 0}
 
 /* ---- Avenger ---- */
@@ -952,6 +958,7 @@ function avgTap(p){if(G.avP){G.avH=avHd(p);avgConfirm()}else avgPlace(p)}
 
 /* ---- right-click / long-press: one step back ---- */
 function backStep(){const m=G.mode;if(G.over||m=='size'||m=='wait')return 0;
+ if(m=='vang'&&G.vcb){vangCancel();return 1}
  if(m=='deploy'){if(G.dturn)return 0;if(G.dp){G.dp=null;G.hv=null;ui();draw();return 1}return 0}
  if(m=='specpick'){if(G.sp=='tb'&&G.tbU){G.tbU=null;G.avP=null;G.spmsg=SPMSG.tb;ui();draw();return 1}if((G.sp=='mine'||G.sp=='ac')&&G.mnP){G.mnP=null;G.mnV=null;G.spmsg=mnMsg();ui();draw();return 1}G.mnP=null;G.mnV=null;if(G.sp=='avg'&&G.avP){G.avP=null;G.avV=null;G.spmsg=avMsg();ui();draw();return 1}G.avP=null;G.avV=null;G.mode='act';ui();draw();return 1}
  if(G.turn!=0)return 0;
@@ -1035,7 +1042,7 @@ const _dN=draw;draw=function(){_dN();const c=cv.getContext('2d'),k=cv.width/72,a
  const arrow=(x,y,h,L,col)=>{const d=dir(h),x1=x+d[0]*L,y1=y+d[1]*L;c.save();c.strokeStyle=col;c.fillStyle=col;c.lineWidth=2;c.setLineDash([6,4]);c.beginPath();c.moveTo(x*k,y*k);c.lineTo(x1*k,y1*k);c.stroke();c.setLineDash([]);c.translate(x1*k,y1*k);c.rotate(rd(h));c.beginPath();c.moveTo(0,-7);c.lineTo(6,5);c.lineTo(-6,5);c.closePath();c.fill();c.restore()};
  const label=(t,x,y)=>{c.save();c.font='bold 12px sans-serif';c.textAlign='center';c.textBaseline='middle';c.lineWidth=3;c.strokeStyle='rgba(0,0,0,.75)';c.strokeText(t,x*k,y*k);c.fillStyle='#fff';c.fillText(t,x*k,y*k);c.restore()};
  if(G.mode=='deploy'&&!G.dturn&&G.dp&&G.pick){const u=G.pick;arrow(G.dp.x,G.dp.y,G.fh,u.r+3.5,tState(u,G.dp.x,G.dp.y)=='warn'?OR:ac)}
- if(G.mode=='vang'&&G.vu){const u=G.vu,d=dir(u.h),L=u.T.mv,ex=u.x+d[0]*L,ey=u.y+d[1]*L,nx=-d[1],ny=d[0];c.save();
+ if(G.mode=='vang'&&G.vu){const u=G.vu,d=dir(u.h),L=vmaxOf(u),ex=u.x+d[0]*L,ey=u.y+d[1]*L,nx=-d[1],ny=d[0];c.save();
   c.strokeStyle='#fff';c.lineWidth=3;c.setLineDash([10,6]);c.beginPath();c.moveTo((u.x+d[0]*u.r)*k,(u.y+d[1]*u.r)*k);c.lineTo(ex*k,ey*k);c.stroke();c.setLineDash([]);
   c.lineWidth=4;c.beginPath();c.moveTo((ex+nx*.9)*k,(ey+ny*.9)*k);c.lineTo((ex-nx*.9)*k,(ey-ny*.9)*k);c.stroke();c.restore();
   label(L+'″',ex+d[0]*1.6,ey+d[1]*1.6);
@@ -1059,7 +1066,7 @@ const _dN=draw;draw=function(){_dN();const c=cv.getContext('2d'),k=cv.width/72,a
   else if(!(G.mode=='plan'&&G.act!='hold')&&G.mode!='ram'&&G.mode!='sqmove'){const t=G.sel||(INSP&&!INSP.terr?INSP:null);if(t&&!t.dead&&!t.off&&vis(t)){const P=dpos(t);ringsAt(c,t,P.x,P.y,P.h,.6)}}}
 };
 /* ---- bottom bar: greyed out unless it applies right now ---- */
-const sw=()=>{const r=document.documentElement.style,ap=getComputedStyle($('app'));r.setProperty('--chrome',Math.ceil(document.querySelector('header').offsetHeight+parseFloat(ap.paddingTop)+parseFloat(ap.paddingBottom)+$('foot').offsetHeight)+'px');   /* board height = what is left under the header, minus the buttons: the gap under the board equals the gap above it */
+const sw=()=>{const r=document.documentElement.style,ap=getComputedStyle($('app'));r.setProperty('--chrome',Math.ceil(document.querySelector('header').offsetHeight+parseFloat(ap.paddingTop)+parseFloat(ap.paddingBottom)+$('foot').offsetHeight+$('hud').offsetHeight+(parseFloat(ap.rowGap)||0))+'px');   /* board height = what is left under the header, minus the buttons: the gap under the board equals the gap above it */
  const c=cv.getBoundingClientRect(),w=$('side').offsetWidth||330;r.setProperty('--bw',Math.floor(Math.min(w,(c.width-41)/3))+'px');r.setProperty('--cvw',Math.round(c.width)+'px');r.setProperty('--cvl',Math.round(c.left)+'px');};addEventListener('resize',sw);
 const AB={mine:'Lay mine',avg:'Avenger move',ac:'Launch carrier',rep:'Repair Bay',tr:'Tractor Beam'};
 function abSync(){const el=$('abBar'),s=G.sel,mine=!G.over&&G.turn==0&&s&&!s.dead,l=mine&&G.abl&&['act','specpick','plan','ram','sqmove','shoot'].includes(G.mode)?G.abl:[],cur=l.length?specList(s):[],key=l.map(x=>x[0]).join();
@@ -1383,8 +1390,9 @@ function sysClick(s,k,hit){const d=hit&&hit!=s?dist(hit,s)-hit.r-s.r:0;
  else if(k=='rs'){const u=hit.ups.filter(x=>x.d>0).sort((a,b)=>b.d-a.d)[0];u.d--;log('Repair Shuttles repair 1 damage on your '+hit.T.n+'.',hit);done()}
  else if(k=='ss'){const n=Math.min(R(3),hit.bm);hit.bm-=n;log('Security Systems remove '+n+' boarding marker(s) from your '+hit.T.n+'.',hit);done()}
  else if(k=='tb'){G.tbU=hit;G.tbH0=hit.h;G.avP={x:hit.x,y:hit.y};G.avH=hit.h;G.avV=null;G.spmsg='Telemetry Banks: <b>pivot</b> the '+hit.T.n+' by up to 45°. Move the mouse (or hold and drag) to aim, then click or tap the green Confirm circle.';ui();draw()}
- else if(k=='uc'){const mx=ucMax(hit),o=[];for(let m=mx;m>.01&&o.length<4;m-=1)o.push(m);
-  dlg('Unity Channel','Move your <b>'+hit.T.n+'</b> straight ahead by how far (up to '+mx+'″)?',o.map(m=>({t:m+'″',f:()=>{ucMove(hit,m);log('Unity Channel moves your '+hit.T.n+' '+m+'″ straight ahead.',hit);done()}})).concat([{t:'Cancel',g:1,f:()=>{}}]),1)}}
+ else if(k=='uc'){G.vu=hit;G.vd=null;G.vmax=4;G.vprev=G.mode;
+   G.vcb=(u,m)=>{if(m>0){ucMove(u,m);log('Unity Channel moves your '+u.T.n+' '+m.toFixed(1)+'″ straight ahead.',u);done()}else{G.spmsg=SPMSG.uc;ui();draw()}};
+   G.mode='vang';ui();draw()}}
 /* the AI uses its systems at the start of its activation */
 function aiSys(s){if(s.T.sq||s.dead)return;const fr=live().filter(o=>o.side==s.side&&!o.T.sq&&o!=s),en=live().filter(o=>o.side!=s.side&&!o.T.sq),e=o=>dist(o,s)-o.r-s.r,
  near=o=>en.slice().sort((a,b)=>dist(o,a)-dist(o,b))[0];
@@ -1429,5 +1437,346 @@ function askFac(pts){let y='core',a='core';try{const p=JSON.parse(localStorage.g
  dlg('Choose factions','<div style="text-align:left">Your faction'+sel('fcY',y)+'<div style="height:8px"></div>AI faction'+sel('fcA',a)+'</div>',
   [{t:'Start '+pts+' point game',f:()=>{const Y=$('fcY').value,A=$('fcA').value;try{localStorage.setItem('ftl-fac',JSON.stringify({y:Y,a:A}))}catch(e){}newGame(pts,[Y,A])}},{t:'Cancel',g:1,f:()=>{}}],1)}
 {const n0=newGame;newGame=function(pts,facs){if(!facs&&RS.adv){askFac(pts);return}return n0.call(this,pts,facs)}}
+</script>
+<script>
+/* ---------- Warfleets SFX module (procedural Web Audio weapon sounds) ---------- */
+/*!
+ * Warfleets SFX – procedural weapon sounds (Web Audio API, no audio files)
+ *
+ * Usage:
+ *   <script src="warfleets-sfx.js"><\/script>
+ *   WarfleetsSFX.play('plasmaCannon');
+ *   WarfleetsSFX.play('weaponBatteries', { volume: 0.8, pan: -0.5 });
+ *   WarfleetsSFX.play('Linked Railgun');          // rules-book names & kebab-case also work
+ *
+ * Browsers block audio until a user gesture. Call WarfleetsSFX.unlock() inside any
+ * click handler (play() also does it automatically when called from a click).
+ *
+ * Options for play(): { volume 0-1, pan -1..1, delay (sec), pitch (multiplier) }
+ * Other API: setVolume(v), mute(true/false), list(), play('hit') etc. for extras.
+ */
+(function (root) {
+  'use strict';
+
+  let ctx = null, master = null, noiseBuf = null, echoBus = null;
+  let masterVol = 0.7, muted = false;
+
+  function init() {
+    if (ctx) return ctx;
+    const AC = root.AudioContext || root.webkitAudioContext;
+    if (!AC) return null;
+    ctx = new AC();
+    master = ctx.createGain();
+    master.gain.value = muted ? 0 : masterVol;
+    const comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -14; comp.ratio.value = 6;
+    master.connect(comp); comp.connect(ctx.destination);
+
+    // 2s of white noise, reused by every sound
+    noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+    const d = noiseBuf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+
+    // shared echo send (big "space" tail for heavy weapons)
+    echoBus = ctx.createGain(); echoBus.gain.value = 1;
+    const dl = ctx.createDelay(1); dl.delayTime.value = 0.23;
+    const fb = ctx.createGain(); fb.gain.value = 0.38;
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1800;
+    echoBus.connect(dl); dl.connect(lp); lp.connect(fb); fb.connect(dl); lp.connect(master);
+    return ctx;
+  }
+
+  function unlock() {
+    init();
+    if (ctx && ctx.state === 'suspended') ctx.resume();
+  }
+
+  // ---------- building blocks ----------
+  // tone: oscillator with pitch sweep + percussive envelope
+  function tone(o, T, p) {
+    const osc = ctx.createOscillator(), g = ctx.createGain();
+    const f0 = p.f0 * o.pitch, f1 = Math.max(1, p.f1 * o.pitch);
+    const t = T + (p.t || 0), dur = p.dur, att = p.att || 0.004;
+    osc.type = p.type || 'sine';
+    osc.frequency.setValueAtTime(f0, t);
+    osc.frequency.exponentialRampToValueAtTime(f1, t + dur);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(p.vol || 0.3, t + att);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    osc.connect(g);
+    let node = g;
+    if (p.lp) { const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = p.lp; g.connect(f); node = f; }
+    node.connect(o.out);
+    if (p.echo) { const s = ctx.createGain(); s.gain.value = p.echo; node.connect(s); s.connect(echoBus); }
+    osc.start(t); osc.stop(t + dur + 0.05);
+  }
+
+  // noise: filtered noise burst with filter sweep
+  function noise(o, T, p) {
+    const src = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    const t = T + (p.t || 0), dur = p.dur, att = p.att || 0.003;
+    src.buffer = noiseBuf;
+    f.type = p.ftype || 'lowpass'; f.Q.value = p.q || 0.7;
+    f.frequency.setValueAtTime(p.f0 * o.pitch, t);
+    f.frequency.exponentialRampToValueAtTime(Math.max(20, p.f1 * o.pitch), t + dur);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(p.vol || 0.3, t + att);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    src.connect(f); f.connect(g); g.connect(o.out);
+    if (p.echo) { const s = ctx.createGain(); s.gain.value = p.echo; g.connect(s); s.connect(echoBus); }
+    src.start(t, Math.random() * 1.5, dur + 0.05);
+  }
+
+  // ---------- weapon sounds ----------
+  const S = {};
+
+  // Turret (every ship): light "pew"
+  S.turret = (o, T) => {
+    tone(o, T, { type: 'triangle', f0: 1100, f1: 380, dur: 0.14, vol: 0.25 });
+    noise(o, T, { ftype: 'highpass', f0: 4000, f1: 2500, dur: 0.04, vol: 0.12 });
+  };
+
+  // Energy Cannon (Att 3, Anti-Ship): three bright, buzzing laser zaps
+  S.energyCannon = (o, T) => {
+    for (let i = 0; i < 3; i++) {
+      const t = i * 0.11;
+      tone(o, T, { t, type: 'sawtooth', f0: 2200, f1: 280, dur: 0.22, vol: 0.2, lp: 4500, echo: 0.15 });
+      tone(o, T, { t, type: 'square', f0: 1100, f1: 140, dur: 0.22, vol: 0.08 });
+      noise(o, T, { t, ftype: 'bandpass', f0: 6000, f1: 1500, q: 2, dur: 0.06, vol: 0.1 });
+    }
+  };
+
+  // Giga Cannon (Att 1, Str 4, Deadly): enormous low boom with long tail
+  S.gigaCannon = (o, T) => {
+    tone(o, T, { type: 'sine', f0: 110, f1: 24, dur: 1.5, vol: 0.9, att: 0.006, echo: 0.3 });
+    tone(o, T, { type: 'sawtooth', f0: 180, f1: 35, dur: 0.7, vol: 0.3, lp: 600 });
+    noise(o, T, { f0: 5000, f1: 60, dur: 1.3, vol: 0.7, echo: 0.4 });
+    noise(o, T, { ftype: 'highpass', f0: 3000, f1: 1500, dur: 0.08, vol: 0.35 }); // initial crack
+    tone(o, T, { t: 0.02, type: 'sine', f0: 60, f1: 30, dur: 1.8, vol: 0.4 });
+  };
+
+  // Linked Railgun (Att 3, Overheating): rising charge whine, then twin crack shots
+  S.linkedRailgun = (o, T) => {
+    tone(o, T, { type: 'sawtooth', f0: 300, f1: 3200, dur: 0.28, vol: 0.12, att: 0.2, lp: 5000 });
+    [0.3, 0.38, 0.46].forEach((t, i) => {
+      noise(o, T, { t, ftype: 'highpass', f0: 6000, f1: 1200, dur: 0.12, vol: 0.5 });
+      tone(o, T, { t, type: 'sine', f0: 2600 - i * 200, f1: 120, dur: 0.28, vol: 0.4, echo: 0.25 });
+      tone(o, T, { t, type: 'sine', f0: 90, f1: 40, dur: 0.2, vol: 0.4 });
+    });
+  };
+
+  // Missile Cluster (Att 1, Blast): launch whoosh; add {explode:true} for the blast
+  S.missileCluster = (o, T) => {
+    [0, 0.09, 0.2].forEach((t) => {
+      noise(o, T, { t, ftype: 'bandpass', f0: 400, f1: 3500, q: 1.2, dur: 0.7, vol: 0.35, att: 0.04 });
+      tone(o, T, { t, type: 'sawtooth', f0: 120, f1: 500, dur: 0.6, vol: 0.08, lp: 900 });
+      tone(o, T, { t, type: 'sine', f0: 200, f1: 60, dur: 0.12, vol: 0.4 }); // launch thump
+    });
+    if (o.explode !== false) S.explosion(o, T + 0.95);
+  };
+
+  // Plasma Cannon (Att 2, Overheating): fat, wobbling plasma bolts
+  S.plasmaCannon = (o, T) => {
+    [0, 0.16].forEach((t) => {
+      const osc = ctx.createOscillator(), mod = ctx.createOscillator();
+      const mg = ctx.createGain(), g = ctx.createGain(), lp = ctx.createBiquadFilter();
+      const s = T + t, dur = 0.55;
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(520 * o.pitch, s);
+      osc.frequency.exponentialRampToValueAtTime(70 * o.pitch, s + dur);
+      mod.frequency.value = 38; mg.gain.value = 160 * o.pitch;
+      mod.connect(mg); mg.connect(osc.frequency);
+      lp.type = 'lowpass'; lp.frequency.setValueAtTime(3000, s);
+      lp.frequency.exponentialRampToValueAtTime(250, s + dur);
+      g.gain.setValueAtTime(0.0001, s);
+      g.gain.linearRampToValueAtTime(0.38, s + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, s + dur);
+      osc.connect(lp); lp.connect(g); g.connect(o.out);
+      const e = ctx.createGain(); e.gain.value = 0.25; g.connect(e); e.connect(echoBus);
+      osc.start(s); mod.start(s); osc.stop(s + dur + 0.05); mod.stop(s + dur + 0.05);
+      noise(o, T, { t, ftype: 'bandpass', f0: 2500, f1: 400, q: 3, dur: 0.4, vol: 0.18 }); // sizzle
+    });
+  };
+
+  // Pod Launcher (Att 2, Boarding Pod): pneumatic thunk + hiss
+  S.podLauncher = (o, T) => {
+    [0, 0.18].forEach((t) => {
+      tone(o, T, { t, type: 'sine', f0: 170, f1: 45, dur: 0.22, vol: 0.6 });
+      noise(o, T, { t, ftype: 'highpass', f0: 5000, f1: 1500, dur: 0.35, vol: 0.28, att: 0.02 });
+      tone(o, T, { t: t + 0.02, type: 'square', f0: 900, f1: 600, dur: 0.05, vol: 0.06 }); // latch click
+    });
+  };
+
+  // Boarding pod docking with a hull (for when markers are applied)
+  S.boardingImpact = (o, T) => {
+    tone(o, T, { type: 'sine', f0: 100, f1: 40, dur: 0.3, vol: 0.7 });
+    [820, 1230, 1790].forEach((f, i) => tone(o, T, { t: 0.01, type: 'sine', f0: f, f1: f * 0.98, dur: 0.6 - i * 0.1, vol: 0.12 }));
+    noise(o, T, { t: 0.15, ftype: 'bandpass', f0: 3000, f1: 2000, q: 4, dur: 0.25, vol: 0.12 }); // cutting torch
+  };
+
+  // Precision Cannon (Att 1, Sniper): a single sharp crack with long echo
+  S.precisionCannon = (o, T) => {
+    noise(o, T, { ftype: 'highpass', f0: 7000, f1: 900, dur: 0.1, vol: 0.55, echo: 0.5 });
+    tone(o, T, { type: 'sine', f0: 3200, f1: 180, dur: 0.22, vol: 0.4, echo: 0.6 });
+    tone(o, T, { type: 'triangle', f0: 140, f1: 50, dur: 0.18, vol: 0.5 });
+  };
+
+  // Rapid Cannon (Att 3, Twin-Fire): chattering burst. Pass {twin:true} for two bursts
+  S.rapidCannon = (o, T) => {
+    const bursts = o.twin ? [0, 0.55] : [0];
+    bursts.forEach((b, bi) => {
+      for (let i = 0; i < 6; i++) {
+        const t = b + i * 0.055;
+        const j = 1 + (Math.random() - 0.5) * 0.15 + bi * 0.12;
+        tone(o, T, { t, type: 'square', f0: 700 * j, f1: 180 * j, dur: 0.07, vol: 0.16, lp: 3000 });
+        noise(o, T, { t, ftype: 'highpass', f0: 3500, f1: 2000, dur: 0.035, vol: 0.18 });
+      }
+    });
+  };
+
+  // Weapon Batteries (Att 2, Broadside): staggered volley, panned port/starboard
+  S.weaponBatteries = (o, T) => {
+    for (let i = 0; i < 6; i++) {
+      const t = i * 0.065 + Math.random() * 0.04;
+      const side = i % 2 ? 1 : -1;
+      const p = ctx.createStereoPanner(); p.pan.value = side * 0.8;
+      const oo = { out: p, pitch: o.pitch * (0.9 + Math.random() * 0.25) };
+      p.connect(o.out);
+      tone(oo, T, { t, type: 'sine', f0: 150, f1: 38, dur: 0.45, vol: 0.5, echo: 0.2 });
+      noise(oo, T, { t, f0: 2500, f1: 120, dur: 0.35, vol: 0.4 });
+      noise(oo, T, { t, ftype: 'highpass', f0: 4000, f1: 1500, dur: 0.05, vol: 0.2 });
+    }
+  };
+
+  // ---------- extras (impact / game events) ----------
+  S.hit = (o, T) => {
+    noise(o, T, { ftype: 'bandpass', f0: 2500, f1: 500, q: 1.5, dur: 0.14, vol: 0.4 });
+    tone(o, T, { type: 'sine', f0: 180, f1: 70, dur: 0.15, vol: 0.4 });
+  };
+  S.block = (o, T) => { // shot deflected: metallic ping
+    tone(o, T, { type: 'sine', f0: 1900, f1: 1850, dur: 0.35, vol: 0.2 });
+    tone(o, T, { type: 'sine', f0: 3100, f1: 3050, dur: 0.2, vol: 0.1 });
+    noise(o, T, { ftype: 'highpass', f0: 6000, f1: 4000, dur: 0.03, vol: 0.2 });
+  };
+  S.explosion = (o, T) => {
+    noise(o, T, { f0: 3500, f1: 70, dur: 1.0, vol: 0.7, echo: 0.3 });
+    tone(o, T, { type: 'sine', f0: 100, f1: 28, dur: 1.0, vol: 0.7 });
+  };
+  S.shipDestroyed = (o, T) => {
+    S.explosion(o, T);
+    S.explosion({ out: o.out, pitch: o.pitch * 0.7 }, T + 0.25);
+    noise(o, T, { t: 0.5, f0: 1800, f1: 40, dur: 1.8, vol: 0.5, echo: 0.5 });
+  };
+  S.overheat = (o, T) => { // Overheating weapons on a natural 1
+    noise(o, T, { ftype: 'highpass', f0: 3000, f1: 6000, dur: 0.7, vol: 0.3, att: 0.1 });
+    tone(o, T, { type: 'square', f0: 900, f1: 900, dur: 0.1, vol: 0.1 });
+    tone(o, T, { t: 0.15, type: 'square', f0: 900, f1: 900, dur: 0.1, vol: 0.1 });
+  };
+  S.ram = (o, T) => {
+    tone(o, T, { type: 'sine', f0: 90, f1: 25, dur: 0.8, vol: 0.9 });
+    noise(o, T, { f0: 1800, f1: 80, dur: 0.6, vol: 0.6 });
+    [210, 330, 470].forEach((f) => tone(o, T, { type: 'sawtooth', f0: f, f1: f * 0.6, dur: 0.5, vol: 0.07, lp: 1500 }));
+  };
+
+  // ---------- dice ----------
+  // diceRoll: hand throw + a tumble of clicks that spread out and fade as the dice settle
+  S.diceRoll = (o, T) => {
+    const dur = o.dur || 1.2, N = 16;
+    noise(o, T, { ftype: 'bandpass', f0: 900, f1: 500, q: 1.2, dur: 0.18, vol: 0.25, att: 0.02 });   // the shake
+    tone(o, T, { type: 'sine', f0: 140, f1: 60, dur: 0.1, vol: 0.25 });
+    for (let i = 0; i < N; i++) {
+      const u = i / (N - 1), t = 0.06 + dur * (1 - Math.pow(1 - u, 2)) * 0.95 + Math.random() * 0.02;
+      const v = 0.34 * (1 - u * 0.65), f = 1700 + Math.random() * 1900;
+      noise(o, T, { t, ftype: 'bandpass', f0: f, f1: f * 0.7, q: 2.5, dur: 0.03, vol: v });
+      tone(o, T, { t, type: 'triangle', f0: 500 + Math.random() * 500, f1: 200, dur: 0.05, vol: v * 0.45 });
+    }
+  };
+  // diceLand: one hard clack as a die settles
+  S.diceLand = (o, T) => {
+    const f = 2400 + Math.random() * 1600;
+    noise(o, T, { ftype: 'bandpass', f0: f, f1: f * 0.6, q: 2, dur: 0.045, vol: 0.38 });
+    tone(o, T, { type: 'triangle', f0: 650 + Math.random() * 300, f1: 260, dur: 0.07, vol: 0.2 });
+    tone(o, T, { type: 'sine', f0: 190, f1: 90, dur: 0.07, vol: 0.2 });
+  };
+
+  // ---------- name handling ----------
+  const norm = (s) => String(s).toLowerCase().replace(/[^a-z]/g, '');
+  const keyMap = {};
+  Object.keys(S).forEach((k) => { keyMap[norm(k)] = k; });
+  Object.assign(keyMap, { podlauncherimpact: 'boardingImpact', missile: 'missileCluster',
+    railgun: 'linkedRailgun', energy: 'energyCannon', giga: 'gigaCannon', plasma: 'plasmaCannon',
+    precision: 'precisionCannon', rapid: 'rapidCannon', batteries: 'weaponBatteries', broadside: 'weaponBatteries',
+    sniper: 'precisionCannon', blast: 'missileCluster', twinfire: 'rapidCannon' });
+
+  function play(name, opts) {
+    opts = opts || {};
+    if (!init()) return;
+    if (ctx.state === 'suspended') ctx.resume();
+    const key = keyMap[norm(name)];
+    if (!key) { console.warn('WarfleetsSFX: unknown sound "' + name + '"'); return; }
+    const pan = ctx.createStereoPanner(), vol = ctx.createGain();
+    pan.pan.value = opts.pan || 0;
+    vol.gain.value = opts.volume == null ? 1 : opts.volume;
+    pan.connect(vol); vol.connect(master);
+    const o = Object.assign({}, opts, { out: pan, pitch: opts.pitch || 1 });
+    S[key](o, ctx.currentTime + 0.01 + (opts.delay || 0));
+  }
+
+  root.WarfleetsSFX = {
+    play, unlock,
+    setVolume(v) { masterVol = Math.max(0, Math.min(1, v)); if (master) master.gain.value = muted ? 0 : masterVol; },
+    mute(m) { muted = m !== false; if (master) master.gain.value = muted ? 0 : masterVol; },
+    list() { return Object.keys(S); }
+  };
+})(typeof window !== 'undefined' ? window : this);
+
+</script>
+<script>
+/* ---------- sound effects: weapon sounds are synthesized by the module above, so there are no audio files ---------- */
+(function(){
+const K_ON='wf-sfx',K_VOL='wf-sfxvol',lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let on=lsGet(K_ON,'1')!=='0',vol=+lsGet(K_VOL,'70')/100;
+WarfleetsSFX.setVolume(vol);WarfleetsSFX.mute(!on);
+['pointerdown','touchend','keydown','click'].forEach(t=>document.addEventListener(t,()=>WarfleetsSFX.unlock(),{capture:true,passive:true}));
+/* every weapon name in the game -> [sound, pitch] */
+const MAP={'Turret':['turret',1],'Energy Cannon':['energyCannon',1],'Giga Cannon':['gigaCannon',1],'Linked Railgun':['linkedRailgun',1],
+ 'Missile Cluster':['missileCluster',1],'Plasma Cannon':['plasmaCannon',1],'Precision Cannon':['precisionCannon',1],'Rapid Cannon':['rapidCannon',1],
+ 'Weapon Batteries':['weaponBatteries',1],'Pod Launcher':['podLauncher',1],
+ 'Arc Generator':['energyCannon',1.25],'Deck Shaker':['weaponBatteries',.8],'Glitter Bomb':['missileCluster',1.3],'Iron Wing':['gigaCannon',1.45],
+ 'Missile Banks':['missileCluster',.9],'Profile Gun':['precisionCannon',.9],'Sunfinger':['linkedRailgun',.8],'Vector Cannon':['gigaCannon',1.6]};
+const panOf=u=>Math.max(-.7,Math.min(.7,(((u&&u.x)||36)/72-.5)*1.4));   /* the table is 72″ wide */
+function sfx(name,o){if(!on)return;try{WarfleetsSFX.play(name,o)}catch(e){}}
+function weaponSound(s,w){
+ const m=MAP[w.n]||[w.sp&&w.sp.includes('broadside')?'weaponBatteries':'turret',1];
+ const o={pan:panOf(s),pitch:m[1],volume:1};
+ if(w.n=='Turret')o.volume=s.T&&s.T.sq?.45:.6;
+ if(w.sp&&w.sp.includes('twin'))o.twin=true;
+ sfx(m[0],o)}
+const hpOf=u=>u.ups?u.ups.reduce((a,x)=>a+x.d,0):0;
+/* fire(): play the weapon's sound only if the shot really happened (the game records the target in w.tg) */
+{const f0=fire;fire=function(s,w,t){const n0=w.tg?w.tg.length:0,b0=t.bm||0,h0=hpOf(s);
+ const r=f0.apply(this,arguments);
+ try{if(w.tg&&w.tg.length>n0){weaponSound(s,w);
+  if((t.bm||0)>b0)setTimeout(()=>sfx('boardingImpact',{pan:panOf(t),volume:.8}),450);   /* boarding pods docked */
+  if(hpOf(s)>h0)setTimeout(()=>sfx('overheat',{pan:panOf(s),volume:.7}),350)}}catch(e){}   /* overheating hurt the firer */
+ return r}}
+{const r0=ram;ram=function(s,t){try{sfx('ram',{pan:panOf(t)})}catch(e){}return r0.apply(this,arguments)}}
+{const k0=kill;kill=function(m,why){const was=m&&m.dead;const r=k0.apply(this,arguments);
+ try{if(m&&!was&&m.dead){if(m.T&&m.T.sq)sfx('explosion',{pan:panOf(m),volume:.35,pitch:1.5});else sfx('shipDestroyed',{pan:panOf(m)})}}catch(e){}
+ return r}}
+/* dice tray: the tray adds .toss when a batch is thrown and .landed as each die settles, so the sounds follow those class changes */
+let dice=lsGet('wf-sfxdice','1')!=='0',lastToss=0;
+{const dtb=document.getElementById('dtb');if(dtb)new MutationObserver(ms=>{if(!on||!dice)return;const now=performance.now();
+ ms.forEach(m=>{const el=m.target,old=m.oldValue||'',cl=el.classList;if(!cl)return;
+  if(cl.contains('toss')&&!/\btoss\b/.test(old)&&now-lastToss>400){lastToss=now;sfx('diceRoll',{volume:.8,dur:1.15})}
+  if(cl.contains('toss'))el.__lsnd=0;
+  if(cl.contains('landed')&&!el.__lsnd){el.__lsnd=1;sfx('diceLand',{volume:.7,pan:Math.random()*.6-.3})}})}).observe(dtb,{subtree:true,attributes:true,attributeFilter:['class'],attributeOldValue:true})}
+const dcb=document.getElementById('sfxDice');if(dcb){dcb.checked=dice;dcb.onchange=e=>{dice=e.target.checked;lsSet('wf-sfxdice',dice?'1':'0');if(dice&&on)sfx('diceRoll',{volume:.8})}}
+/* settings panel */
+const cb=document.getElementById('sfxOpt'),sl=document.getElementById('sfxVol'),tb=document.getElementById('sfxTest');
+if(cb){cb.checked=on;cb.onchange=e=>{on=e.target.checked;lsSet(K_ON,on?'1':'0');WarfleetsSFX.mute(!on);if(on)WarfleetsSFX.play('plasmaCannon')}}
+if(sl){sl.value=Math.round(vol*100);sl.oninput=e=>{vol=+e.target.value/100;lsSet(K_VOL,String(Math.round(vol*100)));WarfleetsSFX.setVolume(vol)};sl.onchange=()=>sfx('turret')}
+if(tb)tb.onclick=()=>{WarfleetsSFX.unlock();const seq=['energyCannon','linkedRailgun','plasmaCannon','precisionCannon','rapidCannon','weaponBatteries','missileCluster','gigaCannon'];seq.forEach((n,i)=>setTimeout(()=>sfx(n,{twin:n=='rapidCannon'}),i*900))}
+})();
 </script>
 </body></html>
