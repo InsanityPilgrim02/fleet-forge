@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Grimdark Future: Warfleets</title><meta name="theme-color" content="#14161a"><meta name="wf-build" content="2026-12-04.6">   <!-- bump on every release: the update check compares this against the server copy --><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Grimdark Future: Warfleets</title><meta name="theme-color" content="#14161a"><meta name="wf-build" content="2026-12-04.9">   <!-- bump on every release: the update check compares this against the server copy --><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>
 :root{--bg:#2a2f38;--fg:#e8eaee;--pn:#1e2229;--bd:#343a44;--ac:#4aa3ff;--en:#ff6b6b;--tb:#0e1420;--gd:#e0a800;--mu:#9aa3b0;--ink:#14161a;--amber:#f2a93b;--panel:#1e2229;--line:#343a44;--bench:#2a2f38;
 --cw:63mm;--ch:88mm;--icS:50mm;--fsName:2.8mm;--fsRules:2mm;--fsWpn:2.05mm;--fsFac:1.9mm;
 --cCardBg:#2a2f38;--cCardBd:#000000;--cNameBg:#ffffff;--cNameFg:#111111;--cNameBd:#222222;--cFacBg:#000000;--cFacFg:#ffffff;
@@ -112,7 +112,7 @@ body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}#app{
 #cv{background:transparent;position:relative;z-index:1}   /* the table colour and the sonar sweep live on the canvas behind it */
 #fxb,#fxt{position:absolute;left:0;top:0;width:100%;height:100%;box-sizing:border-box;pointer-events:none;cursor:default;touch-action:none}
 #fxb{z-index:0;background:var(--tb);border:1px solid var(--bd);border-radius:6px}#fxt{z-index:2;border:0;background:none}
-#app{column-gap:10px;row-gap:0;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}#hud{display:flex;flex-direction:row;flex-wrap:nowrap;justify-content:center;align-items:flex-start;gap:6px;margin:0;height:0;min-width:0;overflow:visible;pointer-events:none;grid-column:1;grid-row:2}#hud>*{position:relative;top:2px}#rnd{flex:none;white-space:nowrap}#ctl{max-width:72%}#board{grid-column:1;grid-row:1}#side{grid-column:2;grid-row:1/span 2}   /* one line in the strip under the board, centred on it; it has no height, so the board and the side panels are laid out exactly as before */
+#app{column-gap:10px;row-gap:0;padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}#hud{display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;align-items:center;gap:3px;margin:0;height:0;min-width:0;overflow:visible;pointer-events:none;grid-column:1;grid-row:2}#hud>*{position:relative;top:10px}#rnd{flex:none;white-space:nowrap}#ctl{max-width:94%}#board{grid-column:1;grid-row:1}#side{grid-column:2;grid-row:1/span 2}   /* two lines in the strip under the board, centred on it, with a gap above; it has no height, so the board and the side panels are laid out exactly as before */
 #rnd,#ctl{max-width:94%;box-sizing:border-box;text-align:center;background:rgba(14,16,20,.66);border:1px solid rgba(255,255,255,.14);padding:2px 12px;font-size:12px;line-height:15px;color:var(--mu)}#rnd{border-radius:999px}#ctl{border-radius:14px;color:var(--fg)}#rnd b,#ctl b{color:var(--fg)}#rnd:empty,#ctl:empty{display:none}
 @media(max-width:900px),(max-aspect-ratio:1/1){#board,#hud,#side{grid-column:1}#board{grid-row:1}#hud{grid-row:2}#side{grid-row:3}#app{row-gap:10px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}#hud{flex-direction:column;align-items:center;gap:4px;height:auto;min-height:46px;overflow:visible}#hud>*{top:0}#rnd,#ctl{white-space:normal;max-width:94%}#foot{background:var(--bg);margin-top:auto;padding-bottom:calc(4px + env(safe-area-inset-bottom,0px))}#bar{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:0;padding:6px 10px 2px}#barMain{display:contents}
 #bar .ab{grid-row:1;grid-column:1/span 4;width:100%;height:46px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden}#bar .ab button{flex:1 0 auto;padding:0 10px}#bar .ab:empty{display:none}
@@ -238,7 +238,7 @@ body.dthold #cv,body.dthold .rb{pointer-events:none}   /* the game waits until e
         <div class="row"><label><input type="checkbox" id="rsChal"> Challenge Mode</label></div>
         <p class="hint">At the beginning of each round, if the AI is holding as many objectives as you, all its models get +1 to hit rolls until the end of the round; if it is holding fewer, its models also get +1 to toughness rolls. (Round 1 starts level, so the AI gets +1 to hit.) Turning it on or off mid-game takes effect from the next round.</p>
         <div class="row"><label><input type="checkbox" id="rsHints"> Show hints</label></div>
-        <p class="hint">A short tip under the round info on the board that says what to do next (and how to confirm or go back). Turn it off once you know the controls.</p>
+        <p class="hint">A short tip under the round info, below the board, that says what to do next (and how to confirm). Turn it off once you know the controls.</p>
       </div>
       <div class="spane" data-pane="display" hidden>
         <h3>Unit image size</h3>
@@ -323,7 +323,8 @@ function sniperAsk(s,w,m,f){G.snp=1;const lv=m.ups.filter(x=>x.d<x.m);
  dlg('Sniper: choose a target','<b>'+w.n+'</b> got '+f+' damage through on the '+m.T.n+'. Pick the upgrade that takes it.',lv.map(x=>({t:x.n+(x.face?' ('+x.face+')':'')+' \u00b7 '+x.d+'/'+x.m,f:()=>{G.snp=0;dmg(m,f,x);log('Sniper: your '+w.n+' damage goes to the '+m.T.n+'\u2019s '+x.n+'.',s,m);shotDone(s)}})),0)}
 function shotDone(s){if(dqGate(()=>shotDone(s)))return;if(s.dead||!canFire(s)){if(!s.dead)log(s.T.n+' has nothing left to shoot at, so its activation ends.',s);hidePop();finish(s);return}ui();draw()}
 const segD=(p,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l=dx*dx+dy*dy||1,t=cl(((p.x-a[0])*dx+(p.y-a[1])*dy)/l,0,1);return Math.hypot(p.x-a[0]-t*dx,p.y-a[1]-t*dy)};
-function pickup(s,a,b){if(s.T.sq)return;for(let i=O.length-1;i>=0;i--)if(segD(O[i],a,b)<=s.r+.5){O.splice(i,1);s.carry++;log((s.side?'AI ':'Your ')+s.T.n+' grabbed an objective.',s)}}
+const MKR=.8;   /* the marker dot is drawn 0.8″ in radius: if the base touches the dot, the ship picks it up */
+function pickup(s,a,b){if(s.T.sq)return;for(let i=O.length-1;i>=0;i--)if(segD(O[i],a,b)<=s.r+MKR){O.splice(i,1);s.carry++;log((s.side?'AI ':'Your ')+s.T.n+' grabbed an objective.',s)}}
 function mvD(s,a){const pe=has(s,'Pulse Engine');return a=='move'?s.T.mv+(pe?2:0):s.T.cr+(pe?3:0)}
 function plan(s,act,pv,f){f=f==null?.5:f;const d=mvD(s,act),a=[s.x,s.y],v=dir(s.h),b=[a[0]+v[0]*d*f,a[1]+v[1]*d*f],h=s.h+pv,w=dir(h);return{pts:[a,b,[b[0]+w[0]*d*(1-f),b[1]+w[1]*d*(1-f)]],h}}   /* f: how much of the move is made before the single pivot (the rules allow any point after half, so .5 to 1) */
 function exec(s,p){const[a,b,c]=p.pts;c[0]=cl(c[0],0,72);c[1]=cl(c[1],0,48);pickup(s,a,b);pickup(s,b,c);s.x=c[0];s.y=c[1];s.h=p.h;s.held=0;
@@ -345,7 +346,7 @@ function next(){if(G.over)return;if(dqGate(next))return;
  while(!M(0).length&&!M(1).length){if(++G.phase>3){endRound();return}}
  let sd=G.turn;if(!M(sd).length)sd=1-sd;G.turn=sd;G.sel=null;
  if(sd){G.mode='wait';ui();draw();setTimeout(ai,600)}else{G.mode='select';ui();draw()}}
-function finish(s){if(dqGate(()=>finish(s)))return;hidePop();s.act=1;G.sel=null;G.turn=1-s.side;const a=live().filter(u=>u.side==0&&!u.T.sq).length,b=live().filter(u=>u.side==1&&!u.T.sq).length;
+function finish(s){if(dqGate(()=>finish(s))){if(!G.over&&G.mode!='resolve'){G.mode='resolve';ui();draw()}return}hidePop();s.act=1;G.sel=null;G.turn=1-s.side;const a=live().filter(u=>u.side==0&&!u.T.sq).length,b=live().filter(u=>u.side==1&&!u.T.sq).length;
  if(!live().some(u=>u.side==0)||!live().some(u=>u.side==1)){endGame();return}next()}
 function endRound(){log('<b>End of round '+G.round+'.</b>');U.filter(u=>u.back&&!u.dead).forEach(u=>{u.back=0;u.off=0;const ex=Math.min(u.x,72-u.x)<Math.min(u.y,48-u.y);for(let i=0;i<60;i++){const j=(Math.random()-.5)*(i?8:0),x=cl(u.x+(ex?0:j),u.r,72-u.r),y=cl(u.y+(ex?j:0),u.r,48-u.r);if(okSpot(u,x,y)){u.x=x;u.y=y;break}}log(u.T.n+' returns to the table.',u)});
  [0,1].forEach(sd=>{const ships=U.filter(u=>u.side==sd&&!u.T.sq),st=ships.length,al=ships.filter(u=>!u.dead);if(al.length<=st/2){log((sd?'AI':'Your')+' fleet is at half strength: morale tests.');al.forEach(s=>{const d=RO(6,s.side,'Morale test · '+s.T.n),v=s.ups.filter(u=>u.d<u.m).length;if(d+v<6)kill(s,'surrenders (rolled '+d+'+'+v+')');else log(s.T.n+' holds firm ('+d+'+'+v+').',s)});
@@ -379,11 +380,11 @@ function choose(a){const s=G.sel;G.act=a;G.pv=0;G.pf=.5;G.sqp=null;G.sqL=0;
 function confirmPlan(){const s=G.sel,a=G.act;if(a=='hold'){s.h+=G.pv;s.held=1;toShoot();return}exec(s,plan(s,a,G.pv,G.pf));if(s.dead||s.off){finish(s);return}a=='move'?toShoot():finish(s)}
 function ui(){const c=$('ctl'),s=G.sel;let h='';
  if(G.mode=='size')h=sizeBtns();else if(G.over)h='<b>'+G.msg+'</b> Use <b>New game</b> (top right) to play again.';
- else if(G.mode=='vang')h=vangUI();else if(G.mode=='specpick')h=G.spmsg+'<br><span class="s">Right-click / long-press to go back.</span>';else if(G.mode=='objs')h='<b>Place objectives</b>: click inside the gold strip (over 9″ from table edges, deployment zones and other markers). '+O.length+' of '+G.nobj+' placed.';else if(G.mode=='deploy')h=G.dres?tmUI():depUI()+depPend();else if(G.mode=='wait')h='AI thinking…';
+ else if(G.mode=='vang')h=vangUI();else if(G.mode=='specpick')h=G.spmsg+'';else if(G.mode=='objs')h='<b>Place objectives</b>: click inside the gold strip (over 9″ from table edges, deployment zones and other markers). '+O.length+' of '+G.nobj+' placed.';else if(G.mode=='deploy')h=G.dres?tmUI():depUI()+depPend();else if(G.mode=='wait')h='AI thinking…';else if(G.mode=='resolve')h='Resolving damage…';
  else if(G.mode=='select')h='Click one of your units marked with a <b>!</b> to activate it.';
  else if(G.mode=='act'){h='<b>'+s.T.n+'</b>: '+((G.abl||[]).length?'use an ability if you want to, then ':'')+(s.T.sq&&engd(s).length?'it is engaged and can\u2019t move, so choose Hold (it can only shoot the squadrons it is engaged with).':'choose Hold (pivot 180°, enemies hit on 2+), Move + shoot, Cruise'+(s.T.sq?'':' or Ram')+'.')+' <span class="s">Click another unit to switch to it, or right-click / long-press to cancel.</span>'}
- else if(G.mode=='plan')h=G.act=='hold'?'<b>Hold</b>: pivot <span id="pvv">'+G.pv+'</span>° on the spot. Mouse: move to aim, <b>left-click</b> to confirm. Touch: <b>hold and drag</b> to aim, then tap the green <b>Confirm</b> circle. <span class="s">Right-click / long-press to go back.</span>':'<b>'+(G.act=='move'?'Move':'Cruise')+'</b>: aim where it should end up. It pivots <span id="pvv">'+G.pv+'</span>° after <span id="pfv">'+pfTxt()+'</span>. Mouse: <b>left-click</b> to confirm. Touch: <b>hold and drag</b> anywhere, then tap the green <b>Confirm</b> circle. <span class="s">Right-click / long-press to go back.</span>';
- else if(G.mode=='ram')h='Click a highlighted enemy ship to ram (must be within 45° ahead and cruise reach).<br><span class="s">Right-click / long-press to go back.</span>';
+ else if(G.mode=='plan')h=G.act=='hold'?'<b>Hold</b>: pivot <span id="pvv">'+G.pv+'</span>° on the spot. Mouse: move to aim, <b>left-click</b> to confirm. Touch: <b>hold and drag</b> to aim, then tap the green <b>Confirm</b> circle. ':'<b>'+(G.act=='move'?'Move':'Cruise')+'</b>: aim where it should end up. It pivots <span id="pvv">'+G.pv+'</span>° after <span id="pfv">'+pfTxt()+'</span>. Mouse: <b>left-click</b> to confirm. Touch: <b>hold and drag</b> anywhere, then tap the green <b>Confirm</b> circle. ';
+ else if(G.mode=='ram')h='Click a highlighted enemy ship to ram (must be within 45° ahead and cruise reach).';
  else if(G.mode=='sqmove')h=sqUI();else if(0)h='Click the table to move the squadron (range '+(G.act=='move'?s.T.mv:s.T.cr)+'″). <button class="g" onclick="G.mode=\'act\';ui();draw()">Back</button>';
  else if(G.mode=='shoot'){h='<b>Shooting</b> — pick an enemy marked with a red reticle, then a weapon circle to fire. <span class="s">The activation ends once no weapon has a target.</span>'}
  c.innerHTML=RS.hints===0||RS.hints===false?'':devHint(h.replace(/<br>/g,' '))}
@@ -737,7 +738,7 @@ function specClick(p,hit){const s=G.sel,k=G.sp;
  else if(k=='ac'){mnPlace(p)}
  else if(k=='rep'){if(hit&&hit.side==0&&!hit.T.sq&&(hit==s||dist(hit,s)-hit.r-s.r<=4)&&hit.ups.some(x=>x.d>0)){const u=hit.ups.filter(x=>x.d>0).sort((a,b)=>b.d-a.d)[0];u.d--;G.used.rep=1;log('Repair Bay fixes 1 damage on '+hit.T.n+'.');specDone()}else log('Pick a damaged friendly ship within 4″ (or this ship).')}
  else if(k=='tr'){if(hit&&hit.side==1&&!hit.T.sq&&dist(hit,s)-hit.r-s.r<=8){const d=dist(s,hit),mv=Math.min(R(6)+1,Math.max(0,d-s.r-hit.r));const pm=tractorPull(s,hit,mv);G.used.tr=1;log('Tractor Beam drags '+hit.T.n+' '+pm.toFixed(1)+'″ closer'+(pm<mv-.01?' (stopped by impassable terrain)':'')+'.');specDone()}else log('Pick an enemy ship within 8″.')}}
-function vangUI(){if(G.vcb)return '<b>Unity Channel</b>: move your <b>'+G.vu.T.n+'</b> straight ahead, any distance up to '+G.vmax+'″. Hold and drag along the white line (or click it). Past the end of the line = the full '+G.vmax+'″; click on or behind the ship to cancel. It moves when you let go. <span class="s">Right-click / long-press to go back.</span>';return '<b>Vanguard</b>: advance straight ahead. Hold and drag along the white line (or click it). Past the end of the line = full '+G.vu.T.mv+'″; click on or behind the ship to stay put. It moves when you let go.'}
+function vangUI(){if(G.vcb)return '<b>Unity Channel</b>: move your <b>'+G.vu.T.n+'</b> straight ahead, any distance up to '+G.vmax+'″. Hold and drag along the white line (or click it). Past the end of the line = the full '+G.vmax+'″; click on or behind the ship to cancel. It moves when you let go. ';return '<b>Vanguard</b>: advance straight ahead. Hold and drag along the white line (or click it). Past the end of the line = full '+G.vu.T.mv+'″; click on or behind the ship to stay put. It moves when you let go.'}
 function vangDo(){const u=G.vu,d=dir(u.h),m=G.vd==null?0:vangPos(G.vd);if(G.vcb){const cb=G.vcb;G.vcb=null;G.vmax=0;G.vu=null;G.vd=null;G.mode=G.vprev||'specpick';cb(u,m);return}if(m>0){u.x+=d[0]*m;u.y+=d[1]*m;log('Vanguard advances '+m.toFixed(1)+'″.')}else log('Vanguard holds position.');G.vu=null;G.vd=null;G.mode='deploy';G.dturn=1;depAdvance()}
 /* ---------- bases, icons, faction colours, deploy hover ---------- */
 const ICO={heavy4:4.2,medium3:3.5,light2:2.7,gunship:1.7,fighter:1.7,bomber:1.7,fheavy5:4.8,fheavy4:4.2,fmedium3:3.5,flight2:2.7,flight1:2.4,fgunship:1.7,ffighter:1.7,fbomber:1.7},hr=u=>u.r+1;   /* click target = base radius + 1″ (icon size never affects it) */
@@ -873,12 +874,12 @@ function sqEnd(s,x,y){const a=[s.x,s.y],d=Math.hypot(x-s.x,y-s.y);let lim=sqLim(
 function sqBand(c){const s=G.sel;if(!s||!G.sqp||engd(s).length)return;const e=sqEnd(s,G.sqp.x,G.sqp.y);band(c,[[s.x,s.y],e],s.r*2);c.save();c.globalAlpha=.55;drawUnit(c,s,e[0],e[1],brg(s,{x:e[0],y:e[1]}),getComputedStyle(document.documentElement).getPropertyValue('--ac'),1);c.restore()}
 function sqClick(p){const s=G.sel;if(G.sqL&&G.sqp&&!engd(s).length){const e=sqEnd(s,G.sqp.x,G.sqp.y);if(Math.hypot(p.x-e[0],p.y-e[1])<=s.r+.8){sqConfirm();return}}G.sqp=p;G.sqL=1;ui();draw()}
 function sqConfirm(){const s=G.sel;if(!s||!G.sqp)return;let p=G.sqp;G.sqp=null;G.sqL=0;if(!engd(s).length){const e=sqEnd(s,p.x,p.y);p={x:e[0],y:e[1]}}moveSq(s,p.x,p.y,sqLim());(G.act=='move'&&!s.dead)?toShoot():finish(s)}
-function sqUI(){return 'Squadron '+G.act+' (up to '+sqLim()+'″): '+(G.sqL?'<b>move planned.</b> Press Confirm, tap / click the ghost again, or pick another spot.':'move the mouse to preview the path, then click to lock a destination (touch: hold and drag).')+'<br>'+'<span class="s">Right-click / long-press to go back.</span>'}
+function sqUI(){return 'Squadron '+G.act+' (up to '+sqLim()+'″): '+(G.sqL?'<b>move planned.</b> Press Confirm, tap / click the ghost again, or pick another spot.':'move the mouse to preview the path, then click to lock a destination (touch: hold and drag).')}
 const mm9=cv.onmousemove;cv.onmousemove=e=>{mm9(e);if(G.mode=='sqmove'&&G.sel&&G.turn==0&&!G.sqL){G.sqp=sx(e);draw()}};
 /* deployment / Tactical Master placement: pick a spot, set facing, confirm */
 
 function tmUI(){return '<b>Tactical Master</b>: place it anywhere over 9″ from enemies, then rotate it freely (360°) and confirm, or keep it in reserve for a later round.'+depPend()}
-function depPend(){return G.dp?' <b>Placed: now rotate it.</b> Hold and drag to turn it (mouse: move to aim, click to confirm), then tap the green <b>Confirm</b> circle. <span class="s">Right-click / long-press picks it up again.'+(G.dres?' A Tactical Master can face any direction.':' Facing is limited to 90° either side of straight ahead.')+'</span>':' <span class="s">Hold and drag (or click) on the table to place it; you rotate it next. <span style="color:#ff9a2e">Orange</span> = difficult or dangerous terrain, <span style="color:#ff4040">red</span> = not allowed.</span>'}
+function depPend(){return G.dp?' <b>Placed: now rotate it.</b> Hold and drag to turn it (mouse: move to aim, click to confirm), then tap the green <b>Confirm</b> circle. <span class="s">'+(G.dres?' A Tactical Master can face any direction.':' Facing is limited to 90° either side of straight ahead.')+'</span>':' <span class="s">Hold and drag (or click) on the table to place it; you rotate it next. <span style="color:#ff9a2e">Orange</span> = difficult or dangerous terrain, <span style="color:#ff4040">red</span> = not allowed.</span>'}
 /* round / phase / markers line at the top of the control box */
 /* status hint: show only the instructions that fit the device (touch: no mouse text; mouse: no touch text) */
 function devHint(h){const t=matchMedia('(hover:none)').matches;
@@ -886,7 +887,7 @@ function devHint(h){const t=matchMedia('(hover:none)').matches;
  else h=h.replace(/ ?Touch:.*?(?=<span class="s">|$)/s,' ').replace(/Right-click \/ long-press/g,'Right-click').replace(/right-click \/ long-press/g,'right-click');
  return h.replace(/\s{2,}/g,' ')}
 const _ui9=ui;ui=function(){_ui9();const c=$('ctl');
- if(G.round&&G.mode!='size'&&!G.over){const setup=(G.mode=='objs'||G.mode=='deploy')&&!G.dres;$('rnd').innerHTML='<b>Round '+G.round+' of 4</b>'+(RS.chal&&G.cb?' <b>\u00b7 AI bonus: +1 to hit'+(G.cb==2?', +1 toughness':'')+'</b>':'')}else $('rnd').innerHTML=''
+ if(G.round&&G.mode!='size'&&!G.over){const setup=(G.mode=='objs'||G.mode=='deploy')&&!G.dres;$('rnd').innerHTML='<b>Round '+G.round+' of 4</b> · '+(setup?'setup':PH[G.phase]+' phase')+' · Markers: you '+score(0)+(RS.sens?'':' / AI '+score(1))+(RS.chal&&G.cb?' \u00b7 AI bonus: +1 to hit'+(G.cb==2?', +1 toughness':''):'')}else $('rnd').innerHTML=''
  if(INSP&&!INSP.terr&&INSP.side&&!vis(INSP)){INSP=null;$('inf').innerHTML='<span class="s">Click any ship or terrain piece to inspect it.</span>'}};
 /* inspect box hugs the card: height is capped to ~58% of the side column on desktop, the log and controls take the rest */
 fitCard=function(){const w=$('inf'),c=w.querySelector('.card');if(!c)return;c.style.zoom=1;const cp=w.querySelector('.cap'),si=$('sideIn'),hc=getComputedStyle(si).position=='absolute'?si.clientHeight*.65:1e9,
@@ -957,7 +958,7 @@ function avgConfirm(){if(G.sp=='tb'&&G.tbU){tbConfirm();return}const s=G.sel,q=G
 function avgTap(p){if(G.avP){G.avH=avHd(p);avgConfirm()}else avgPlace(p)}
 
 /* ---- right-click / long-press: one step back ---- */
-function backStep(){const m=G.mode;if(G.over||m=='size'||m=='wait')return 0;
+function backStep(){const m=G.mode;if(G.over||m=='size'||m=='wait'||m=='resolve')return 0;
  if(m=='vang'&&G.vcb){vangCancel();return 1}
  if(m=='deploy'){if(G.dturn)return 0;if(G.dp){G.dp=null;G.hv=null;ui();draw();return 1}return 0}
  if(m=='specpick'){if(G.sp=='tb'&&G.tbU){G.tbU=null;G.avP=null;G.spmsg=SPMSG.tb;ui();draw();return 1}if((G.sp=='mine'||G.sp=='ac')&&G.mnP){G.mnP=null;G.mnV=null;G.spmsg=mnMsg();ui();draw();return 1}G.mnP=null;G.mnV=null;if(G.sp=='avg'&&G.avP){G.avP=null;G.avV=null;G.spmsg=avMsg();ui();draw();return 1}G.avP=null;G.avV=null;G.mode='act';ui();draw();return 1}
@@ -1530,10 +1531,28 @@ function askFac(pts){let y='core',a='core';try{const p=JSON.parse(localStorage.g
   // ---------- weapon sounds ----------
   const S = {};
 
-  // Turret (every ship): light "pew"
+  // Turret (every ship and squadron). Driven by the turret's stats:
+  //   attacks -> number of shots (1 = pew, 2 = pew pew, 3 = pew pew pew ...), fanned across the stereo field
+  //   strength -> punch: 0 = thin, high "tik"; 1+ = body; 2+ = sawtooth bite; 3+ = deep thump and boom
+  //   range   -> long-range turrets ring out longer with a little echo
+  // options: shots, str, range (plus the usual pan / pitch / volume)
   S.turret = (o, T) => {
-    tone(o, T, { type: 'triangle', f0: 1100, f1: 380, dur: 0.14, vol: 0.25 });
-    noise(o, T, { ftype: 'highpass', f0: 4000, f1: 2500, dur: 0.04, vol: 0.12 });
+    const n = Math.max(1, Math.min(5, Math.round(o.shots || 1)));
+    const st = Math.min(4, Math.max(0, o.str || 0)), rg = o.range || 12;
+    const gap = n >= 3 ? 0.07 : 0.1;
+    for (let i = 0; i < n; i++) {
+      const t = i * gap + Math.random() * 0.006;
+      const p = ctx.createStereoPanner();
+      p.pan.value = n > 1 ? (i / (n - 1) - 0.5) * 0.5 : 0;   // bursts fan out a little around the ship's own position
+      p.connect(o.out);
+      const oo = { out: p, pitch: o.pitch * (1 - i * 0.025) };
+      const f0 = 1750 - st * 230, f1 = 500 - st * 70, dur = 0.11 + st * 0.03 + (rg >= 18 ? 0.06 : 0);
+      tone(oo, T, { t, type: st >= 2 ? 'sawtooth' : 'triangle', f0, f1, dur, vol: 0.2 + st * 0.045,
+        lp: st >= 2 ? 3200 : 6000, echo: rg >= 18 ? 0.18 : 0 });
+      noise(oo, T, { t, ftype: 'highpass', f0: 4500, f1: 2200, dur: 0.03 + st * 0.01, vol: 0.1 + st * 0.05 });   // the crack
+      if (st >= 1) tone(oo, T, { t, type: 'sine', f0: 190 - st * 18, f1: 48, dur: 0.07 + st * 0.03, vol: 0.12 * st });   // punch
+      if (st >= 3) noise(oo, T, { t, f0: 1800, f1: 110, dur: 0.22, vol: 0.18 + (st - 3) * 0.1 });   // boom
+    }
   };
 
   // Energy Cannon (Att 3, Anti-Ship): three bright, buzzing laser zaps
@@ -1732,6 +1751,28 @@ function askFac(pts){let y='core',a='core';try{const p=JSON.parse(localStorage.g
 
 </script>
 <script>
+/* ---------- objective pickup: whenever a ship's base touches a marker, the ship picks it up ----------
+   The game only checked the path of a Move / Cruise (and a ram's run-up). That left out ships that are pushed
+   (ram), pulled (Tractor Beam), Vanguard moves, and every placement (Avenger, deployment, Tactical Master,
+   returning from off the table). Paths are now checked for each of those, and a final sweep checks every ship
+   that is on the table whenever the screen refreshes, so nothing can sit on a marker without picking it up. */
+(function(){
+const sweepMarkers=()=>{if(typeof O=='undefined'||!O.length)return;
+ live().forEach(s=>{if(s.T.sq||s.dead)return;for(let i=O.length-1;i>=0;i--){const o=O[i];if(Math.hypot(o.x-s.x,o.y-s.y)<=s.r+MKR){O.splice(i,1);s.carry=(s.carry||0)+1;log((s.side?'AI ':'Your ')+s.T.n+' grabbed an objective.',s)}}})};
+const along=(u,x0,y0)=>{if(u&&!u.dead&&(u.x!=x0||u.y!=y0))pickup(u,[x0,y0],[u.x,u.y])};
+{const f=ui;ui=function(){try{sweepMarkers()}catch(e){}return f.apply(this,arguments)}}
+{const f=next;next=function(){try{sweepMarkers()}catch(e){}return f.apply(this,arguments)}}
+/* a move that ends in an overlap continues straight until the ship is clear: check that stretch too */
+{const f=exec;exec=function(s,p){const r=f.apply(this,arguments);try{if(!s.dead&&p&&p.pts)along(s,p.pts[2][0],p.pts[2][1])}catch(e){}return r}}
+/* ram: the rammed ship is pushed along a line, which can carry it over a marker */
+{const f=ram;ram=function(s,t){const x0=t.x,y0=t.y,r=f.apply(this,arguments);try{along(t,x0,y0);sweepMarkers()}catch(e){}return r}}
+/* Tractor Beam drags an enemy ship toward the user */
+{const f=tractorPull;tractorPull=function(s,t){const x0=t.x,y0=t.y,r=f.apply(this,arguments);try{along(t,x0,y0);sweepMarkers()}catch(e){}return r}}
+/* Vanguard advance (Unity Channel already checks its own path) */
+{const f=vangDo;vangDo=function(){const u=G.vu,x0=u&&u.x,y0=u&&u.y,r=f.apply(this,arguments);try{along(u,x0,y0);sweepMarkers()}catch(e){}return r}}
+})();
+</script>
+<script>
 /* ---------- sound effects: weapon sounds are synthesized by the module above, so there are no audio files ---------- */
 (function(){
 const K_ON='wf-sfx',K_VOL='wf-sfxvol',lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:v}catch(e){return d}},lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
@@ -1749,7 +1790,7 @@ function sfx(name,o){if(!on)return;try{WarfleetsSFX.play(name,o)}catch(e){}}
 function weaponSound(s,w){
  const m=MAP[w.n]||[w.sp&&w.sp.includes('broadside')?'weaponBatteries':'turret',1];
  const o={pan:panOf(s),pitch:m[1],volume:1};
- if(w.n=='Turret')o.volume=s.T&&s.T.sq?.45:.6;
+ if(w.n=='Turret'){o.shots=w.a;o.str=w.s;o.range=w.r;o.volume=(s.T&&s.T.sq?.45:.55)+Math.min(4,w.s||0)*.07}   /* attacks = shots, strength = punch */
  if(w.sp&&w.sp.includes('twin'))o.twin=true;
  sfx(m[0],o)}
 const hpOf=u=>u.ups?u.ups.reduce((a,x)=>a+x.d,0):0;
