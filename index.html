@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Grimdark Future: Warfleets</title><meta name="theme-color" content="#14161a"><meta name="wf-build" content="2026-12-04.9">   <!-- bump on every release: the update check compares this against the server copy --><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Grimdark Future: Warfleets</title><meta name="theme-color" content="#14161a"><meta name="wf-build" content="2026-12-04.11">   <!-- bump on every release: the update check compares this against the server copy --><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><style>
 :root{--bg:#2a2f38;--fg:#e8eaee;--pn:#1e2229;--bd:#343a44;--ac:#4aa3ff;--en:#ff6b6b;--tb:#0e1420;--gd:#e0a800;--mu:#9aa3b0;--ink:#14161a;--amber:#f2a93b;--panel:#1e2229;--line:#343a44;--bench:#2a2f38;
 --cw:63mm;--ch:88mm;--icS:50mm;--fsName:2.8mm;--fsRules:2mm;--fsWpn:2.05mm;--fsFac:1.9mm;
 --cCardBg:#2a2f38;--cCardBd:#000000;--cNameBg:#ffffff;--cNameFg:#111111;--cNameBd:#222222;--cFacBg:#000000;--cFacFg:#ffffff;
@@ -16,7 +16,7 @@ button.g{background:#3a414d;color:#e8eaee}button:disabled{opacity:.4;cursor:defa
 header button{margin:0}
 input[type=range]{width:100%;accent-color:var(--amber)}.s{color:var(--mu);font-size:12px}.hint{color:var(--mu);font-size:13px;margin:4px 0}
 #app{display:grid;grid-template-columns:auto minmax(236px,1fr);gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));align-items:start}
-canvas{cursor:pointer;display:block;width:min(calc(100vw - 280px),calc((100vh - var(--chrome))*1.5));border:1px solid var(--bd);border-radius:6px;background:var(--tb);touch-action:manipulation}
+canvas{cursor:pointer;display:block;width:min(calc(100vw - 283px),calc((100vh - var(--chrome) - 3px)*1.5));border:1px solid var(--bd);border-radius:6px;background:var(--tb);touch-action:manipulation}
 #side{position:relative;align-self:stretch;min-width:0}
 #sideIn{position:absolute;inset:0;display:flex;flex-direction:column;gap:8px;min-height:0}
 .pn{background:var(--pn);border:1px solid var(--bd);border-radius:6px;padding:8px}
@@ -112,7 +112,7 @@ body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}#app{
 #cv{background:transparent;position:relative;z-index:1}   /* the table colour and the sonar sweep live on the canvas behind it */
 #fxb,#fxt{position:absolute;left:0;top:0;width:100%;height:100%;box-sizing:border-box;pointer-events:none;cursor:default;touch-action:none}
 #fxb{z-index:0;background:var(--tb);border:1px solid var(--bd);border-radius:6px}#fxt{z-index:2;border:0;background:none}
-#app{column-gap:10px;row-gap:0;padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}#hud{display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;align-items:center;gap:3px;margin:0;height:0;min-width:0;overflow:visible;pointer-events:none;grid-column:1;grid-row:2}#hud>*{position:relative;top:10px}#rnd{flex:none;white-space:nowrap}#ctl{max-width:94%}#board{grid-column:1;grid-row:1}#side{grid-column:2;grid-row:1/span 2}   /* two lines in the strip under the board, centred on it, with a gap above; it has no height, so the board and the side panels are laid out exactly as before */
+#app{column-gap:8px;row-gap:0;padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}#hud{display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;align-items:center;gap:3px;margin:0;height:0;min-width:0;overflow:visible;pointer-events:none;grid-column:1;grid-row:2}#hud>*{position:relative;top:10px}#rnd{flex:none;white-space:nowrap}#ctl{max-width:94%}#board{grid-column:1;grid-row:1}#side{grid-column:2;grid-row:1/span 2}   /* two lines in the strip under the board, centred on it, with a gap above; it has no height, so the board and the side panels are laid out exactly as before */
 #rnd,#ctl{max-width:94%;box-sizing:border-box;text-align:center;background:rgba(14,16,20,.66);border:1px solid rgba(255,255,255,.14);padding:2px 12px;font-size:12px;line-height:15px;color:var(--mu)}#rnd{border-radius:999px}#ctl{border-radius:14px;color:var(--fg)}#rnd b,#ctl b{color:var(--fg)}#rnd:empty,#ctl:empty{display:none}
 @media(max-width:900px),(max-aspect-ratio:1/1){#board,#hud,#side{grid-column:1}#board{grid-row:1}#hud{grid-row:2}#side{grid-row:3}#app{row-gap:10px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}#hud{flex-direction:column;align-items:center;gap:4px;height:auto;min-height:46px;overflow:visible}#hud>*{top:0}#rnd,#ctl{white-space:normal;max-width:94%}#foot{background:var(--bg);margin-top:auto;padding-bottom:calc(4px + env(safe-area-inset-bottom,0px))}#bar{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:0;padding:6px 10px 2px}#barMain{display:contents}
 #bar .ab{grid-row:1;grid-column:1/span 4;width:100%;height:46px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden}#bar .ab button{flex:1 0 auto;padding:0 10px}#bar .ab:empty{display:none}
@@ -125,7 +125,7 @@ body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}#app{
 #dt{flex:0 0 25%;height:25%;min-height:0;overflow:hidden;display:flex;flex-direction:column;position:relative;width:auto;box-sizing:border-box;background:var(--pn);border:1.5px solid #ffd23f;border-radius:6px;padding:8px;color:var(--fg);box-shadow:0 0 6px #ffd23f,0 0 16px rgba(255,210,63,.45),inset 0 0 10px rgba(255,210,63,.12);font-size:12px;line-height:1.3}
 #dt .dh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font:800 11px/1.6 "Arial Narrow",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#ffd23f;text-shadow:0 0 6px #ffd23f;margin:-2px 0 2px}
 #dtm{font:600 10.5px Arial,sans-serif;letter-spacing:0;text-transform:none;color:var(--mu);text-shadow:none;text-align:right}
-#dt.idle{opacity:.72}
+
 #dtn{min-height:15px;flex:0 0 auto;margin-top:1px;text-align:center;font:800 12px/1.25 Arial,sans-serif;color:#fff;text-shadow:0 0 8px #ffd23f,0 0 16px #ffd23f}#dtn small{font:600 10px Arial,sans-serif;color:var(--mu);text-shadow:none}
 #dtb{flex:1 1 0;min-height:0;overflow:auto;margin-top:2px;padding:12px 8px 2px}
 #dt .dl{font-size:9.5px;color:var(--mu);margin:3px 0 0;text-align:center}
@@ -168,8 +168,8 @@ body.dthold #cv,body.dthold .rb{pointer-events:none}   /* the game waits until e
 /* the same yellow neon border and heading as the dice tray, on Sensor Readings and the Black Box */
 #inf,#log{border:1.5px solid #ffd23f;box-shadow:0 0 6px #ffd23f,0 0 16px rgba(255,210,63,.45),inset 0 0 10px rgba(255,210,63,.12)}
 #inf::before,#log::before{color:#ffd23f;text-shadow:0 0 6px #ffd23f}
-#board{outline:1.5px solid #ffd23f;border-radius:4px;box-shadow:0 0 6px #ffd23f,0 0 16px rgba(255,210,63,.45)}
-#board::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:4px;box-shadow:inset 0 0 10px rgba(255,210,63,.18)}
+#board{border:1.5px solid #ffd23f;box-sizing:border-box;border-radius:6px;box-shadow:0 0 6px #ffd23f,0 0 16px rgba(255,210,63,.45)}   /* a real border, exactly like the side panels, so the frames line up edge to edge */
+#board::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:4.5px;box-shadow:inset 0 0 10px rgba(255,210,63,.18)}
 #log .lA{color:var(--ac);color:color-mix(in srgb,var(--ac) 70%,#fff)}#log .lE{color:var(--en);color:color-mix(in srgb,var(--en) 70%,#fff)}   /* Black Box text follows the fleet colours, lightened a little to stay readable on the dark panel */
 .card.ship{box-shadow:0 0 5px var(--cCardBd),0 0 14px color-mix(in srgb,var(--cCardBd) 55%,transparent),inset 0 0 8px color-mix(in srgb,var(--cCardBd) 18%,transparent)}
 .card.ship .cic>*,.card.ship .ci{filter:drop-shadow(0 0 2px var(--cCardBd)) drop-shadow(0 0 7px var(--cCardBd))}
